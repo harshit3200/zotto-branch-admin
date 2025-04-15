@@ -24,31 +24,3 @@ dist-ssr
 *.sln
 *.sw?
 .env
-kqk-fpbh-duf
-
-
-
-Abhay Kumar Mishra
-10:53
-
-
-# Dependencies
-node_modules
-
-# Build files
-dist
-dist-ssr
-
-# Environment variables
-node_modules/
-node_modules
-dist
-dist-ssr
-*.local
-.env
-
-
-
-
-
-

@@ -1,4 +1,5 @@
 import { GrHomeRounded } from "react-icons/gr";
+import { MdKeyboardBackspace } from "react-icons/md";
 import { BsShop } from "react-icons/bs";
 import { PiMapPinAreaFill } from "react-icons/pi";
 import { IoSettingsOutline, IoAlertCircle, IoLogOut } from "react-icons/io5";
@@ -36,7 +37,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
       } text-white flex flex-col pb-4`}
     >
       {/* Sidebar Header */}
-      <div className="flex items-center justify-between h-14 border-b-2 px-2 relative">
+      <div className="flex items-center justify-between h-14 border-b-2 px-2 relative ">
         {!isCollapsed && (
           <img
             // src={logo}
@@ -44,12 +45,12 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
           />
         )}
         <div
-          className={`absolute transition-transform duration-300 ${
+          className={`absolute transition-transform duration-300  ${
             isCollapsed ? "left-1/2 -translate-x-1/2" : "right-3"
           }`}
         >
           <MdKeyboardBackspace
-            className={`text-[#C02727] cursor-pointer transform transition-transform duration-300 ${
+            className={`text-[#C02727] cursor-pointer transform transition-transform duration-300  ${
               isCollapsed ? "rotate-180" : "rotate-0"
             }`}
             size={24}
@@ -59,37 +60,47 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
       </div>
 
       {/* Sidebar Menu */}
-      <section className="mt-5 space-y-4  px-4 text-[20px]  flex-grow">
+      <section className="space-y-4 bg-[#FF95AA] px-4 text-[20px] flex-grow">
         {[
           {
             icon: <GrHomeRounded size={20} />,
-            label: "User Management",
-            path: "/usermanagement",
+            label: "DashBoard",
+            path: "/dashboard",
           },
           {
             icon: <BsShop size={20} />,
-            label: "Business Owners",
-            path: "/businessowners",
+            label: "Customers",
+            path: "/customers",
           },
           {
             icon: <PiMapPinAreaFill size={25} />,
-            label: "Geo Ads",
-            path: "/geoads",
+            label: "Products",
+            path: "/products",
           },
           {
             icon: <IoSettingsOutline size={20} />,
-            label: "Terms & Conditions",
-            path: "/terms&conditions",
+            label: "Order Receive",
+            path: "/orderreceive",
           },
           {
             icon: <MdOutlinePrivacyTip size={20} />,
-            label: "Privacy Policy",
-            path: "/privacy-policy",
+            label: "Delivery Boy",
+            path: "/deliveryboy",
           },
           {
             icon: <IoAlertCircle size={20} />,
-            label: "About Us",
-            path: "/about-us",
+            label: "Branch Details",
+            path: "/branchdetails",
+          },
+          {
+            icon: <IoAlertCircle size={20} />,
+            label: "Payments",
+            path: "/payments",
+          },
+          {
+            icon: <IoAlertCircle size={20} />,
+            label: "Setting",
+            path: "/settings",
           },
         ].map((item, index) => {
           const isActive = location.pathname.startsWith(item.path);
@@ -99,8 +110,8 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
               onClick={() => item.path && handleNavigation(item.path)}
               className={`flex items-center gap-3 text-sm rounded-lg p-1 cursor-pointer transition-all duration-300 ${
                 isActive
-                  ? "bg-white text-[#C02727] "
-                  : "bg-[#C02727] text-white"
+                  ? "bg-white text-[#FF95AA] "
+                  : "text-white"
               } ${isCollapsed ? "justify-center px-0" : "justify-start"}`}
             >
               <div className="w-6 h-6 flex justify-center items-center">
