@@ -5,20 +5,21 @@ import ProtectedRoute from "./ProtectedRoute.jsx";
 import Layout from "../components/layouts/Layout.jsx";
 import Login from "../pages/auth/Login.jsx";
 
+import CustomerList from '../pages/modules/customer/CustomerList.jsx'
+
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
 
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          <Login />
-        }
-      />
-      <Route element={<ProtectedRoute />}>
-
-        {/* User Management  */}
+      <Route path="/" element={ <Login /> }/>
+      
+      <Route path="/exampl" element={ 
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout> }/>
+      
+      
+      {/* <Route element={<ProtectedRoute />}>
+    
         <Route
           path="/example"
           element={
@@ -26,12 +27,12 @@ const PublicRoute = () => {
               activeTab={activeTab}
               setActiveTab={setActiveTab}
             >
-              {/* <UserManagementPanel /> */}
+              <UserManagementPanel />
             </Layout>
           }
         />
 
-      </Route>
+      </Route> */}
     </Routes>
   )
 };
