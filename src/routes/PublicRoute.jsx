@@ -14,7 +14,7 @@ const PublicRoute = () => {
     <Routes>
       <Route path="/" element={ <Login /> }/>
       
-      <Route path="/exampl" element={ 
+      <Route path="/customers" element={ 
         <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout> }/>
       
       
