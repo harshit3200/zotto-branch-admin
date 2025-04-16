@@ -3,8 +3,22 @@ import { Link, useNavigate } from "react-router-dom";
 import LeftArrow from '../../../assets/LeftArrow.svg';
 // import ViewImg from '../../../assets/ViewImg.svg';
 import productImg from '../../../assets/product1.png'
+import { FaPlus } from "react-icons/fa";
+
+import { MdOutlineKeyboardArrowUp } from "react-icons/md";
+import { IoIosArrowDown } from "react-icons/io";
 
 const ViewProductDetails = () => {
+  const [isBranchOpen, setIsBranchOpen] = useState(false);
+  const [selectedBranch, setSelectedBranch] = useState('Select ');
+  const branch = ['delivery1 ', 'delivery2', 'delivery3', 'delivery4'];
+
+  const handleSelectBrand = (brand) => {
+    setSelectedBranch(brand);
+    setIsBranchOpen(false);
+  };
+
+
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4 py-4">
     
@@ -97,9 +111,46 @@ const ViewProductDetails = () => {
                   <h2 className="font-medium text-2xl capitalize">Reason:</h2>
                   <p className="text-md flex items-center font-[400] ">Order cancelled from delivery boy</p>
                 </div>
-                
+
+                <div className="gap-2 flex flex-col my-10">
+                  <h2 className="font-medium text-2xl capitalize text-left">Assign Delivery</h2>
+                  <div className="border w-full rounded-md border-zinc-200 bg-white">
+                    <button
+                      onClick={() => setIsBranchOpen(!isBranchOpen)}
+                      className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
+                    >
+                      {selectedBranch}
+                      <span className="text-lg">{isBranchOpen ? (<MdOutlineKeyboardArrowUp className="size-6" />) : (<IoIosArrowDown />)}</span>
+                    </button>
+
+                    {isBranchOpen && (
+                      <div className="px-4 py-2 border-t text-gray-700 space-y-2">
+                        {branch.map((branch) => (
+                          <p
+                            key={branch}
+                            className="hover:text-blue-600 cursor-pointer text-left"
+                            onClick={() => handleSelectBrand(branch)}
+                          >
+                            {branch}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* buttons */}
+                <div className="flex gap-5">
+                <button
+                  className="bg-[#FF6584] text-white px-4 py-2 rounded flex justify-center min-w-40 items-center gap-2 hover:bg-[#FF7698] my-4 lg:my-0">
+                   Send a Lead 
+                </button>
+                <button
+                  className="text-[#FF6584] border border-[#FF6584] px-4 py-2 rounded flex justify-center min-w-40 items-center gap-2 hover:bg-[#FF6584] hover:text-white my-4 lg:my-0">
+                   Cancel Lead 
+                </button>
+                </div>
             </div>
-    
           </div>
         </div>
   )

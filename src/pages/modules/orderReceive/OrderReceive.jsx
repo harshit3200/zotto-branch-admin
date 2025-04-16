@@ -2,6 +2,12 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
+
+//calander
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
+import { MdOutlineCalendarToday } from 'react-icons/md';
+
 import { FiTrash2 } from "react-icons/fi";
 import { VscEye,} from "react-icons/vsc";
 import { FaEdit } from "react-icons/fa";
@@ -9,6 +15,20 @@ import product1 from '../../../assets/product1.png';
 import { FaPlus } from "react-icons/fa";
 
 const ProductList = () => { 
+
+  // input states
+  const [isBranchOpen, setIsBranchOpen] = useState(false);
+    const [selectedBranch, setSelectedBranch] = useState('Select ');
+    const branch = ['delivery1 ', 'delivery2', 'delivery3', 'delivery4'];
+  
+    const handleSelectBrand = (brand) => {
+      setSelectedBranch(brand);
+      setIsBranchOpen(false);
+    };
+
+    // calander
+    const [selectedDate, setSelectedDate] = useState(null);
+
   const [rows, setRows] = useState([
     { id: 1,customerInfo:`Brooklyn Simmons +919876543210 example@gmail.com Address: 2715 Ash Dr. San Jose, South Dakota 83475`, productName: "Whisper ultra Soft ",image: "https://randomuser.me/api/portraits/women/1.jpg", orderStatus:"Delivered" },
     { id: 2,customerInfo:`Brooklyn Simmons +919876543210 example@gmail.com Address: 2715 Ash Dr. San Jose, South Dakota 83475`, productName: "Whisper ultra Soft ",image: "https://randomuser.me/api/portraits/men/1.jpg", orderStatus:"In Process" },
@@ -30,35 +50,72 @@ const ProductList = () => {
         if (newPage > 0 && newPage <= totalPages) setPage(newPage);
     };
 
-
-    const [isOpen, setIsOpen] = useState(false);
-    const [selectedBranch, setSelectedBranch] = useState('Select Branch');
-    const branches = ['Supply Wing1 ', 'Supply Wing2', 'Supply Wing3', 'Supply Wing4'];
-
-    const handleSelect = (branch) => {
-      setSelectedBranch(branch);
-      setIsOpen(false); // close accordion after selection
-    };
     
 
   return (
     <div className="w-[100%]">
       <div className="flex lg:flex lg:flex-row flex-col gap-30 p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-xl font-semibold ">Product List</h2>
-        <div className="flex justify-between items-center my-4">
-          <div className="flex gap-2 items-center"><label>Search:</label>
-            <input
-              type="text"
-              placeholder=""
-              className="border p-2 rounded"
-              // value={searchTerm}
-              // onChange={handleSearchTerm}
-            />
-          </div>
-        </div>
+        <h2 className="text-2xl font-semibold ">Order Reveive</h2>
       </div>
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
+        <div className="py-3 px-4 border border-zinc-400 rounded-lg my-5 w-full flex justify-between max-h-[500px] flex md:max-w-150 sm:w-max-100 lg:max-w-full">
+          
+          <div className="flex">
+            <h2 className="text-lg font-semibold min-w-35 flex items-center">Order Status</h2>
+            <div className="border w-full rounded-md border-zinc-200 bg-white relative">
+              <button
+                onClick={() => setIsBranchOpen(!isBranchOpen)}
+                className="w-full px-4 py-2 text-left font-semibold text-gray-800 flex justify-between items-center"
+              >
+                {selectedBranch}
+                <span className="text-lg">
+                  {isBranchOpen ? (
+                    <MdOutlineKeyboardArrowUp className="size-6" />
+                  ) : (
+                    <IoIosArrowDown />
+                  )}
+                </span>
+              </button>
+
+              {/* Dropdown */}
+              {isBranchOpen && (
+                <div className="absolute left-0 top-full z-50 w-full px-4 py-2 border-t text-gray-700 bg-white shadow-lg rounded-b-md space-y-2">
+                  {branch.map((branch) => (
+                    <p
+                      key={branch}
+                      className="hover:text-blue-600 cursor-pointer text-left"
+                      onClick={() => handleSelectBrand(branch)}
+                    >
+                      {branch}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
+
+          </div>
+          <div className="flex">
+            <h2 className="text-lg font-semibold min-w-35 flex items-center">Date wise Order</h2>
+            <div className="relative w-full max-w-xs">
+              <DatePicker
+                selected={selectedDate}
+                onChange={(date) => setSelectedDate(date)}
+                placeholderText="Select a date"
+                dateFormat="MMMM d, yyyy"
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 pr-10"
+              />
+              <span className="absolute inset-y-0 right-3 flex items-center pointer-events-none text-gray-500">
+                <MdOutlineCalendarToday />
+              </span>
+            </div>
+          </div>
+          <div>
+            <button className="bg-[#FF6584] text-white px-4 py-2 rounded flex justify-center min-w-20 items-center gap-2 hover:bg-[#FF7698] my-4 lg:my-0">
+                Search
+            </button>
+          </div>
+        </div>
         <div className=" w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
           <table className="w-full min-h-screen rounded-md overflow-hidden scrollbar-hide">
             <thead className="bg-[#FF6584] text-white">
