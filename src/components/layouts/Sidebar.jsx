@@ -36,7 +36,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
     <aside
       className={`h-full transition-all duration-300 ${
         isCollapsed ? "w-20" : "w-[300px]"
-      } text-white flex flex-col pb-4`}
+      } text-white flex flex-col`}
     >
       {/* Sidebar Header */}
       <div className="flex shadow-[inset_-10px_0_8px_-8px_rgba(0,0,0,0.1)] bg-white items-center justify-between h-14 border-b-2 px-2 relative ">
