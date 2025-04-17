@@ -6,27 +6,27 @@ import { MdOutlinePrivacyTip } from "react-icons/md";
 import { useNavigate, useLocation } from "react-router-dom";
 // import logo from "../../assets/logo.png";
 import { useSetRecoilState } from "recoil";
-import { adminAuthState } from "../../state/authenticatedState/authenticatedState";
-import useLogin from "../../hooks/auth/useLogin";
+// import { adminAuthState } from "../../state/authenticatedState/authenticatedState";
+// import useLogin from "../../hooks/auth/useLogin";
 // import GeoLocation from "../../assets/GeoLocation.svg"
 
 const Sidebar = ({ isCollapsed, toggleSidebar }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const setAdminInfo = useSetRecoilState(adminAuthState);
-  const {resetAdmin} = useLogin()
+  // const setAdminInfo = useSetRecoilState(adminAuthState);
+  // const {resetAdmin} = useLogin()
 
 
   const handleNavigation = (path) => {
     navigate(path);
   };
 
-  const handleLogout = () => {
-    setAdminInfo({ isAuthenticated: false }); // Update state first
-    sessionStorage.clear(); // Clear session storage
-    resetAdmin()
-    navigate("/"); // Navigate afterward
-};
+//   const handleLogout = () => {
+//     setAdminInfo({ isAuthenticated: false }); // Update state first
+//     sessionStorage.clear(); // Clear session storage
+//     // resetAdmin()
+//     navigate("/"); // Navigate afterward
+// };
 
 
   return (
@@ -48,13 +48,13 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             isCollapsed ? "left-1/2 -translate-x-1/2" : "right-3"
           }`}
         >
-          <MdKeyboardBackspace
+          {/* <MdKeyboardBackspace
             className={`text-[#C02727] cursor-pointer transform transition-transform duration-300 ${
               isCollapsed ? "rotate-180" : "rotate-0"
             }`}
             size={24}
             onClick={toggleSidebar}
-          />
+          /> */}
         </div>
       </div>
 
@@ -123,6 +123,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         </div>
       </section>
     </aside>
+   
   );
 };
 
