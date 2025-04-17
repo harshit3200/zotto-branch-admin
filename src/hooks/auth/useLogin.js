@@ -11,7 +11,7 @@ const useLogin = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const setUserInfo = useSetRecoilState(adminAuthState);
-  const [sAdminResponse, setSAdminResponse] = useState(toastState);
+  const [sAdminResponse, setSAdminResponse] = useState();
 
   const adminLogin = async (email, password) => {
     const data = {email, password}
