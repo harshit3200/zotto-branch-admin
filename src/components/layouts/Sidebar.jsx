@@ -1,15 +1,17 @@
-import { GrHomeRounded } from "react-icons/gr";
 import { MdKeyboardBackspace } from "react-icons/md";
-import { BsShop } from "react-icons/bs";
-import { PiMapPinAreaFill } from "react-icons/pi";
-import { IoSettingsOutline, IoAlertCircle, IoLogOut } from "react-icons/io5";
-import { MdOutlinePrivacyTip } from "react-icons/md";
+import { IoPeopleOutline } from "react-icons/io5";
+import { MdOutlineDashboard } from "react-icons/md";
+import { BsBoxSeam } from "react-icons/bs";
+import { FiShoppingBag } from "react-icons/fi";
+import { GiScooter } from "react-icons/gi";
+import { MdOutlineWarehouse } from "react-icons/md";
+import { IoIosCard } from "react-icons/io";
+import { IoSettingsOutline, IoLogOut } from "react-icons/io5";
 import { useNavigate, useLocation } from "react-router-dom";
-// import logo from "../../assets/logo.png";
 import { useSetRecoilState } from "recoil";
 import { adminAuthState } from "../../state/authenticatedState/authenticatedState";
 import useLogin from "../../hooks/auth/useLogin";
-// import GeoLocation from "../../assets/GeoLocation.svg"
+import logo from '../../assets/logo.png'
 
 const Sidebar = ({ isCollapsed, toggleSidebar }) => {
   const navigate = useNavigate();
@@ -32,16 +34,16 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
 
   return (
     <aside
-      className={`bg-[#EDDFE1] h-full transition-all duration-300 ${
+      className={`h-full transition-all duration-300 ${
         isCollapsed ? "w-20" : "w-[300px]"
-      } text-white flex flex-col pb-4`}
+      } text-white flex flex-col`}
     >
-      {/* Sidebar Header */}
-      <div className="flex items-center justify-between h-14 border-b-2 px-2 relative ">
+      {/* Sidebar Header */}  
+      <div className="shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)] flex bg-white items-center justify-between h-14 border-b-2 px-2 relative ">
         {!isCollapsed && (
           <img
-            // src={logo}
-            className="m-2 flex justify-center items-center p-2 w-[176px] h-[52px]"
+            src={logo}
+            className="m-2 flex justify-center items-center p-2 h-[62px]"
           />
         )}
         <div
@@ -60,45 +62,45 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
       </div>
 
       {/* Sidebar Menu */}
-      <section className="space-y-4 bg-[#FF95AA] px-4 text-[20px] flex-grow">
+      <section className="space-y-4 bg-[#FF95AA] pl-4 pt-5 text-[20px] flex-grow ">
         {[
           {
-            icon: <GrHomeRounded size={20} />,
+            icon: <MdOutlineDashboard size={20}/>,
             label: "DashBoard",
             path: "/dashboard",
           },
           {
-            icon: <BsShop size={20} />,
+            icon: <IoPeopleOutline size={20} />,
             label: "Customers",
             path: "/customers",
           },
           {
-            icon: <PiMapPinAreaFill size={25} />,
+            icon: <BsBoxSeam size={25} />,
             label: "Products",
             path: "/products",
           },
           {
-            icon: <IoSettingsOutline size={20} />,
+            icon: <FiShoppingBag size={20} />,
             label: "Order Receive",
             path: "/orderreceive",
           },
           {
-            icon: <MdOutlinePrivacyTip size={20} />,
+            icon: <GiScooter size={20} />,
             label: "Delivery Boy",
             path: "/deliveryboy",
           },
           {
-            icon: <IoAlertCircle size={20} />,
+            icon: <MdOutlineWarehouse size={20} />,
             label: "Branch Details",
             path: "/branchdetails",
           },
           {
-            icon: <IoAlertCircle size={20} />,
+            icon: <IoIosCard size={20} />,
             label: "Payments",
             path: "/payments",
           },
           {
-            icon: <IoAlertCircle size={20} />,
+            icon: <IoSettingsOutline size={20} />,
             label: "Setting",
             path: "/settings",
           },
@@ -108,13 +110,13 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             <div
               key={index}
               onClick={() => item.path && handleNavigation(item.path)}
-              className={`flex items-center gap-3 text-sm rounded-lg p-1 cursor-pointer transition-all duration-300 ${
+              className={`flex items-center gap-3 text-sm rounded-l-2xl p-1.5 cursor-pointer transition-all duration-300 ${
                 isActive
-                  ? "bg-white text-[#FF95AA] "
+                  ? "bg-white text-[#FF95AA] shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
                   : "text-white"
               } ${isCollapsed ? "justify-center px-0" : "justify-start"}`}
             >
-              <div className="w-6 h-6 flex justify-center items-center">
+              <div className="w-6 h-6 flex ml-1 justify-center items-center ">
                 {item.icon}
               </div>
               {!isCollapsed && <h1>{item.label}</h1>}
@@ -123,9 +125,9 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         })}
         {/* Logout Button (Moved Up) */}
         <div onClick={()=>handleLogout()}
-          className={`flex items-center gap-3 text-sm rounded-lg p-1 cursor-pointer transition-all duration-300 ${
+          className={`flex items-center gap-3 text-sm rounded-l-2xl p-1 cursor-pointer transition-all duration-300 ${
             isCollapsed ? "justify-center px-0" : "justify-start"
-          } bg-[#C02727] text-white hover:bg-white hover:text-[#C02727]  mt-32`}
+          } text-white hover:bg-white hover:text-[#FF95AA]  mt-32`}
         >
           <div className="w-6 h-6 flex justify-center items-center">
             <IoLogOut size={20} />
