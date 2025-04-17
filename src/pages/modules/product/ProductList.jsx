@@ -43,9 +43,9 @@ const ProductList = () => {
 
   return (
     <div className="w-[100%]">
-      <div className="flex lg:flex lg:flex-row flex-col gap-30 p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-xl font-semibold ">Product List</h2>
-        <div className="flex justify-between items-center my-4">
+      <div className="flex lg:flex lg:flex-row flex-col gap-30 p-2 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
+        <h2 className="text-2xl font-semibold ">Product List</h2>
+        <div className="flex justify-between items-center my-2">
           <div className="flex gap-2 items-center"><label>Search:</label>
             <input
               type="text"
