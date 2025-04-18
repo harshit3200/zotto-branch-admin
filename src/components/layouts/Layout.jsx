@@ -6,7 +6,7 @@ const Layout = ({ children, hideSidebarAndHeader = false }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <div className="flex h-screen w-full bg-[#F2F3F5]">
+    <div className=" flex h-screen w-full bg-[#F2F3F5]">
       {!hideSidebarAndHeader && (
         <Sidebar
           isCollapsed={isCollapsed}
