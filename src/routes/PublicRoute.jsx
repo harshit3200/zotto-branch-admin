@@ -4,9 +4,11 @@ import { Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import Layout from "../components/layouts/Layout.jsx";
 import Login from "../pages/auth/Login.jsx";
+//dashbord
+import Dashbord from "../pages/modules/dashboard/Dashboard.jsx"
 
+//coustomer
 import CustomerList from '../pages/modules/customer/CustomerList.jsx'
-
 // product import
 import ProductList from "../pages/modules/product/ProductList.jsx";
 import ViewProduct from "../pages/modules/product/ViewProduct.jsx";
@@ -21,8 +23,10 @@ const PublicRoute = () => {
   return (
     <Routes>
       <Route path="/" element={ <Login /> }/>
-      
-
+      //dashboard
+      <Route path="/dashboard" element={ 
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Dashbord /> </Layout> 
+      }/>
       {/* customers routes */}
       <Route path="/customers" element={ 
         <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout> 
