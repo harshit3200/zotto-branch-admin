@@ -18,6 +18,8 @@ import ViewProduct from "../pages/modules/product/ViewProduct.jsx";
 // order receive import
 import OrderReceive from '../pages/modules/orderReceive/OrderReceive.jsx'
 import ViewOrder from '../pages/modules/orderReceive/ViewOrder.jsx'
+import MyProfile from "../pages/modules/myprofile/MyProfile.jsx";
+import Notification from "../pages/modules/notification/Notification.jsx";
 
 
 const PublicRoute = () => {
@@ -50,18 +52,16 @@ const PublicRoute = () => {
       <Route path="/orderreceive/vieworder" element={ 
         <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewOrder /> </Layout> 
       }/>
-      <Route path="/settings" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Setting /> </Layout> 
-      }/>
-      <Route path="/settings/terms&conditions" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <TermsCondition /> </Layout> 
-      }/>
-      <Route path="/settings/privacypolicy" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <PrivacyPolicy /> </Layout> 
-      }/>
-      <Route path="/settings/aboutus" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <AboutUs /> </Layout> 
-      }/>
+
+     {/* Admin Profile routes */}
+     <Route path="/adminprofile" element={
+        <Layout> <MyProfile/> </Layout>
+     }/>
+      
+       {/* All Notification routes */}
+     <Route path="/notification/all" element={
+        <Layout> <Notification/> </Layout>
+     }/>
       
       {/* <Route element={<ProtectedRoute />}>
     
