@@ -39,7 +39,7 @@ const PublicRoute = () => {
   return (
     <Routes>
       <Route path="/" element={ <Login /> }/>
-      //dashboard
+      {/* //dashboard */}
       <Route path="/dashboard" element={ 
         <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Dashbord /> </Layout> 
       }/>
