@@ -18,12 +18,20 @@ import MyProfile from "../pages/modules/myprofile/MyProfile.jsx";
 import Notification from "../pages/modules/notification/Notification.jsx";
 import Payments from "../pages/modules/payments/Payments.jsx";
 
+// customer 
 import CustomerList from "../pages/modules/customer/CustomerList.jsx";
 import DeliveryBoy from "../pages/modules/DeliveryBoyData/DeliveryBoy.jsx";
 import BranchDetails from "../pages/modules/DeliveryBoyData/BranchDetails.jsx";
 import ViewDetailInfo from "../pages/modules/DeliveryBoyData/ViewDetailInfo.jsx";
 import SeeAll from "../pages/modules/DeliveryBoyData/SeeAll.jsx";
 
+// setting import 
+import Setting from '../pages/modules/setting/Setting.jsx'
+import PrivacyPolicy from '../pages/modules/setting/PrivacyPolicy.jsx'
+import AboutUs from '../pages/modules/setting/AboutUs.jsx'
+import TermsCondition from '../pages/modules/setting/TermsCondition.jsx'
+
+// /settings/privacypolicy
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
@@ -158,6 +166,33 @@ const PublicRoute = () => {
           </Layout>
         }
       />
+
+      {/* setting routes */}
+      <Route
+        path="/settings"
+        element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+            <Setting />
+          </Layout>
+        }
+      />
+      <Route
+        path="/settings/privacypolicy"
+        element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+            <PrivacyPolicy />
+          </Layout>
+        }
+      />
+      <Route
+        path="/settings/aboutus"
+        element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+            <AboutUs />
+          </Layout>
+        }
+      />
+
     </Routes>
   );
 };

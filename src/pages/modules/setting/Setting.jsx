@@ -10,7 +10,7 @@ const Setting = () => {
       <div className="heading flex gap-4 items-center bg-white py-4 px-4 mx-4 mb-2 mr-3">
     
             
-            <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer" />        
+            {/* <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer" />         */}
             <div className='flex flex-row justify-between items-center w-full'>
            
             <h1 className="text-3xl my-4 font-[500]">Setting</h1>
