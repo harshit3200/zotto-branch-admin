@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { VscEye } from "react-icons/vsc";
 import { LuArrowUpDown } from "react-icons/lu";
+import { Link } from "react-router-dom";
 
 const DeliveryBoy = () => {
   const [rows] = useState([
@@ -146,7 +147,10 @@ const DeliveryBoy = () => {
                     </td>
                     <td className="w-[19%] py-3 px-4 text-center font-[500]">
                       <div className="flex items-center justify-center">
-                        <VscEye className="text-xl text-[#FF6584]" />
+                        <Link to='/deliveryBoy/viewDetailInfo'>
+                          <VscEye className="text-xl text-[#FF6584]" />
+                        </Link>
+                        
                       </div>
                     </td>
                   </tr>

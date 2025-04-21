@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const ViewDetailInfo = () => {
   const navigate = useNavigate();
@@ -72,13 +73,15 @@ const ViewDetailInfo = () => {
       <div className="bg-white mx-6">
         <div className="flex lg:flex-row flex-col justify-between px-4 py-2 bg-white shadow-xs rounded-sm items-center">
           <div className="heading flex gap-4 items-center">
-            <img
-              onClick={() => navigate("/previous-page")}
-              src={LeftArrow}
-              alt="Back"
-              className="size-10 font-bold cursor-pointer"
-              title="Go Back"
-            />
+            <Link to='/deliveryBoy'>
+              <img
+                src={LeftArrow}
+                alt="Back"
+                className="size-10 font-bold cursor-pointer"
+                title="Go Back"
+              />
+            </Link>
+            
             <h1 className="text-2xl my-4 font-[500]">View Delivery Boy Info</h1>
           </div>
         </div>
@@ -132,7 +135,9 @@ const ViewDetailInfo = () => {
           <div className="overflow-x-auto">
             <div className="flex items-center justify-between  w-full my-4">
             <h2 className="font-semibold text-md capitalize">Previous Delivery Details</h2>
-            <h3 onClick={goToSeeAll} className="font-semibold text-sm text-[#FF6584] underline capitalize cursor-pointer">See all</h3>
+            <Link to='/deliveryBoy/seeAll'>
+              <h3 className="font-semibold text-sm text-[#FF6584] underline capitalize cursor-pointer">See all</h3>
+            </Link>
             </div>
             <table className="min-w-full rounded-lg border">
               <thead className="text-md">

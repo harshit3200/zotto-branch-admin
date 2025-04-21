@@ -151,7 +151,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/seeAll"
+        path="/deliveryBoy/seeAll"
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
             <SeeAll />
@@ -159,7 +159,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/viewDetailInfo"
+        path="/deliveryBoy/viewDetailInfo"
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
             <ViewDetailInfo />

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const SeeAll = () => {
   const navigate = useNavigate();
@@ -73,12 +74,13 @@ const SeeAll = () => {
         <div className="mx-auto bg-white">
           <div className="flex lg:flex-row flex-col justify-between px-4 py-2 bg-white shadow-xs rounded-sm items-center">
             <div className="heading flex gap-4 items-center">
-              <img
-                onClick={() => navigate("/viewDetailInfo")}
-                src={LeftArrow}
-                alt="Back"
-                className="size-10 font-bold cursor-pointer"
-              />
+              <Link to='/deliveryBoy/viewDetailInfo'>
+                <img
+                  src={LeftArrow}
+                  alt="Back"
+                  className="size-10 font-bold cursor-pointer"
+                />              
+              </Link>
               <h1 className="text-2xl my-4 font-[500]">View Delivery Boy Info</h1>
             </div>
             <div className="relative flex flex-col lg:flex-row gap-8 items-center">
