@@ -24,12 +24,12 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
     navigate(path);
   };
 
-//   const handleLogout = () => {
-//     setAdminInfo({ isAuthenticated: false }); // Update state first
+  const handleLogout = () => {
+    // setAdminInfo({ isAuthenticated: false }); // Update state first
 //     sessionStorage.clear(); // Clear session storage
 //     // resetAdmin()
-//     navigate("/"); // Navigate afterward
-// };
+    navigate("/"); // Navigate afterward
+};
 
 
   return (
