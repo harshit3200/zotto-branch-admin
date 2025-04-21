@@ -18,7 +18,8 @@ import ViewProduct from "../pages/modules/product/ViewProduct.jsx";
 // order receive import
 import OrderReceive from '../pages/modules/orderReceive/OrderReceive.jsx'
 import ViewOrder from '../pages/modules/orderReceive/ViewOrder.jsx'
-
+//Payment import
+import ViewPayment from "../pages/modules/payment/ViewPayment.jsx";
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
@@ -61,6 +62,9 @@ const PublicRoute = () => {
       }/>
       <Route path="/settings/aboutus" element={ 
         <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <AboutUs /> </Layout> 
+      }/>
+       <Route path="/payments/viewpayment" element={ 
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewPayment /> </Layout> 
       }/>
       
       {/* <Route element={<ProtectedRoute />}>
