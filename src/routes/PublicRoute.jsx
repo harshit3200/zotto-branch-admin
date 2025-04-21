@@ -23,11 +23,7 @@ import DeliveryBoy from "../pages/modules/DeliveryBoyData/DeliveryBoy.jsx";
 import BranchDetails from "../pages/modules/DeliveryBoyData/BranchDetails.jsx";
 import ViewDetailInfo from "../pages/modules/DeliveryBoyData/ViewDetailInfo.jsx";
 import SeeAll from "../pages/modules/DeliveryBoyData/SeeAll.jsx";
-import ProductList from "../pages/modules/product/ProductList.jsx";
-import ViewProduct from "../pages/modules/product/ViewProduct.jsx";
-import OrderReceive from '../pages/modules/orderReceive/OrderReceive.jsx';
-import ViewOrder from '../pages/modules/orderReceive/ViewOrder.jsx';
-// import UserManagementPanel from "..." // If needed
+
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
