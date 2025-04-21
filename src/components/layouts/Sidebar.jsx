@@ -16,20 +16,20 @@ import logo from '../../assets/logo.png'
 const Sidebar = ({ isCollapsed, toggleSidebar }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const setAdminInfo = useSetRecoilState(adminAuthState);
-  const {resetAdmin} = useLogin()
+  // const setAdminInfo = useSetRecoilState(adminAuthState);
+  // const {resetAdmin} = useLogin()
 
 
   const handleNavigation = (path) => {
     navigate(path);
   };
 
-  const handleLogout = () => {
-    setAdminInfo({ isAuthenticated: false }); // Update state first
-    sessionStorage.clear(); // Clear session storage
-    resetAdmin()
-    navigate("/"); // Navigate afterward
-};
+//   const handleLogout = () => {
+//     setAdminInfo({ isAuthenticated: false }); // Update state first
+//     sessionStorage.clear(); // Clear session storage
+//     // resetAdmin()
+//     navigate("/"); // Navigate afterward
+// };
 
 
   return (
@@ -57,7 +57,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             }`}
             size={24}
             onClick={toggleSidebar}
-          />
+          /> 
         </div>
       </div>
 
@@ -136,6 +136,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         </div>
       </section>
     </aside>
+   
   );
 };
 
