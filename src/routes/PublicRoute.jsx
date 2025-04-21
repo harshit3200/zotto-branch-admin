@@ -6,7 +6,6 @@ import Login from "../pages/auth/Login.jsx";
 //dashbord
 import Dashbord from "../pages/modules/dashboard/Dashboard.jsx"
 
-//coustomer
 // product import
 import ProductList from "../pages/modules/product/ProductList.jsx";
 import ViewProduct from "../pages/modules/product/ViewProduct.jsx";
@@ -16,7 +15,10 @@ import OrderReceive from '../pages/modules/orderReceive/OrderReceive.jsx'
 import ViewOrder from '../pages/modules/orderReceive/ViewOrder.jsx'
 import MyProfile from "../pages/modules/myprofile/MyProfile.jsx";
 import Notification from "../pages/modules/notification/Notification.jsx";
+
+//payment import
 import Payments from "../pages/modules/payments/Payments.jsx";
+import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
 
 // customer 
 import CustomerList from "../pages/modules/customer/CustomerList.jsx";
@@ -31,7 +33,6 @@ import PrivacyPolicy from '../pages/modules/setting/PrivacyPolicy.jsx'
 import AboutUs from '../pages/modules/setting/AboutUs.jsx'
 import TermsCondition from '../pages/modules/setting/TermsCondition.jsx'
 
-// /settings/privacypolicy
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
@@ -116,6 +117,9 @@ const PublicRoute = () => {
 
       <Route path="/payments" element={
         <Layout> <Payments/> </Layout>
+     }/>
+      <Route path="/payments/viewPayment" element={
+        <Layout> <ViewPayment/> </Layout>
      }/>
       
       {/* <Route element={<ProtectedRoute />}>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
@@ -165,7 +166,9 @@ const Payments = () => {
                     <td className="py-3 px-4 text-center font-[500]">{item.delBoy}</td>
                     <td className="py-3 px-4 text-center font-[500]">{item.status}</td>
                     <td className="py-3 px-4 text-center font-[500] flex items-center justify-center"> 
-                        <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />
+                      <Link to='/payments/viewPayment'>
+                        <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />                      
+                      </Link>
                     </td>
                   </tr>
                 ))}
