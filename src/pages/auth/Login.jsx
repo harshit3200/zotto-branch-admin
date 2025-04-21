@@ -6,7 +6,10 @@ const Login = () => {
   return (
   <> working on this pages 
     <Link to='/dashboard'>
-      Login
+      <button className="w-50 border text-2xl bg-zinc-400">
+        Login
+      </button>
+      
     </Link>  
   </>
   );
