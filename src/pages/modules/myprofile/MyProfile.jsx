@@ -1,6 +1,6 @@
 const MyProfile = () => {
   return (
-    <div className="w-full px-4 py-8 flex flex-col-reverse md:flex-row items-center justify-around gap-8">
+    <div className="w-full px-4 py-8 flex flex-col-reverse md:flex-row items-center justify-around gap-8 bg-[#FFFFFF]">
       {/* Input Fields Section */}
       <div className="w-full md:w-3/4 grid gap-6">
         {["Name", "Contact no.", "Email Id.", "Branch Name", "Address"].map(

@@ -1,4 +1,11 @@
-const OrderNotificationCard = ({user,date,isRead,title,description,image,}) => {
+const OrderNotificationCard = ({
+  user,
+  date,
+  isRead,
+  title,
+  description,
+  image,
+}) => {
   return (
     <div
       className="w-full flex justify-around items-center rounded-[10px] py-2.5 px-3 bg-[#FFFAFB]">
@@ -38,4 +45,3 @@ const OrderNotificationCard = ({user,date,isRead,title,description,image,}) => {
 };
 
 export default OrderNotificationCard;
-
