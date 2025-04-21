@@ -80,7 +80,7 @@ const Notification = () => {
   );
 
   return (
-    <div className="grid gap-7 p-3">
+    <div className="grid gap-7 p-3 bg-[#FFFFFF]">
       <div className="flex gap-16  border-b border[#9A9A9A] px-9">
         {["unread", "read"].map((tab) => (
           <button

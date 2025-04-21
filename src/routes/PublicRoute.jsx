@@ -16,6 +16,7 @@ import OrderReceive from '../pages/modules/orderReceive/OrderReceive.jsx'
 import ViewOrder from '../pages/modules/orderReceive/ViewOrder.jsx'
 import MyProfile from "../pages/modules/myprofile/MyProfile.jsx";
 import Notification from "../pages/modules/notification/Notification.jsx";
+import Payments from "../pages/modules/payments/Payments.jsx";
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
@@ -56,6 +57,10 @@ const PublicRoute = () => {
        {/* All Notification routes */}
      <Route path="/notification/all" element={
         <Layout> <Notification/> </Layout>
+     }/>
+
+      <Route path="/payments" element={
+        <Layout> <Payments/> </Layout>
      }/>
       
       {/* <Route element={<ProtectedRoute />}>
