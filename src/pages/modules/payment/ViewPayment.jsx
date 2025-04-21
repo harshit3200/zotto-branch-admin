@@ -59,30 +59,32 @@ const ViewPayment = () => {
       </div>
 
       {/* Status & Total */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="flex flex-row justify-between  gap-8">
         {/* Status Dropdown */}
         <div>
-          <h3 className="font-semibold text-base mb-2">Status</h3>
-          <div className="relative">
-            <select className="w-full p-3 pr-10 border border-gray-300 rounded text-gray-700 bg-white appearance-none">
+          <h3 className="font-semibold text-base mb-2 mr-45">Status</h3>
+         
+            <select className="w-60 p-3 pr-10 border border-gray-300 rounded text-gray-700 bg-white appearance-none">
               <option>Select</option>
               <option>Paid</option>
               <option>Pending</option>
               <option>Failed</option>
             </select>
-            <div className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
-              ▼
-            </div>
+            
+            
+          
           </div>
-        </div>
+          
+        
 
         {/* Grand Total Box */}
-        <div>
+        <div className="mr-7"> 
           <h3 className="font-semibold text-base mb-2">Grand Total</h3>
-          <div className="border border-gray-300 rounded p-3 bg-gray-50 text-gray-800">
+          <div className="border ml-39 w-60 border-gray-300 rounded p-3 bg-gray-50 text-gray-800">
             ₹{grandTotal.toLocaleString()}
           </div>
-        </div>
+          </div>
+       
       </div>
     </div>
   );
