@@ -17,7 +17,7 @@ export default function SuperAdminLogin() {
         {/* Right Side - Form */}
         <div className="w-full lg:w-1/2 p-8 lg:p-16 flex flex-col justify-center items-center bg-white text-center">
           <h1 className="text-3xl lg:text-4xl font-bold mb-2">Welcome</h1>
-          <h2 className="text-lg lg:text-xl font-semibold mb-4 lg:mb-6">Super Admin Login</h2>
+          <h2 className="text-lg lg:text-xl font-semibold mb-4 lg:mb-6">Branch Admin Login</h2>
           <p className="mb-6 text-gray-600 text-sm lg:text-base">Log in to your account to continue</p>
 
           
