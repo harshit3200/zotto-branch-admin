@@ -62,7 +62,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
       </div>
 
       {/* Sidebar Menu */}
-      <section className="space-y-4 bg-[#FF95AA] pl-4 pt-5 text-[20px] flex-grow shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]">
+      <section className="space-y-4 bg-[#FF95AA] pl-4 pt-5 text-[20px] flex-grow">
         {[
           {
             icon: <MdOutlineDashboard size={20}/>,
@@ -112,7 +112,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
               onClick={() => item.path && handleNavigation(item.path)}
               className={`flex items-center gap-3 text-lg rounded-l-2xl p-1.5 cursor-pointer transition-all duration-300 ${
                 isActive
-                  ? "bg-white text-[#FF95AA] shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
+                  ? "bg-white text-[#FF95AA] z-50 shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
                   : "text-white"
               } ${isCollapsed ? "justify-center px-0" : "justify-start"}`}
             >

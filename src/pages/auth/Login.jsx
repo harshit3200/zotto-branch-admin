@@ -10,8 +10,8 @@ export default function SuperAdminLogin() {
       <div className="flex flex-col lg:flex-row w-full h-full lg:h-screen">
         {/* Left Side - Illustration and Logo */}
         <div className="w-full lg:w-1/2 bg-gray-50 p-10 flex flex-col justify-center items-center relative overflow-hidden">
-          <img src={logo} alt="Logo" className="w-40 lg:w-48 mb-6 lg:mb-26" />
-          <img src={pana} alt="Illustration" className="" />
+          <img src={logo} alt="Logo" className=" lg:w-30 w-25 lg:mb-10"/>
+          <img src={pana} alt="Illustration" className="lg:block md:block hidden size-100"/>
         </div>
 
         {/* Right Side - Form */}
