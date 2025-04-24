@@ -16,8 +16,8 @@ import logo from '../../assets/logo.png'
 const Sidebar = ({ isCollapsed, toggleSidebar }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const setAdminInfo = useSetRecoilState(adminAuthState);
-  const {resetAdmin} = useLogin()
+  // const setAdminInfo = useSetRecoilState(adminAuthState);
+  // const {resetAdmin} = useLogin()
 
 
   const handleNavigation = (path) => {
@@ -25,9 +25,9 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
   };
 
   const handleLogout = () => {
-    setAdminInfo({ isAuthenticated: false }); // Update state first
-    sessionStorage.clear(); // Clear session storage
-    resetAdmin()
+    // setAdminInfo({ isAuthenticated: false }); // Update state first
+//     sessionStorage.clear(); // Clear session storage
+//     // resetAdmin()
     navigate("/"); // Navigate afterward
 };
 
@@ -57,12 +57,12 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             }`}
             size={24}
             onClick={toggleSidebar}
-          />
+          /> 
         </div>
       </div>
 
       {/* Sidebar Menu */}
-      <section className="space-y-4 bg-[#FF95AA] pl-4 pt-5 text-[20px] flex-grow ">
+      <section className="space-y-4 bg-[#FF95AA] pl-4 pt-5 text-[20px] flex-grow">
         {[
           {
             icon: <MdOutlineDashboard size={20}/>,
@@ -110,9 +110,9 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
             <div
               key={index}
               onClick={() => item.path && handleNavigation(item.path)}
-              className={`flex items-center gap-3 text-sm rounded-l-2xl p-1.5 cursor-pointer transition-all duration-300 ${
+              className={`flex items-center gap-3 text-lg rounded-l-2xl p-1.5 cursor-pointer transition-all duration-300 ${
                 isActive
-                  ? "bg-white text-[#FF95AA] shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
+                  ? "bg-white text-[#FF95AA] z-50 shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
                   : "text-white"
               } ${isCollapsed ? "justify-center px-0" : "justify-start"}`}
             >
@@ -125,7 +125,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         })}
         {/* Logout Button (Moved Up) */}
         <div onClick={()=>handleLogout()}
-          className={`flex items-center gap-3 text-sm rounded-l-2xl p-1 cursor-pointer transition-all duration-300 ${
+          className={`flex items-center gap-3 text-lg rounded-l-2xl p-1 cursor-pointer transition-all duration-300 ${
             isCollapsed ? "justify-center px-0" : "justify-start"
           } text-white hover:bg-white hover:text-[#FF95AA]  mt-32`}
         >
@@ -136,6 +136,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         </div>
       </section>
     </aside>
+   
   );
 };
 

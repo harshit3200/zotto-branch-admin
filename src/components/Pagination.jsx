@@ -36,7 +36,8 @@ const Pagination = ({
   };
 
   return (
-    <div className="flex items-center justify-center bg-white p-2 gap-2 rounded-lg shadow-md mt-6 w-[500px] h-[50px]">
+    <div className="flex items-center justify-center bg-white p-2 gap-2 rounded-lg shadow-md mt-6 w-[500px] h-[50px] hide-scrollbar
+">
       {/* Previous Button */}
       <button className="bg-[#C02727] text-white w-[30px] h-[30px] flex items-center justify-center rounded-lg hover:bg-red-700"
         onClick={handlePrevClick}
