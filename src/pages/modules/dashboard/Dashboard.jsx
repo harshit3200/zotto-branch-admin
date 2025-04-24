@@ -131,13 +131,13 @@ const data = [
         </h2>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8 ">
         {stats.map((stat, index) => (
           <div
             key={index}
-            className="bg-gray-100 p-5 rounded-lg shadow-sm border-green-400"
+            className="bg-gray-100 p-5 rounded-lg shadow-sm border border-[#096DD9] mt-4"
           >
-            <h3 className="text-gray-600 text-sm">{stat.title}</h3>
+            <h3 className="text-gray-600 text-sm text-left">{stat.title}</h3>
             <div className="flex justify-between items-center my-4">
               <span className="text-2xl font-bold">{stat.value}</span>
               <span className="text-green-600 bg-green-100 border-green-300 text-base">
@@ -176,7 +176,7 @@ const data = [
       </div> */}
 
       <div className="w-full p-4">
-        <h2 className="text-xl font-medium mb-4">Top selling Brands</h2>
+        <h2 className="text-xl font-medium mb-4 text-left">Top selling Brands</h2>
         <div className="flex items-center mb-4">
           <div className="flex items-center mr-6">
             <div className="w-4 h-4 bg-yellow-400 mr-2"></div>
@@ -213,11 +213,11 @@ const data = [
         <table className="w-full">
           <thead>
             <tr className="border-b-2 border-gray-200">
-              <th className="pb-3 text-left">TRACKING NO.</th>
-              <th className="pb-3 text-left">PRODUCT NAME</th>
-              <th className="pb-3 text-left">TOTAL ORDER</th>
-              <th className="pb-3 text-left">STATUS</th>
-              <th className="pb-3 text-left">TOTAL AMOUNT</th>
+              <th className="pb-3">TRACKING NO.</th>
+              <th className="pb-3">PRODUCT NAME</th>
+              <th className="pb-3">TOTAL ORDER</th>
+              <th className="pb-3">STATUS</th>
+              <th className="pb-3">TOTAL AMOUNT</th>
             </tr>
           </thead>
           <tbody>
