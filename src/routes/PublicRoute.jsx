@@ -14,13 +14,13 @@ import ViewProduct from "../pages/modules/product/ViewProduct.jsx";
 import OrderReceive from '../pages/modules/orderReceive/OrderReceive.jsx'
 import ViewOrder from '../pages/modules/orderReceive/ViewOrder.jsx'
 //Payment import
-import ViewPayment from "../pages/modules/payment/ViewPayment.jsx";
+
 import MyProfile from "../pages/modules/myprofile/MyProfile.jsx";
 import Notification from "../pages/modules/notification/Notification.jsx";
 
 //payment import
 import Payments from "../pages/modules/payments/Payments.jsx";
-//import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
+import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
 
 // customer 
 import CustomerList from "../pages/modules/customer/CustomerList.jsx";
