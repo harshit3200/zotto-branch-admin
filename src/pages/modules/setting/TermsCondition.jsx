@@ -23,12 +23,12 @@ const TermsCondition = () => {
       <div className="space-y-6 max-w-8xl mx-4 mr-6">
 
         {/* Privacy Policy Section */}
-        <div className="bg-white   border border-gray-200 p-6 mb-0">
+        <div className="bg-white   border border-gray-100 p-6 mb-0">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-800">Terms & Conditions</h2>
+            <h2 className="text-lg font-semibold text-gray-800 mb-3 ml-2 mt-2">Terms & Conditions</h2>
             
           </div>
-          <ul className="list-disc pl-5 text-gray-700 space-y-2 text-sm leading-relaxed text-justify"> 
+          <ul className="list-disc pl-5 text-gray-700 space-y-2 text-sm leading-relaxed text-justify ml-5 mr-4"> 
             <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum odit sapiente ratione, alias consequuntur nobis est, temporibus voluptate quis amet, architecto dolorum placeat vel reiciendis dolore ut tempora officia assumenda?
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat quam, modi corporis eos aspernatur quia animi necessitatibus maiores libero dolorem deleniti rerum nesciunt laudantium perferendis quaerat provident sunt error. Suscipit.
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente itaque aspernatur accusamus praesentium ea dignissimos ex minus delectus dolor beatae libero quasi expedita, debitis magni pariatur molestiae iure, similique iste!

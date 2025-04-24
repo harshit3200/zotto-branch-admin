@@ -20,7 +20,7 @@ import Notification from "../pages/modules/notification/Notification.jsx";
 
 //payment import
 import Payments from "../pages/modules/payments/Payments.jsx";
-import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
+//import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
 
 // customer 
 import CustomerList from "../pages/modules/customer/CustomerList.jsx";
@@ -210,6 +210,14 @@ const PublicRoute = () => {
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
             <AboutUs />
+          </Layout>
+        }
+      />
+       <Route
+        path="/settings/terms&conditions"
+        element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+            <TermsCondition/>
           </Layout>
         }
       />
