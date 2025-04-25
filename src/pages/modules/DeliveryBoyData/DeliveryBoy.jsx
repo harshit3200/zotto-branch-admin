@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { VscEye } from "react-icons/vsc";
 import { LuArrowUpDown } from "react-icons/lu";
 import { Link } from "react-router-dom";
+import PagePath from "../../../components/PagePath";
 
 const DeliveryBoy = () => {
   const [rows] = useState([
@@ -84,11 +85,18 @@ const DeliveryBoy = () => {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full grid gap-6">
       {/* Search Bar */}
-      <div className="flex justify-between items-center py-4 my-4 bg-white">
-        <h1 className="text-2xl mx-6 font-semibold">Delivery Boy List</h1>
-        <div className="flex gap-2 mx-6 items-center">
+      <div className="flex items-center bg-white">
+        <PagePath
+          title="Delivery Boy List"
+          arrowhiddenClass="hidden"
+        />
+      </div>
+
+      <div className="bg-[#FFFFFF] flex p-6 flex-col gap-6 text-gray-600 font-semibold">
+
+      <div className="flex gap-2 items-center">
           <label>Search:</label>
           <input
             type="text"
@@ -100,11 +108,9 @@ const DeliveryBoy = () => {
             }}
           />
         </div>
-      </div>
 
-      <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
         {/* Table */}
-        <div className="my-6 overflow-x-auto mx-6">
+        <div className="overflow-x-auto">
           <table className="min-w-full rounded-lg border table-fixed">
             <thead className="text-lg">
               <tr className="bg-[#FF6584] text-white">
@@ -167,7 +173,7 @@ const DeliveryBoy = () => {
         </div>
 
         {/* Pagination Controls */}
-        <div className="flex justify-between items-center text-xl text-gray-700 mt-10 lg:mt-28">
+        <div className="flex justify-between items-center text-xl text-gray-700">
           <span>
             Showing{" "}
             {filteredRows.length === 0

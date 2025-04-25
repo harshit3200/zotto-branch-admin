@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import PagePath from "../../../components/PagePath";
 
 const ViewDetailInfo = () => {
   const navigate = useNavigate();
@@ -69,25 +70,15 @@ const ViewDetailInfo = () => {
   }
 
   return (
-    <div className="container my-4">
-      <div className="bg-white mx-6">
-        <div className="flex lg:flex-row flex-col justify-between px-4 py-2 bg-white shadow-xs rounded-sm items-center">
-          <div className="heading flex gap-4 items-center">
-            <Link to='/deliveryBoy'>
-              <img
-                src={LeftArrow}
-                alt="Back"
-                className="size-10 font-bold cursor-pointer"
-                title="Go Back"
-              />
-            </Link>
-            
-            <h1 className="text-2xl my-4 font-[500]">View Delivery Boy Info</h1>
-          </div>
-        </div>
+    <div className="container ">
+      <div className="bg-white ">
+        <PagePath
+          to="/deliveryBoy"
+          title="View Delivery Boy Info"
+        />
       </div>
 
-      <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5 mx-6">
+      <div className="my-3 gap-4 text-gray-600 font-semibold ">
         <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl px-2 py-2 flex flex-col">
          <div className="flex items-center justify-center w-full my-4">
          <img
@@ -108,9 +99,9 @@ const ViewDetailInfo = () => {
             { label: "Branch", value: "branch" },
           ].map((field) => (
             <div className="flex flex-wrap items-center justify-center px-6 w-full my-3" key={field.value}>
-              <div className="flex w-full lg:w-[70%]">
-                <div className="w-[40%]">
-                  <h2 className="font-semibold text-md capitalize">{field.label}:</h2>
+              <div className="flex w-full lg:w-[65%]">
+                <div className="w-[40%] ">
+                  <h2 className="font-semibold text-start text-md capitalize">{field.label}:</h2>
                 </div>
                 <div className="w-[50%]">
                   <input
@@ -134,7 +125,7 @@ const ViewDetailInfo = () => {
         <div className="my-5 mx-4">
           <div className="overflow-x-auto">
             <div className="flex items-center justify-between  w-full my-4">
-            <h2 className="font-semibold text-md capitalize">Previous Delivery Details</h2>
+            <h2 className="font-semibold text-md text-[#262626] capitalize">Previous Delivery Details</h2>
             <Link to='/deliveryBoy/seeAll'>
               <h3 className="font-semibold text-sm text-[#FF6584] underline capitalize cursor-pointer">See all</h3>
             </Link>

@@ -4,6 +4,7 @@ import { FaPlus } from "react-icons/fa";
 import EditCustomer from "./EditCustomer";
 // import { LuArrowUpDown } from "react-icons/lu";
 import { VscEye } from "react-icons/vsc";
+import PagePath from "../../../components/PagePath";
 
 const customersData = [
   {
@@ -70,10 +71,14 @@ const CustomerList = () => {
   }
 
   return (
-    <div className="w-[100%]">
-      <div className="flex lg:flex lg:flex-row flex-col p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-xl font-semibold ">Customer List</h2>
-        <div className="flex  items-center my-4">
+    <div className="w-[100%] grid gap-6">
+      <div className="flex bg-[#FFFFFF] lg:flex lg:flex-row flex-col shadow-xs rounded-sm items-center ">
+        <PagePath
+          title="Customer List"
+          arrowhiddenClass="hidden"
+        />
+
+        <div className="flex items-center">
           <div className="ml-30 items-center">
             <label>Search:</label>
             <input
@@ -85,12 +90,13 @@ const CustomerList = () => {
             />
           </div>
         </div>
+        
       </div>
 
-      <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
+      <div className="min-h-screen flex flex-col gap-6 rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
         <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
           <table className="w-full min-h-screen rounded-md overflow-hidden">
-            <thead className="bg-[#FF95AA] text-white">
+            <thead className="bg-[#FF95AA] text-[#FFFFFF]">
               <tr>
                 <th className="p-4">SR.No</th>
                 <th className="">Full Name</th>
@@ -137,7 +143,7 @@ const CustomerList = () => {
         </div>
 
         {/* Pagination */}
-        <div className="flex justify-between items-center mt-4">
+        <div className="flex justify-between items-center">
           <span>
             Showing {filteredCustomers.length} of {customersData.length} Entries
           </span>

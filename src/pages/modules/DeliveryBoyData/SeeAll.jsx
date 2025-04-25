@@ -2,13 +2,14 @@ import React, { useState } from "react";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import PagePath from "../../../components/PagePath";
 
 const SeeAll = () => {
   const navigate = useNavigate();
 
   const [rows] = useState([
     {
-      id: '01',
+      id: "01",
       date: "12/04/2025",
       product: "Whisper Ultra Soft",
       quantity: 2,
@@ -17,7 +18,7 @@ const SeeAll = () => {
       deliveryAddress: "123 Main St, Delhi",
     },
     {
-      id: '02',
+      id: "02",
       date: "14/04/2025",
       product: "Whisper Ultra Soft",
       quantity: 3,
@@ -26,7 +27,7 @@ const SeeAll = () => {
       deliveryAddress: "456 Park Avenue, Mumbai",
     },
     {
-      id: '03',
+      id: "03",
       date: "14/04/2025",
       product: "Whisper Ultra Soft",
       quantity: 1,
@@ -35,7 +36,7 @@ const SeeAll = () => {
       deliveryAddress: "789 Residency Road, Bangalore",
     },
     {
-      id: '04',
+      id: "04",
       date: "14/04/2025",
       product: "Whisper Ultra Soft",
       quantity: 4,
@@ -44,7 +45,7 @@ const SeeAll = () => {
       deliveryAddress: "22 Model Town, Chandigarh",
     },
     {
-      id: '05',
+      id: "05",
       date: "14/04/2025",
       product: "Whisper Ultra Soft",
       quantity: 5,
@@ -70,22 +71,17 @@ const SeeAll = () => {
 
   return (
     <div className="w-full">
-      <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
-        <div className="mx-auto bg-white">
-          <div className="flex lg:flex-row flex-col justify-between px-4 py-2 bg-white shadow-xs rounded-sm items-center">
-            <div className="heading flex gap-4 items-center">
-              <Link to='/deliveryBoy/viewDetailInfo'>
-                <img
-                  src={LeftArrow}
-                  alt="Back"
-                  className="size-10 font-bold cursor-pointer"
-                />              
-              </Link>
-              <h1 className="text-2xl my-4 font-[500]">View Delivery Boy Info</h1>
-            </div>
+      <div className="bg-[#FFFFFF] gap-4 text-[#262626] font-semibold">
+        <div className="mx-auto bg-[#FFFAFB]">
+          <PagePath
+            to="/deliveryBoy/viewDetailInfo"
+            title="View Delivery Boy Info"
+          />
+
+          <div className="flex mt-6 justify-center lg:flex-row flex-col px-4 bg-white shadow-xs rounded-sm items-center">
             <div className="relative flex flex-col lg:flex-row gap-8 items-center">
               <div className="relative">
-                <h2 className="text-md font-semibold my-2">Date wise Order</h2>
+                <h2 className="text-md text-start font-semibold my-2">Date wise Order</h2>
                 <div className="flex gap-4">
                   <input
                     type="date"
@@ -106,6 +102,7 @@ const SeeAll = () => {
 
         <div className="my-5 mx-4">
           <div className="overflow-x-auto">
+            <h2 className="text-md text-start font-semibold my-2">Delivery Details</h2>
             <table className="min-w-full rounded-lg border">
               <thead className="text-md">
                 <tr className="bg-[#EEEEEE]">
@@ -124,13 +121,27 @@ const SeeAll = () => {
                     key={item.id}
                     className="border-t border-gray-200 odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-sm"
                   >
-                    <td className="py-3 px-4 text-center font-[500]">{item.id}</td>
-                    <td className="py-3 px-4 text-center font-[500]">{item.date}</td>
-                    <td className="py-3 px-4 text-center font-[500]">{item.product}</td>
-                    <td className="py-3 px-4 text-center font-[500]">{item.quantity}</td>
-                    <td className="py-3 px-4 text-center font-[500]">₹{item.price}</td>
-                    <td className="py-3 px-4 text-center font-[500]">{item.totalPrice}</td>
-                    <td className="py-3 px-4 text-center font-[500]">{item.deliveryAddress}</td>
+                    <td className="py-3 px-4 text-center font-[500]">
+                      {item.id}
+                    </td>
+                    <td className="py-3 px-4 text-center font-[500]">
+                      {item.date}
+                    </td>
+                    <td className="py-3 px-4 text-center font-[500]">
+                      {item.product}
+                    </td>
+                    <td className="py-3 px-4 text-center font-[500]">
+                      {item.quantity}
+                    </td>
+                    <td className="py-3 px-4 text-center font-[500]">
+                      ₹{item.price}
+                    </td>
+                    <td className="py-3 px-4 text-center font-[500]">
+                      {item.totalPrice}
+                    </td>
+                    <td className="py-3 px-4 text-center font-[500]">
+                      {item.deliveryAddress}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -157,7 +168,9 @@ const SeeAll = () => {
                 key={idx}
                 onClick={() => handlePageChange(idx + 1)}
                 className={`p-2 border rounded-lg w-[40px] ${
-                  page === idx + 1 ? "bg-[#FF6584] text-white" : "text-[#FF6584]"
+                  page === idx + 1
+                    ? "bg-[#FF6584] text-white"
+                    : "text-[#FF6584]"
                 }`}
               >
                 {idx + 1}
