@@ -12,15 +12,16 @@ const ViewPayment = () => {
   const grandTotal = paymentData.reduce((total, item) => total + item.amount, 0);
 
   return (
-    <div className="min-h-screen p-6 md:p-12 bg-white text-gray-800 font-sans">
+    <div className="min-h-screen  p-6  text-gray-800 font-sans">
       {/* Header */}
       
-      <div className="flex items-center mb-6">
-      <Link to='/payments'>  <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer mr-4 " />   </Link>     
+      <div className="flex items-center bg-white w-full py-6 mb-4 ">
+      <Link to='/payments'>  <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer mr-4 ml-4 " />   </Link>     
         <h1 className="text-2xl font-semibold mb-1">View Payment</h1>
       </div>
 
       {/* Info */}
+      <div className="bg-white p-5  mb-6">
       <div className="mb-8 grid grid-cols-2 grid-rows-2 gap-x-2 gap-y-2 max-w-md ml-0 mt-7">
   <div className="text-base font-semibold mr-17">Delivery Boy Name:</div>
   <div className="text-base mr-8">Aditya Nikam</div>
@@ -87,6 +88,7 @@ const ViewPayment = () => {
           </div>
           </div>
        
+      </div>
       </div>
     </div>
   );

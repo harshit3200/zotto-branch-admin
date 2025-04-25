@@ -5,9 +5,9 @@ const Setting = () => {
 
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4   ">
+    <div className="min-h-screen bg-gray-100 p-4   ">
       {/* Header */}
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4 mx-4 mb-2 mr-3">
+      <div className="heading flex gap-4 items-center bg-white py-4 px-4 mx-4 mb-3 mr-6">
     
             
             {/* <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer" />         */}
@@ -23,7 +23,7 @@ const Setting = () => {
       <div className="space-y-6 max-w-8xl mx-4 mr-6">
 
         {/* Terms and Conditions Section */}
-        <div className="bg-white   border border-gray-100 p-6 mb-6 ">
+        <div className="bg-white   border border-gray-100 p-6 mb-4 ">
           <div className="flex items-center justify-between mb-4 ">
             <h2 className="text-lg font-semibold text-gray-800 mb-4">Terms & Conditions</h2>
             
@@ -47,7 +47,7 @@ const Setting = () => {
         </div>
 
         {/* Privacy Policy Section */}
-        <div className="bg-white   border border-gray-100 p-6 mb-6 ">
+        <div className="bg-white   border border-gray-100 p-6 mb-4 ">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-gray-800 mb-4">Privacy Policy</h2>
             
