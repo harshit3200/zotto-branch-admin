@@ -70,10 +70,10 @@ const CustomerList = () => {
   }
 
   return (
-    <div className="w-[100%]">
-      <div className="flex lg:flex lg:flex-row flex-col p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
+    <div className="w-[100%] bg-[#FFFAFB] m-3">
+      <div className="flex lg:flex lg:flex-row flex-col p-4 shadow-xs rounded-sm items-center pb-4 mb-4 ">
         <h2 className="text-xl font-semibold ">Customer List</h2>
-        <div className="flex  items-center my-4">
+        <div className="flex  items-center">
           <div className="ml-30 items-center">
             <label>Search:</label>
             <input
