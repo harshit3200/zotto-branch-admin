@@ -62,6 +62,7 @@ const DeliveryBoy = () => {
       phoneNumber: "+911234567897",
       userId: "UK Rider",
     },
+    
   ]);
   
 
@@ -113,7 +114,7 @@ const DeliveryBoy = () => {
         <div className="overflow-x-auto">
           <table className="min-w-full rounded-lg border table-fixed">
             <thead className="text-lg">
-              <tr className="bg-[#FF6584] text-white">
+              <tr className="bg-[#FF95AA] text-white">
                 <th className="w-[19%] py-3 px-4 text-center">SL.No</th>
                 <th className="w-[24%] py-3 px-4 text-center">
                   <span className="flex min-w-30 items-center gap-1 justify-center">
@@ -130,7 +131,7 @@ const DeliveryBoy = () => {
                 paginatedRows.map((item) => (
                   <tr
                     key={item.id}
-                    className="border-t border-gray-200 odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-md"
+                    className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-md"
                   >
                     <td className="w-[19%] py-3 px-4 text-center font-[500]">
                       {item.id}

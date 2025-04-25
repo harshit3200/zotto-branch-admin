@@ -8,7 +8,7 @@ const PagePath = ({to, title, arrowhiddenClass}) => {
   return (
     <div className="heading flex gap-4 items-center p-6 bg-white">
         <CircleArrowLeft onClick={() => navigate(to)} className={`${arrowhiddenClass} size-10  font-bold cursor-pointer`} />
-      <h1 className="text-2xl font-medium">{title}</h1>
+      <h1 className="text-2xl text-start font-medium">{title}</h1>
     </div>
   );
 };

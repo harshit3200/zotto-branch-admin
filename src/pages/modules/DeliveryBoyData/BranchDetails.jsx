@@ -16,7 +16,7 @@ const BranchDetails = () => {
         title="Branch Details"
         arrowhiddenClass="hidden"
       />
-      <div className="Body text-left bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs  py-4 flex flex-col gap-2 ">
+      <div className="Body text-left bg-white min-h-[40vh] min-w-[75vw] shadow-xs  py-4 flex flex-col gap-2 ">
         {/* First row */}
         <div className="flex flex-wrap items-center justify-between gap-11 px-6 w-full">
           <div className="flex flex-col gap-5 min-w-[70%]">

@@ -85,14 +85,9 @@ const ProductList = () => {
 
   return (
     <div className="w-[100%] grid gap-6">
-      {/* <div className="flex lg:flex lg:flex-row flex-col gap-30 p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-2xl font-semibold ">Order Reveive</h2>
-      </div> */}
-
       <PagePath title="Order Receive" arrowhiddenClass="hidden" />
-      
       <div className="bg-white p-6 flex flex-col gap-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
-        <div className="py-3 px-4 border-zinc-400 rounded-lg w-full justify-between max-h-[500px] flex md:max-w-150 sm:w-max-100 lg:max-w-full">
+        <div className="py-3 px-4 border border-[#C0C0C0] rounded-lg w-full justify-between max-h-[500px] flex md:max-w-150 sm:w-max-100 lg:max-w-full">
           <div className="flex">
             <h2 className="text-lg font-semibold min-w-35 flex items-center">
               Order Status
@@ -151,9 +146,9 @@ const ProductList = () => {
             </button>
           </div>
         </div>
-        <div className=" w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
-          <table className="w-full min-h-screen rounded-md overflow-hidden scrollbar-hide">
-            <thead className="bg-[#FF6584] text-white">
+        <div className=" w-full max-h-[500px] overflow-auto border border-[#262626] md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
+          <table className="w-full min-h-screen overflow-hidden scrollbar-hide">
+            <thead className="bg-[#FF95AA] text-white">
               <tr>
                 <th className="p-4">SR.No</th>
                 <th className="p-4 w-[20%]">Customer Info</th>
