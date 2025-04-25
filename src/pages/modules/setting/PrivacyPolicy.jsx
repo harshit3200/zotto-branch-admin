@@ -5,9 +5,9 @@ const PrivacyPolicy = () => {
 
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4   ">
+    <div className="min-h-screen bg-gray-100 p-5   ">
       {/* Header */}
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4 mx-4 mb-2 mr-5">
+      <div className="heading flex gap-4 items-center bg-white py-4 px-4 mx-3 mb-3">
     
             
             <Link to='/settings'> <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer" />    </Link>    
@@ -20,7 +20,7 @@ const PrivacyPolicy = () => {
     
 
       {/* Content wrapper */}
-      <div className="space-y-6 max-w-8xl mx-4 mr-6">
+      <div className="space-y-6 max-w-8xl mx-3">
 
         {/* Privacy Policy Section */}
         <div className="bg-white   border border-gray-100 p-6 mb-0">
