@@ -84,28 +84,28 @@ const data = [
       product: "Whisper Ultra",
       quantity: 2,
       status: "Rejected",
-      amount: "¥240",
+      amount: "₹240",
     },
     {
       tracking: "84564564",
       product: "Stayfree",
       quantity: 2,
       status: "Pending",
-      amount: "¥240",
+      amount: "₹240",
     },
     {
       tracking: "84564564",
       product: "Nine",
       quantity: 9,
       status: "Announced",
-      amount: "¥240",
+      amount: "₹240",
     },
     {
       tracking: "84864864",
       product: "TOTAL ORDER",
       quantity: 13,
       status: "TOTAL AMOUNT",
-      amount: "¥720",
+      amount: "₹720",
     },
   ];
 
@@ -123,7 +123,7 @@ const data = [
   };
 
   return (
-    <div className="p-5 font-sans ">
+    <div className="p-5 bg-[#FFFFFF] ">
       <header className="">
         <h1 className="flex text-2xl font-bold mb-2">Hi, Ayush</h1>
         <h2 className="flex text-2xl font-bold">
@@ -135,16 +135,16 @@ const data = [
         {stats.map((stat, index) => (
           <div
             key={index}
-            className="bg-gray-100 p-5 rounded-lg shadow-sm border border-[#096DD9] mt-4"
+            className="p-5 rounded-lg shadow-sm border border-[#096DD9] mt-4"
           >
-            <h3 className="text-gray-600 text-sm text-left">{stat.title}</h3>
+            <h3 className="text-[#212529BF] text-sm text-left">{stat.title}</h3>
             <div className="flex justify-between items-center my-4">
               <span className="text-2xl font-bold">{stat.value}</span>
               <span className="text-green-600 bg-green-100 border-green-300 text-base">
                 {stat.percentage}
               </span>
             </div>
-            <p className=" text-sm">
+            <p className="text-sm text-[#212529BF]">
               You made an extra{" "}
               <span className="text-green-500">{stat.extra}</span> this month
             </p>

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MoveLeft } from "lucide-react";
 import profileImg from "../../../assets/profileImg.png";
+import PagePath from "../../../components/PagePath";
 
 const EditCustomer = ({ onClose }) => {
   const navigate = useNavigate();

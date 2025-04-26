@@ -1,5 +1,6 @@
 import { useState } from "react";
 import OrderNotificationCard from "../../../components/OrderNotificationCard";
+import PagePath from "../../../components/PagePath";
 
 const notifications = [
   {
@@ -80,10 +81,14 @@ const Notification = () => {
   );
 
   return (
-    <div>
-      <div className="flex lg:flex lg:flex-row flex-col gap-30 p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
+    <div className="w-full flex flex-col gap-6">
+      {/* <div className="flex lg:flex lg:flex-row flex-col gap-30 p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
         <h2 className="text-2xl font-semibold ">Notification</h2>
-      </div>
+      </div> */}
+      <PagePath
+        title="Notification"
+        arrowhiddenClass="hidden"
+      />
 
       <div className="grid gap-7 p-3 bg-[#FFFFFF]">
         <div className="flex gap-16  border-b border[#9A9A9A] px-9">
