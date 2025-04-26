@@ -75,8 +75,8 @@ const ProductList = () => {
             <label className=" font-medium text-gray-700">Search:</label>
             <input
               type="text"
-              placeholder="Search by product name"
-              className="border p-2 rounded w-full"
+            
+              className="border px-2 py-1 rounded"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
