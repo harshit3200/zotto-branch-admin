@@ -84,7 +84,7 @@ const DeliveryBoy = () => {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-[#FFFAFB]">
       {/* Search Bar */}
       <div className="flex justify-between items-center py-4 my-4 bg-white">
         <h1 className="text-2xl mx-6 font-semibold">Delivery Boy List</h1>
