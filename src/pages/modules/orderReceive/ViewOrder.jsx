@@ -21,7 +21,8 @@ const ViewProductDetails = () => {
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4">
-      <PagePath to="/orderreceive" title="View Order / Assign Delivery" />
+      {/* <PagePath to="/orderreceive" title="View Order / Assign Delivery" /> */}
+      <PagePath path="/orderreceive" text="View Order / Assign Delivery" />
 
       <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
         {/* img */}

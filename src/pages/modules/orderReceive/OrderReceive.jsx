@@ -85,7 +85,7 @@ const ProductList = () => {
 
   return (
     <div className="w-[100%] grid gap-6">
-      <PagePath title="Order Receive" arrowhiddenClass="hidden" />
+      <PagePath text="Order Receive"  />
       <div className="bg-white p-6 flex flex-col gap-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
         <div className="py-3 px-4 border border-[#C0C0C0] rounded-lg w-full justify-between max-h-[500px] flex md:max-w-150 sm:w-max-100 lg:max-w-full">
           <div className="flex">
@@ -187,7 +187,7 @@ const ProductList = () => {
                   >
                     {customer.orderStatus}
                   </td>
-                  <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3 h-35">
+                  <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3 ">
                     <Link to="/orderreceive/vieworder">
                       <button className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
                         <VscEye />
