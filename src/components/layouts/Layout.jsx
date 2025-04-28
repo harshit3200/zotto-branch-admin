@@ -17,7 +17,7 @@ const Layout = ({ children, hideSidebarAndHeader = false }) => {
       {/* Main content */}
       <div className="flex flex-col flex-1">
         {!hideSidebarAndHeader && <Header />}
-        <main className="flex-1 overflow-y-scroll scrollbar-hide">
+        <main className="flex-1 overflow-y-scroll scrollbar-hide m-6">
           {children}
         </main>
       </div>

@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { IoIosArrowDown } from "react-icons/io";
 import { VscEye } from "react-icons/vsc";
+import PagePath from "../../../components/PagePath"
 
 const Payments = () => {
   const navigate=useNavigate()
@@ -91,8 +92,9 @@ const Payments = () => {
 
   return (
     <div className="w-full text-start">
+       <PagePath text="Payment" />
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
-        <h1 className="text-2xl font-semibold">Payments</h1>
+        {/* <h1 className="text-2xl font-semibold">Payments</h1> */}
         <div className="mx-auto mt-3 bg-white">
           <div className="flex lg:flex-row flex-col justify-between px-4 py-2 bg-white shadow-xs rounded-sm items-center">
             <div className="relative w-[48%]">

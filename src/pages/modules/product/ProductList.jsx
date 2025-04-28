@@ -6,7 +6,7 @@ import { FiTrash2 } from "react-icons/fi";
 import { VscEye,} from "react-icons/vsc";
 import { FaEdit } from "react-icons/fa";
 import product1 from '../../../assets/product1.png';
-import { FaPlus } from "react-icons/fa";
+import PagePath2 from "../../../components/PagePath2";
 
 const ProductList = () => {
   const [rows, setRows] = useState([
@@ -20,6 +20,7 @@ const ProductList = () => {
     const [page, setPage] = useState(1);
        const [search, setSearch] = useState("");
         const [rowsPerPage, setRowsPerPage] = useState(10);
+        const [searchTerm, setSearchTerm] = useState("");
         const filteredRows = rows.filter((row) =>
       row.productName.toLowerCase().includes(search.toLowerCase())
     );
@@ -39,24 +40,24 @@ const ProductList = () => {
       setSelectedBranch(branch);
       setIsOpen(false); // close accordion after selection
     };
+
+    const handleSearchTerm = (e) => {
+      setSearchTerm(e.target.value);
+      // optionally: do filtering or API calls here
+    };
+  
     
 
   return (
     <div className="w-[100%]">
-      <div className="flex lg:flex lg:flex-row flex-col gap-30 p-2 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-2xl font-semibold ">Product List</h2>
-        <div className="flex justify-between items-center my-2">
-          <div className="flex gap-2 items-center"><label>Search:</label>
-            <input
-              type="text"
-              placeholder=""
-              className="border p-2 rounded"
-              // value={searchTerm}
-              // onChange={handleSearchTerm}
-            />
-          </div>
-        </div>
-      </div>
+     <PagePath2
+        title="Product List"
+        showSearch={true}
+        searchTerm={searchTerm}
+        handleSearchTerm={handleSearchTerm}
+        addButtonLink="/products/addProduct"
+        addButtonText="Add "
+      />
 
       <div className="bg-white p-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
         <div className=" w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">

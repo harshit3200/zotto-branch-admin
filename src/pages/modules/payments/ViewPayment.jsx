@@ -1,6 +1,5 @@
 import React from "react";
-import LeftArrow from "../../../assets/LeftArrow.svg";
-import { Link } from "react-router-dom";
+import PagePath from "../../../components/PagePath"
 
 const ViewPayment = () => {
   const paymentData = [
@@ -14,12 +13,13 @@ const ViewPayment = () => {
   return (
     <div className="min-h-screen p-6 md:p-12 bg-white text-gray-800 font-sans">
       {/* Header */}
-      <div className="flex items-center mb-6">
+      {/* <div className="flex items-center mb-6">
         <Link to='/payments'>
           <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer mr-4" />                
         </Link>
         <h1 className="text-2xl font-semibold">View Payment</h1>
-      </div>
+      </div> */}
+      <PagePath text="View Payment" path="/payments" />
 
       {/* Info */}
       <div className="mb-8 grid grid-cols-2 grid-rows-2 gap-x-4 gap-y-2 max-w-md">
