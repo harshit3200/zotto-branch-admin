@@ -5,6 +5,7 @@ import EditCustomer from "./EditCustomer";
 // import { LuArrowUpDown } from "react-icons/lu";
 import { VscEye } from "react-icons/vsc";
 import PagePath from "../../../components/PagePath";
+import PagePath2 from "../../../components/PagePath2"
 
 const customersData = [
   {
@@ -48,6 +49,7 @@ const CustomerList = () => {
   const [customers, setCustomers] = useState(customersData);
   const [searchQuery, setSearchQuery] = useState("");
   const [addCustomer, setAddCustomer] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const [viewCustomer, setViewCustomer] = useState(null);
   // const [ViewCustomerOrder, setViewCustomerOrder] = useState(null);
   const [blockedUsers, setBlockedUsers] = useState({});
@@ -70,17 +72,32 @@ const CustomerList = () => {
     return <EditCustomer onClose={() => setViewCustomer(false)} />;
   }
 
+  const handleSearchTerm = (e) => {
+    setSearchTerm(e.target.value);
+    // optionally: do filtering or API calls here
+  };
+
   return (
-    <div className="w-[100%] bg-[#FFFAFB] p-4">
-      <div className="flex lg:flex lg:flex-row flex-col p-4 shadow-xs rounded-sm items-center pb-4 mb-4 ">
+    <div className="w-[100%] bg-[#FFFAFB] ">
+      {/* <div className="flex lg:flex lg:flex-row flex-col p-4 shadow-xs rounded-sm items-center pb-4 mb-4 ">
         <h2 className="text-xl font-semibold ">Customer List</h2>
         <div className="flex  items-center">
         
         </div>
         
-      </div>
+      </div> */}
+       <PagePath2
+              title="Customer List"
+              // showSearch={true}
+              searchTerm={searchTerm}
+              handleSearchTerm={handleSearchTerm}
+              addButtonLink="/customer/addProduct"
+              addButtonText="Add "
+            />
 
-      <div className="min-h-screen flex flex-col gap-6 rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
+
+
+      <div className="min-h-screen flex flex-col gap-6 rounded-lg shadow-md overflow-x-auto lg:max-w-full bg-white ">
    
       <div className="flex gap-2 items-center">
             <label>Search:</label>

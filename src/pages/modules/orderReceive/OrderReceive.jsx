@@ -8,11 +8,8 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { MdOutlineCalendarToday } from "react-icons/md";
 
-import { FiTrash2 } from "react-icons/fi";
 import { VscEye } from "react-icons/vsc";
-import { FaEdit } from "react-icons/fa";
 import product1 from "../../../assets/product1.png";
-import { FaPlus } from "react-icons/fa";
 import PagePath from "../../../components/PagePath";
 
 const ProductList = () => {
@@ -29,7 +26,7 @@ const ProductList = () => {
   // calander
   const [selectedDate, setSelectedDate] = useState(null);
 
-  const [rows, setRows] = useState([
+  const [rows] = useState([
     {
       id: 1,
       customerInfo: `Brooklyn Simmons +919876543210 example@gmail.com Address: 2715 Ash Dr. San Jose, South Dakota 83475`,
@@ -68,8 +65,8 @@ const ProductList = () => {
   ]);
 
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
-  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [search] = useState("");
+  const [rowsPerPage] = useState(10);
   const filteredRows = rows.filter((row) =>
     row.productName.toLowerCase().includes(search.toLowerCase())
   );
@@ -85,7 +82,7 @@ const ProductList = () => {
 
   return (
     <div className="w-[100%] grid gap-6">
-      <PagePath title="Order Receive" arrowhiddenClass="hidden" />
+      <PagePath text="Order Receive"  />
       <div className="bg-white p-6 flex flex-col gap-6 min-h-screen rounded-lg shadow-md overflow-x-auto lg:max-w-full ">
         <div className="py-3 px-4 border border-[#C0C0C0] rounded-lg w-full justify-between max-h-[500px] flex md:max-w-150 sm:w-max-100 lg:max-w-full">
           <div className="flex">
@@ -187,7 +184,7 @@ const ProductList = () => {
                   >
                     {customer.orderStatus}
                   </td>
-                  <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3 h-35">
+                  <td className="p-4 flex justify-center h-20 items-center md:mt-4.5 gap-3 ">
                     <Link to="/orderreceive/vieworder">
                       <button className="text-[#FF6584] cursor-pointer hover:text-[#FF6586]">
                         <VscEye />

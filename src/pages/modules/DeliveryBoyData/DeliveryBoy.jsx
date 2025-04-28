@@ -87,9 +87,10 @@ const DeliveryBoy = () => {
 
   return (
     <div className="w-full grid gap-6">
-      {/* Search Bar */}
+  
       <div className="flex items-center bg-white">
         <PagePath
+        text="Delivery Boy List"
           title="Delivery Boy List"
           arrowhiddenClass="hidden"
         />

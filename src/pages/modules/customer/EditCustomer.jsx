@@ -59,7 +59,7 @@ const EditCustomer = ({ onClose }) => {
     <>
       <div className="bg-[#FFFAFB] rounded-lg shadow">
         {/* Header */}
-        <div className="p-4 shadow-xs rounded-sm mb-3 flex gap-2 py-3 bg-white m-4">
+        {/* <div className="p-4 shadow-xs rounded-sm mb-3 flex gap-2 py-3 bg-white m-4">
           <button
             onClick={onClose}
             className="cursor-pointer text-lg mr-3 rounded-full border-2 p-1"
@@ -69,7 +69,8 @@ const EditCustomer = ({ onClose }) => {
           <p className="lg:text-2xl md:text-xl text-sm font-semibold">
             View Customer Info
           </p>
-        </div>
+        </div> */}
+        <PagePath text="View Customer Info" path="/customers" />
 
         {/* <div className="bg-white p-4"> */}
 

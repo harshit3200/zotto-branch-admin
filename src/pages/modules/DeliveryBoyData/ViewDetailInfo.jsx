@@ -1,11 +1,8 @@
 import React, { useState } from "react";
-import LeftArrow from "../../../assets/LeftArrow.svg";
-import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import PagePath from "../../../components/PagePath";
 
 const ViewDetailInfo = () => {
-  const navigate = useNavigate();
 
   const [rows] = useState([
     {
@@ -65,14 +62,12 @@ const ViewDetailInfo = () => {
     branch: "234 Main St, Delhi",
   });
 
-  const goToSeeAll = () => {
-    navigate("/seeAll");
-  };
+
 
   return (
     <div className="container">
       <div className="bg-white ">
-        <PagePath to="/deliveryBoy" title="View Delivery Boy Info" />
+        <PagePath to="/deliveryBoy" title="View Delivery Boy Info"  text="View Delivery Boy Info" path="/deliveryboy"/>
       </div>
 
       <div className="my-3 gap-4 bg-[#FFFFFF] text-gray-600 font-semibold ">

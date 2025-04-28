@@ -1,23 +1,15 @@
 import React from 'react'
-import LeftArrow from '../../../assets/LeftArrow.svg'
-import { Link} from 'react-router-dom'
-const TermsCondition = () => {
+import PagePath from "../../../components/PagePath"
+const TermsCondition = () => { 
 
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4   ">
+    <div className="min-h-screen bg-white p-4   ">
       {/* Header */}
       <div className="heading flex gap-4 items-center bg-white py-4 px-4 mx-3 mb-3">
-    
-            
-           <Link to='/settings'> <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer" />  </Link>       
-            <div className='flex flex-row justify-between items-center w-full'>
-           
-            <h1 className="text-3xl my-4 font-[500] ">Setting</h1>
-           
-            </div>
+
+          <PagePath text="Terms & Condition" path="/settings" />
           </div>
-    
 
       {/* Content wrapper */}
       <div className="space-y-6 max-w-8xl mx-3">
