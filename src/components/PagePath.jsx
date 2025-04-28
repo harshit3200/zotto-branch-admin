@@ -1,17 +1,28 @@
-import { useNavigate } from "react-router-dom";
-import { CircleArrowLeft } from 'lucide-react';
+
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
+// import LeftArrow from "../../src/assets/LeftArrow.svg";
+import { FaRegArrowAltCircleLeft } from "react-icons/fa";
+
+const PagePath = ({ text ,path, onClick }) => {
+    const navigate = useNavigate()
+
+      const handleClick = () => {
+        if (onClick) {
+          onClick(); // Execute custom function if provided
+        } else if (path) {
+          navigate(path);
+        }
+      };
+      
+      return (
+         <div className="flex justify-start p-6 gap-5 bg-white shadow-xs rounded-sm text-center items-center">
+           {path ? <   FaRegArrowAltCircleLeft className="scale-150" onClick={handleClick}/> : null}
+            <h2 onClick={handleClick} className="text-xl font-semibold">{text}</h2>
+        </div>
+      )
+}
+
+export default PagePath
 
 
-
-const PagePath = ({to, title, arrowhiddenClass}) => {
-    const navigate = useNavigate();
-  return (
-    <div className="heading flex gap-4 items-center p-6 bg-white">
-        <CircleArrowLeft onClick={() => navigate(to)} className={`${arrowhiddenClass} size-10  font-bold cursor-pointer`} />
-      <h1 className="text-2xl text-start font-medium">{title}</h1>
-    </div>
-  );
-};
-
-
-export default PagePath;

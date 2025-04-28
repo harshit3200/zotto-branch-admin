@@ -79,6 +79,14 @@ const PublicRoute = () => {
           </Layout>
         }
       />
+      <Route
+        path="/products/addproduct"
+        element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+            <ViewProduct />
+          </Layout>
+        }
+      />
 
       {/* Order Receive routes */}
       <Route

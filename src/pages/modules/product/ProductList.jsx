@@ -1,8 +1,14 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { VscEye } from "react-icons/vsc";
-import product1 from "../../../assets/product1.png";
-import PagePath from "../../../components/PagePath";
+
+import { MdOutlineKeyboardArrowUp } from "react-icons/md";
+import { IoIosArrowDown } from "react-icons/io";
+import { FiTrash2 } from "react-icons/fi";
+import { VscEye,} from "react-icons/vsc";
+import { FaEdit } from "react-icons/fa";
+import product1 from '../../../assets/product1.png';
+import PagePath2 from "../../../components/PagePath2";
+
 
 const ProductList = () => {
   const [rows] = useState([
@@ -43,9 +49,17 @@ const ProductList = () => {
     },
   ]);
 
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
-  const [rowsPerPage] = useState(10);
+
+    const [page, setPage] = useState(1);
+       const [search, setSearch] = useState("");
+        const [rowsPerPage, setRowsPerPage] = useState(10);
+        const [searchTerm, setSearchTerm] = useState("");
+        const filteredRows = rows.filter((row) =>
+      row.productName.toLowerCase().includes(search.toLowerCase())
+    );
+     const paginatedRows = filteredRows.slice((page - 1) * rowsPerPage, page * rowsPerPage);
+      const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
 
   const filteredRows = rows.filter((row) =>
     row.productName.toLowerCase().includes(search.toLowerCase())
@@ -58,30 +72,29 @@ const ProductList = () => {
 
   const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
 
-  const handlePageChange = (newPage) => {
-    if (newPage > 0 && newPage <= totalPages) setPage(newPage);
-  };
+    const handleSelect = (branch) => {
+      setSelectedBranch(branch);
+      setIsOpen(false); // close accordion after selection
+    };
+
+    const handleSearchTerm = (e) => {
+      setSearchTerm(e.target.value);
+      // optionally: do filtering or API calls here
+    };
+  
+    
 
   return (
-    <div className="w-full grid gap-6">
-      <div className="flex bg-white lg:flex-row flex-col shadow-xs rounded-sm items-center">
-        <PagePath title="Product List" arrowhiddenClass="hidden" />
-      </div>
+    <div className="w-[100%]">
+     <PagePath2
+        title="Product List"
+        showSearch={true}
+        searchTerm={searchTerm}
+        handleSearchTerm={handleSearchTerm}
+        addButtonLink="/products/addProduct"
+        addButtonText="Add "
+      />
 
-      <div className="p-6 grid gap-6 bg-white">
-        {/* Search */}
-        <div className="flex items-center">
-          <div className="flex items-center">
-            <label className=" font-medium text-gray-700">Search:</label>
-            <input
-              type="text"
-            
-              className="border px-2 py-1 rounded"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-        </div>
 
         {/* Table */}
         <div className="min-h-auto border flex flex-col gap-6 overflow-x-auto lg:max-w-full">
