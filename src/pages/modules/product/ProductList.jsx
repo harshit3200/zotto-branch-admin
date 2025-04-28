@@ -60,18 +60,6 @@ const ProductList = () => {
      const paginatedRows = filteredRows.slice((page - 1) * rowsPerPage, page * rowsPerPage);
       const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
 
-
-  const filteredRows = rows.filter((row) =>
-    row.productName.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const paginatedRows = filteredRows.slice(
-    (page - 1) * rowsPerPage,
-    page * rowsPerPage
-  );
-
-  const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
-
     const handleSelect = (branch) => {
       setSelectedBranch(branch);
       setIsOpen(false); // close accordion after selection
@@ -183,7 +171,7 @@ const ProductList = () => {
           </div>
         </div>
       </div>
-    </div>
+   
   );
 };
 
