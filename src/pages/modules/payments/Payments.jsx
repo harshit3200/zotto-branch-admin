@@ -91,17 +91,20 @@ const Payments = () => {
   const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
 
   return (
+
     <div className="w-full text-start">
        <PagePath text="Payment" />
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
         {/* <h1 className="text-2xl font-semibold">Payments</h1> */}
+
+   
         <div className="mx-auto mt-3 bg-white">
-          <div className="flex lg:flex-row flex-col justify-between px-4 py-2 bg-white shadow-xs rounded-sm items-center">
+          <div className="flex lg:flex-row flex-col justify-between px-1 py-2 bg-white shadow-xs rounded-sm items-center">
             <div className="relative w-[48%]">
-              <h2 className="text-lg font-semibold my-2">Select Payment Mode</h2>
+              <h2 className="text-lg font-semibold mb-1">Select Payment Mode</h2>
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-full px-4 py-4 text-left font-semibold border rounded-md border-zinc-200 text-gray-800 flex justify-between items-center relative"
+                className="w-120 px-4 py-4 text-left font-semibold border rounded-md border-gray-300 text-gray-800 flex justify-between items-center relative"
               >
                 {selectedBranch}
                 <span className="text-lg">
@@ -129,20 +132,20 @@ const Payments = () => {
             </div>
 
             <div className="relative w-[48%]">
-              <h2 className="text-lg font-semibold my-2">
+              <h2 className="text-lg font-semibold mb-1">
                 Select Date to View Payments List
               </h2>
               <input
                 type="date"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full px-4 py-4 border rounded-md border-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#FF6584]"
+                className="w-120 px-4 py-4 border  rounded-md border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF6584]"
               />
             </div>
           </div>
         </div>
 
-        <div className="my-6">
+        <div className="my-7 ml-1 ">
           <h3 className="text-lg font-semibold mb-2">Payment List</h3>
           <div className="overflow-x-auto">
             <table className="min-w-full rounded-lg border">
