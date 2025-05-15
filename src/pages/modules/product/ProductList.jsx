@@ -69,9 +69,9 @@ const ProductList = () => {
           <table className="w-full min-h-[550px] overflow-hidden scrollbar-hide">
             <thead className="bg-rose-400 text-white">
               <tr>
-                <th className="p-4">SR.No</th>
-                <th className="p-4">
-                  <div className="flex items-center">
+                <th className="w-[19%] py-5 px-14 text-left">SR.No</th>
+                <th className="w-[24%] py-5 px-14 text-center">
+                  <div className="flex min-w-30 items-center gap-1 j">
                     Product Name{" "}
                     <LuArrowUpDown
                       className={`ml-2 cursor-pointer ${
@@ -81,8 +81,8 @@ const ProductList = () => {
                     />
                   </div>
                 </th>
-                <th className="p-4">
-                  <div className="flex items-center justify-center">
+                <th className="w-[24%] py-5 px-4 text-center">
+                  <div className="flex min-w-30 items-center justify-center">
                     Brand{" "}
                     <LuArrowUpDown
                       className={`ml-2 cursor-pointer ${
@@ -92,8 +92,10 @@ const ProductList = () => {
                     />
                   </div>
                 </th>
-                <th className="p-4">Available Product Quantity</th>
-                <th className="p-4">Action</th>
+                <th className="w-[19%] py-5 px-4 text-center">
+                  Available Product Quantity
+                </th>
+                <th className="w-[19%] py-5 px-4 text-center">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -102,22 +104,24 @@ const ProductList = () => {
                   key={product._id}
                   className="odd:bg-[#FFFAFB] even:bg-white"
                 >
-                  <td className="p-4 text-center">
+                  <td className="w-[19%] py-4 px-19 text-left font-[500]">
                     {(allProducts?.currentPage - 1) * limit + (index + 1)}
                   </td>
-                  <td className="p-4 ">
-                    <div className="flex items-center gap-6">
+                  <td className="w-[24%] py-4 px-4 font-[500]">
+                    <div className="flex items-center justify-start gap-8">
                       <img
                         src={product.image || product1}
                         alt={product.productName}
                         className="w-16 h-16 rounded"
                       />
-                      <p>{product.productName}</p>
+                      <p className="text-left">{product.productName}</p>
                     </div>
                   </td>
-                  <td className="p-4 text-center align-middle">{product.brand}</td>
-                  <td className="p-4">
-                    <div className="flex gap-2 justify-center">
+                  <td className="w-[19%] py-5 px-4 text-center font-[500]">
+                    {product.brand}
+                  </td>
+                  <td className="w-[19%] py-5 px-4 text-center font-[500]">
+                    <div className="flex items-center justify-center">
                       {product.availableProductQuantity > 0 ? (
                         <p className="text-rose-400">
                           {product.availableProductQuantity}
@@ -127,10 +131,10 @@ const ProductList = () => {
                       )}
                     </div>
                   </td>
-                  <td className="p-4 text-center">
-                    <Link to={`/products/view-product/${product._id}`}>
+                  <td className="w-[19%] py-4 px-4 text-center font-[500]">
+                    <Link to={`/products/view-product/${product.id}`}>
                       <button className="text-[#FF6584] hover:text-[#FF6586] flex justify-center items-center mx-auto">
-                        <VscEye size={20} />
+                        <VscEye size={25} />
                       </button>
                     </Link>
                   </td>

@@ -33,8 +33,15 @@ const ViewProductDetails = () => {
           <div className="flex gap-2 my-10 flex-col">
             <h2 className="font-medium text-xl capitalize text-left">Image</h2>
             {productDetails?.image?.map((img, index) => (
-              <div key={index} className="border border-zinc-300 flex items-center w-[64%]">
-                <img src={img} alt={productDetails?.productName} className="size-30" />
+              <div
+                key={index}
+                className="border border-zinc-300 flex items-center w-[40%] py-6 px-5 "
+              >
+                <img
+                  src={img}
+                  alt={productDetails?.productName}
+                  className="size-30"
+                />
               </div>
             ))}
           </div>
@@ -44,7 +51,7 @@ const ViewProductDetails = () => {
                 Brand Name
               </h2>
               <p className="text-base flex items-center font-normal border border-zinc-300 p-3">
-            {productDetails?.brandName}
+                {productDetails?.brandName}
               </p>
             </div>
             <div className="flex gap-2 my-10 flex-col w-[30%]">

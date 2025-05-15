@@ -62,9 +62,7 @@ const DeliveryBoy = () => {
       phoneNumber: "+911234567897",
       userId: "UK Rider",
     },
-    
   ]);
-  
 
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -87,18 +85,16 @@ const DeliveryBoy = () => {
 
   return (
     <div className="w-full grid gap-6">
-  
       <div className="flex items-center bg-white">
         <PagePath
-        text="Delivery Boy List"
+          text="Delivery Boy List"
           title="Delivery Boy List"
           arrowhiddenClass="hidden"
         />
       </div>
 
       <div className="bg-[#FFFFFF] flex p-6 flex-col gap-6 text-gray-600 font-semibold">
-
-      <div className="flex gap-2 items-center">
+        <div className="flex gap-2 items-center">
           <label>Search:</label>
           <input
             type="text"
@@ -155,17 +151,19 @@ const DeliveryBoy = () => {
                     </td>
                     <td className="w-[19%] py-3 px-4 text-center font-[500]">
                       <div className="flex items-center justify-center">
-                        <Link to='/deliveryBoy/viewDetailInfo'>
+                        <Link to="/deliveryBoy/viewDetailInfo">
                           <VscEye className="text-xl text-[#FF6584]" />
                         </Link>
-                        
                       </div>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="text-center py-6 text-gray-500 italic">
+                  <td
+                    colSpan="5"
+                    className="text-center py-6 text-gray-500 italic"
+                  >
                     No results found.
                   </td>
                 </tr>
@@ -178,10 +176,7 @@ const DeliveryBoy = () => {
         <div className="flex justify-between items-center text-xl text-gray-700">
           <span>
             Showing{" "}
-            {filteredRows.length === 0
-              ? 0
-              : (page - 1) * rowsPerPage + 1}{" "}
-            to{" "}
+            {filteredRows.length === 0 ? 0 : (page - 1) * rowsPerPage + 1} to{" "}
             {Math.min(page * rowsPerPage, filteredRows.length)} of{" "}
             {filteredRows.length} entries
           </span>
@@ -199,10 +194,11 @@ const DeliveryBoy = () => {
               <button
                 key={idx}
                 onClick={() => handlePageChange(idx + 1)}
-                className={`p-2 border rounded-lg w-[40px] ${page === idx + 1
+                className={`p-2 border rounded-lg w-[40px] ${
+                  page === idx + 1
                     ? "bg-[#FF6584] text-white"
                     : "text-[#FF6584]"
-                  }`}
+                }`}
               >
                 {idx + 1}
               </button>
