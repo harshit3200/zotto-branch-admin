@@ -1,3 +1,4 @@
+import { useState } from "react";
 const Pagination = ({
   currentPage,
   totalPage,
@@ -74,3 +75,5 @@ const Pagination = ({
     </div>
   );
 };
+
+export default Pagination

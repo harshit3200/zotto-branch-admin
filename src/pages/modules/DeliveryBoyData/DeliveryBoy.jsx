@@ -23,7 +23,7 @@ const DeliveryBoy = () => {
   }
 
   const totalPages = Math.ceil((deliveryBoys?.totalDeliveryBoys || 0) / limit);
-  
+
   const handlePageChange = (newPage) => {
     setPage(newPage);
   };
@@ -35,15 +35,13 @@ const DeliveryBoy = () => {
 
   return (
     <div className="w-full grid gap-6">
-      <div className="flex items-center bg-white">
-        <PagePath2
-          title="Delivery Boy List"
-          showSearch={true}
-          searchTerm={search}
-          handleSearchTerm={(e) => setSearch(e.target.value)}
-          showAddButton={false}
-        />
-      </div>
+      <PagePath2
+        title="Delivery Boy List"
+        showSearch={true}
+        searchTerm={search}
+        handleSearchTerm={(e) => setSearch(e.target.value)}
+        showAddButton={false}
+      />
       <div className="bg-[#FFFFFF] flex p-6 flex-col gap-6 text-gray-600 font-semibold">
         <div className="overflow-x-auto">
           <table className="min-w-full rounded-lg border table-fixed">
@@ -108,7 +106,7 @@ const DeliveryBoy = () => {
             </tbody>
           </table>
         </div>
-        
+
         <div className="flex justify-between items-center text-xl text-gray-700">
           <span>
             Showing{" "}
@@ -119,7 +117,7 @@ const DeliveryBoy = () => {
             {Math.min(page * limit, deliveryBoys?.totalDeliveryBoys || 0)} of{" "}
             {deliveryBoys?.totalDeliveryBoys || 0} entries
           </span>
-          
+
           <Pagination
             currentPage={page}
             totalPage={totalPages}
