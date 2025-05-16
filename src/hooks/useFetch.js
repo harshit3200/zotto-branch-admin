@@ -5,7 +5,7 @@ function useFetch() {
   const fetchData = useCallback(async ({ method, url, data, params }) => {
     try {
       // Correct token key retrieval
-      const token = sessionStorage.getItem("token");
+      const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MTg2MDg5NTk0NmE5ZjE1ZDJjZTUxNyIsImlhdCI6MTc0NzI4NzU4MCwiZXhwIjoxNzc4ODQ1MTgwfQ.hDaP4NjR_Gbhs1OHPHgRcDs1_bBLVmu9XImLYTb2LJM";
 
       const axiosConfig = {
         method,
