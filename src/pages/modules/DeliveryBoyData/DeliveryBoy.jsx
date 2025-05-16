@@ -23,7 +23,7 @@ const DeliveryBoy = () => {
   }
 
   const totalPages = Math.ceil((deliveryBoys?.totalDeliveryBoys || 0) / limit);
-  
+
   const handlePageChange = (newPage) => {
     setPage(newPage);
   };
@@ -106,7 +106,7 @@ const DeliveryBoy = () => {
             </tbody>
           </table>
         </div>
-        
+
         <div className="flex justify-between items-center text-xl text-gray-700">
           <span>
             Showing{" "}
@@ -117,7 +117,7 @@ const DeliveryBoy = () => {
             {Math.min(page * limit, deliveryBoys?.totalDeliveryBoys || 0)} of{" "}
             {deliveryBoys?.totalDeliveryBoys || 0} entries
           </span>
-          
+
           <Pagination
             currentPage={page}
             totalPage={totalPages}
