@@ -7,7 +7,7 @@ import useDeliveryBoy from "../../../hooks/deliveryBoyData/useDeliveryBoy";
 import Pagination from "../../../components/Pagination";
 
 const DeliveryBoy = () => {
-  const { deliveryBoys, loading, fetchDeliveryBoyList } = useDeliveryBoy();
+  const { deliveryBoys, loading, fetchDeliveryBoyList, resetDeliveryBoyDetails } = useDeliveryBoy();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState("");
@@ -32,7 +32,7 @@ const DeliveryBoy = () => {
     setLimit(newLimit);
     setPage(1);
   };
-
+ console.log(deliveryBoys);
   return (
     <div className="w-full grid gap-6">
         <PagePath2
@@ -90,7 +90,7 @@ const DeliveryBoy = () => {
                     <td className="w-[19%] py-3 px-4 text-center font-[500]">
                       <div className="flex items-center justify-center">
                         <Link to={`/deliveryBoy/viewDetailInfo/${item._id}`}>
-                          <VscEye className="text-xl text-[#FF6584]" />
+                          <button onClick={resetDeliveryBoyDetails}><VscEye className="text-xl text-[#FF6584]" /></button>
                         </Link>
                       </div>
                     </td>

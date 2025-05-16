@@ -3,6 +3,7 @@ import useFetch from '../useFetch';
 import { useRecoilState } from 'recoil';
 import { deliveryBoyListAtom, deliveryBoyDetailsAtom } from '../../state/deliveryBoyDataState/deliveryBoyState';
 import conf from "../../config/index";
+import { toast } from 'react-toastify';
 
 const useDeliveryBoy = () => {
     const [fetchData] = useFetch();
@@ -28,7 +29,7 @@ const useDeliveryBoy = () => {
                 setDeliveryBoys(res);
             }
         } catch (error) {
-            console.log("An error occurred while fetching the Delivery Boys.");
+            toast.error("An error occurred while fetching the Delivery Boys.");
         } finally {
             setLoading(false);
         }
@@ -52,6 +53,9 @@ const useDeliveryBoy = () => {
             setLoading(false);
         }
     }
-    return { deliveryBoys, deliveryBoyDetails, loading, fetchDeliveryBoyList, fetchDeliveryBoyDetails };
+    const resetDeliveryBoyDetails = () => {
+        setDeliveryBoyDetails(null);
+    }
+    return { deliveryBoys, deliveryBoyDetails, loading, fetchDeliveryBoyList, fetchDeliveryBoyDetails, resetDeliveryBoyDetails };
 }
 export default useDeliveryBoy;
