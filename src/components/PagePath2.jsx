@@ -2,13 +2,13 @@
 import { Link } from 'react-router-dom';
 import { FaPlus } from 'react-icons/fa';
 
-const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch , showAddButton = true, addButtonLink , addButtonText  }) => {
+const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch, showAddButton = true, addButtonLink, addButtonText }) => {
   return (
     <div className="flex lg:flex justify-between p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
       <h2 className="text-xl font-semibold ">{title}</h2>
 
       {showSearch ? (
-        <div className="flex justify-between items-center ">
+        <div className={`flex justify-between items-center ${!showAddButton && "w-[50vw]"}`}>
           <div className="flex gap-2 items-center">
             <label>Search:</label>
             <input
