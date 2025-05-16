@@ -13,10 +13,15 @@ import product1 from "../../../assets/product1.png";
 import PagePath from "../../../components/PagePath";
 
 const ProductList = () => {
-  // input states
   const [isBranchOpen, setIsBranchOpen] = useState(false);
-  const [selectedBranch, setSelectedBranch] = useState("Select ");
-  const branch = ["delivery1 ", "delivery2", "delivery3", "delivery4"];
+  const [selectedBranch, setSelectedBranch] = useState("Select");
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [rows, setRows] = useState([]);
+  const [page, setPage] = useState(1);
+  const [rowsPerPage] = useState(4);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSelectBrand = (brand) => {
     setSelectedBranch(brand);
