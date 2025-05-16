@@ -72,7 +72,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/products/view-product"
+        path="/products/view-product/:id"
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
             <ViewProduct />
