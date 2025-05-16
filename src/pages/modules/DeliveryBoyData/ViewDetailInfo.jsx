@@ -63,7 +63,7 @@ const ViewDetailInfo = () => {
                       <input
                         type="text"
                         value={value}
-                        className="border px-2 py-1 rounded bg-[#D9D9D9] w-full"
+                        className="px-2 py-3 rounded bg-[#D9D9D9] w-full"
                       />
                     </div>
                   </div>

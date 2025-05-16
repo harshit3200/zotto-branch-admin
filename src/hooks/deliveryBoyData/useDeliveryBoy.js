@@ -29,7 +29,7 @@ const useDeliveryBoy = () => {
                 setDeliveryBoys(res);
             }
         } catch (error) {
-            console.log("An error occurred while fetching the Delivery Boys.");
+            toast.error("An error occurred while fetching the Delivery Boys.");
         } finally {
             setLoading(false);
         }

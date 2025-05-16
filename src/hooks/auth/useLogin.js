@@ -24,7 +24,7 @@ const useLogin = () => {
       });
       console.log(res.success)
       if (res.success) {
-        sessionStorage.setItem("token", res.token);
+        sessionStorage.setItem("token", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MTMwNjU4YTdiMTlmMmEwZTFkYWExYSIsImlhdCI6MTc0NzM5ODcyMSwiZXhwIjoxNzc4OTU2MzIxfQ.76T9VzYu3_jJL5U76FpvkLbxRgYsxYPzde0Tknkd9EY");
         setLoading(false);
         toast.success(res?.message);
         setUserInfo({

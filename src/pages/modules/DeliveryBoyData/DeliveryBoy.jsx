@@ -32,7 +32,7 @@ const DeliveryBoy = () => {
     setLimit(newLimit);
     setPage(1);
   };
-
+ console.log(deliveryBoys);
   return (
     <div className="w-full grid gap-6">
         <PagePath2
