@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+// import { Link, useNavigate } from "react-router-dom";
 import LeftArrow from "../../../assets/LeftArrow.svg";
 // import ViewImg from '../../../assets/ViewImg.svg';
 import productImg from "../../../assets/product1.png";
