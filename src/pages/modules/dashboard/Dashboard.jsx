@@ -1,120 +1,55 @@
-import React from "react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from "recharts";
+
+import {BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,Legend,ResponsiveContainer} from "recharts";
+import useDashboard from "../../../hooks/dashboard/useDashboard";
+import { useEffect, useState } from "react";
 
 const Dashboard = () => {
+  const {getOrderCount, totalOrder, getDeliveryBoyCount, getProductCount, getRecentOrders, getSellingBrands,
+   getTotalIncome, totalDelivery, totalIncome, totalProduct, sellingBrand, recentOrders} = useDashboard();
+  const [branchName, setBranchName] = useState("Trakin Park");
+  useEffect(() => {
+    getOrderCount();
+    getDeliveryBoyCount();
+    getProductCount();
+    getRecentOrders(branchName);
+    getSellingBrands();
+    getTotalIncome();
+  },[]);
+
+  console.log(totalOrder,totalDelivery,totalIncome,totalProduct,sellingBrand,recentOrders);
   const stats = [
     {
       title: "Total Product in Branch",
-      value: "20,520",
-      percentage: "59.3%",
-      extra: "35,000",
+      value: totalProduct?.totalProducts,
+      percentage: totalProduct?.percentIncrease,
+      extra: totalProduct?.thisMonthProducts
     },
     {
       title: "Total Delivery Boy",
-      value: "700",
-      percentage: "70.5%",
-      extra: "8,900",
+       value: totalDelivery?.totalDeliveryBoys,
+      percentage: totalDelivery?.changePercent,
+      extra: totalDelivery?.thisMonthDeliveryBoys
     },
     {
       title: "Total Order",
-      value: "18,800",
-      percentage: "27.4%",
-      extra: "1,943",
+     value: totalOrder?.totalOrders,
+      percentage: totalOrder?.changePercent,
+      extra: totalOrder?.thisMonthOrders
     },
     {
       title: "Total Sales",
-      value: "¥35,078",
-      percentage: "27.4%",
-      extra: "$20,395",
-    },
-  ];
-const data = [
-    {
-      name: 'Whisper',
-      thisMonth: 195,
-      previousMonth: 125
-    },
-    {
-      name: 'Stayfree',
-      thisMonth: 90,
-      previousMonth: 40
-    },
-    {
-      name: 'Nine',
-      thisMonth: 140,
-      previousMonth: 80
-    },
-    {
-      name: 'Proeasy',
-      thisMonth: 120,
-      previousMonth: 150
-    },
-    {
-      name: 'Sofy',
-      thisMonth: 130,
-      previousMonth: 170
-    },
-    {
-      name: 'Stay Sure',
-      thisMonth: 145,
-      previousMonth: 98
-    }
-  ];
-  const brands = [
-    { name: "Whisper", current: 125, previous: 90 },
-    { name: "Stayfree", current: 90, previous: 40 },
-    { name: "Nine", current: 40, previous: 30 },
-    { name: "Processy", current: 30, previous: 20 },
-    { name: "Sofy", current: 25, previous: 15 },
-    { name: "Stay Sure", current: 15, previous: 10 },
-  ];
-
-  const orders = [
-    {
-      tracking: "84564564",
-      product: "Whisper Ultra",
-      quantity: 2,
-      status: "Rejected",
-      amount: "₹240",
-    },
-    {
-      tracking: "84564564",
-      product: "Stayfree",
-      quantity: 2,
-      status: "Pending",
-      amount: "₹240",
-    },
-    {
-      tracking: "84564564",
-      product: "Nine",
-      quantity: 9,
-      status: "Announced",
-      amount: "₹240",
-    },
-    {
-      tracking: "84864864",
-      product: "TOTAL ORDER",
-      quantity: 13,
-      status: "TOTAL AMOUNT",
-      amount: "₹720",
+      value: totalIncome?.totalIncome,
+      percentage: totalIncome?.changePercent,
+      extra: totalIncome?.thisMonthIncome
     },
   ];
 
   const getStatusColor = (status) => {
     switch (status) {
-      case "Rejected":
+      case "OrderCancelled":
         return "text-red-500";
-      case "Pending":
-        return "text-orange-500";
+      case "In Process":
+        return "text-yellow-500";
       case "Announced":
         return "text-green-500";
       default:
@@ -125,7 +60,7 @@ const data = [
   return (
     <div className="p-5 bg-[#FFFFFF] ">
       <header className="">
-        <h1 className="flex text-2xl font-bold mb-2">Hi, Ayush</h1>
+        <h1 className="flex text-2xl font-bold mb-2">Hi,{totalProduct?.branchId?.branchManagerName}</h1>
         <h2 className="flex text-2xl font-bold">
           Welcome To Zotto (Chhatrapati Square) Branch Admin
         </h2>
@@ -152,29 +87,6 @@ const data = [
         ))}
       </div>
 
-      {/* <div className="bg-white p-5 rounded-lg shadow-sm mb-8">
-        <h2 className="text-xl font-bold mb-5">Top selling Brands</h2>
-        <div className="flex gap-5 mb-3">
-          <span className="text-green-600 font-bold">This Month</span>
-          <span className="text-gray-500 font-bold">Previous Month</span>
-        </div>
-        {brands.map((brand, index) => (
-          <div key={index} className="flex items-center mb-3">
-            <div className="flex-1 flex gap-1">
-              <div
-                className="h-5 bg-green-500 rounded"
-                style={{ width: `${brand.current}px` }}
-              ></div>
-              <div
-                className="h-5 bg-gray-300 rounded"
-                style={{ width: `${brand.previous}px` }}
-              ></div>
-            </div>
-            <span className="w-32 ml-5">{brand.name}</span>
-          </div>
-        ))}
-      </div> */}
-
       <div className="w-full p-4">
         <h2 className="text-xl font-medium mb-4 text-left">Top selling Brands</h2>
         <div className="flex items-center mb-4">
@@ -189,7 +101,7 @@ const data = [
         </div>
         <ResponsiveContainer width="100%" height={400}>
           <BarChart
-            data={data}
+            data={sellingBrand}
             margin={{
               top: 5,
               right: 30,
@@ -198,11 +110,11 @@ const data = [
             }}
           >
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey="name" />
-            <YAxis domain={[0, 200]} tickCount={5} />
+            <XAxis dataKey="brand" />
+            <YAxis domain={[0, 30]} tickCount={5} />
             <Tooltip />
-            <Bar dataKey="thisMonth" fill="#F7B928" barSize={30} />
-            <Bar dataKey="previousMonth" fill="#3270CD" barSize={30} />
+            <Bar dataKey="salesThisMonth" fill="#F7B928" barSize={30} />
+            <Bar dataKey="salesLastMonth" fill="#3270CD" barSize={30} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -213,7 +125,7 @@ const data = [
         <table className="w-full">
           <thead>
             <tr className="border-b-2 border-gray-200">
-              <th className="pb-3">TRACKING NO.</th>
+              {/* <th className="pb-3">TRACKING NO.</th> */}
               <th className="pb-3">PRODUCT NAME</th>
               <th className="pb-3">TOTAL ORDER</th>
               <th className="pb-3">STATUS</th>
@@ -221,15 +133,15 @@ const data = [
             </tr>
           </thead>
           <tbody>
-            {orders.map((order, index) => (
+            {recentOrders?.recentOrders?.map((order, index) => (
               <tr key={index} className="border-b border-gray-200">
-                <td className="py-3">{order.tracking}</td>
-                <td className="py-3">{order.product}</td>
-                <td className="py-3">{order.quantity}</td>
+                {/* <td className="py-3">{order.tracking}</td>  */}
+                <td className="py-3">{order.productName}</td>
+                <td className="py-3">{order.totalOrder}</td>
                 <td className={`py-3 ${getStatusColor(order.status)}`}>
                   {order.status}
                 </td>
-                <td className="py-3">{order.amount}</td>
+                <td className="py-3">{order.totalAmount}</td>
               </tr>
             ))}
           </tbody>

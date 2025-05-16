@@ -1,6 +1,7 @@
 import { useState } from "react";
 import OrderNotificationCard from "../../../components/OrderNotificationCard";
 import PagePath from "../../../components/PagePath";
+import useNotification from "../../../hooks/notification/useNotification";
 
 const notifications = [
   {
@@ -76,6 +77,8 @@ const notifications = [
 const Notification = () => {
   const [activeTab, setActiveTab] = useState("unread");
 
+  const { loading, readNotification, unReadNotification } = useNotification();
+  
   const filtered = notifications.filter((n) =>
     activeTab === "unread" ? !n.isRead : n.isRead
   );

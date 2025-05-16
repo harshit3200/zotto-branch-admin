@@ -1,16 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { VscEye } from "react-icons/vsc";
 import PagePath2 from "../../../components/PagePath2"
 import useCustomer from "../../../hooks/customer/useCustomer";
 import ViewInfo from "./ViewInfo";
 import { useNavigate } from "react-router-dom";
+import Pagination from "../../../components/Pagination";
 
 
 const CustomerList = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [viewCustomer, setViewCustomer] = useState(null);
-  const [blockedUsers, setBlockedUsers] = useState({});
   const navigate = useNavigate();
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [sortOrder, setSortOrder] = useState("asc");
 
   const {
     fetchCustomers,
@@ -20,17 +23,22 @@ const CustomerList = () => {
     resetCustomer
   } = useCustomer();
 
-  const blockUserHandler = (id) => {
-    setBlockedUsers((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+  useEffect(() => {
+    fetchCustomers(limit, page, searchQuery, sortOrder);
+  }, [])
+
+  const onPageChange = (data) => {
+    setPage(data);
+    fetchCustomers(limit, data, searchQuery, sortOrder);
+  };
+  const onItemsPerPageChange = (data) => {
+    setLimit(data);
+    fetchCustomers(data, page, searchQuery, sortOrder);
   };
 
   const filteredCustomers = (branchcustomers?.customers || []).filter((customer) =>
     customer.fullName.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  console.log(blockedUsers);
 
 
   // view customer
@@ -41,7 +49,7 @@ const CustomerList = () => {
   const handleSearchTerm = (e) => {
     const newSearch = e.target.value;
     setSearchQuery(newSearch);
-    fetchCustomers(10, branchcustomers.currentPage, newSearch || "", "asc");
+    fetchCustomers(limit, page, newSearch, sortOrder);
   };
 
   return (
@@ -91,7 +99,7 @@ const CustomerList = () => {
                     className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
                   >
                     <td className="p-4 text-center">
-                      {index + 1}
+                      {(branchcustomers?.currentPage - 1) * limit + (index + 1)}
                     </td>
 
                     <td className="p-4 text-left">
@@ -139,41 +147,28 @@ const CustomerList = () => {
         </div>
 
         {/* Pagination */}
-        <div className="flex justify-between items-center">
-          <span>
-            Showing {filteredCustomers.length} of {branchcustomers?.totalCustomers || 0} Entries
-          </span>
-          <div className="flex gap-2">
-            <button
-              disabled={!branchcustomers?.previous}
-              onClick={() => fetchCustomers(
-                10,                             // limit (items per page)
-                branchcustomers.currentPage - 1,// new page (current - 1)
-                searchQuery || "",              // search term
-                "",                             // optional filter/sort
-                "asc"                           // sort direction
-              )}
-
-              className="border border-[#FF6584] px-3 py-1 rounded text-[#FF6584] bg-white hover:bg-[#FF6584] hover:text-white">
-              Previous
-            </button>
-            <span className="border px-3 py-1 rounded bg-[#FF6584] text-white">
-              {branchcustomers?.currentPage || 1}
-            </span>
-            <button
-              disabled={!branchcustomers?.next} // 1️⃣
-              onClick={() =>
-                fetchCustomers(
-                  10,
-                  branchcustomers.currentPage + 1,
-                  searchQuery || "",
-                  "",
-                  "asc"
-                )
-              }
-              className="border border-[#FF6584] px-3 py-1 rounded text-[#FF6584] bg-white hover:bg-[#FF6584] hover:text-white">
-              Next
-            </button>
+        <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
+          <p className="whitespace-nowrap">
+            {branchcustomers?.currentPage && branchcustomers?.totalCustomers ? (
+              <>
+                Showing {(branchcustomers?.currentPage - 1) * limit + 1} to{" "}
+                {Math.min(
+                  branchcustomers?.currentPage * limit,
+                  branchcustomers?.totalCustomers
+                )}{" "}
+                of {branchcustomers?.totalCustomers} Entries
+              </>
+            ) : (
+              "N/A"
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={branchcustomers?.currentPage}
+              totalPage={branchcustomers?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
           </div>
         </div>
       </div>
