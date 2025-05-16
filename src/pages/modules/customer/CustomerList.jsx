@@ -8,10 +8,7 @@ import { useNavigate } from "react-router-dom";
 
 const CustomerList = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [addCustomer, setAddCustomer] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
   const [viewCustomer, setViewCustomer] = useState(null);
-  // const [ViewCustomerOrder, setViewCustomerOrder] = useState(null);
   const [blockedUsers, setBlockedUsers] = useState({});
   const navigate = useNavigate();
 
@@ -21,7 +18,7 @@ const CustomerList = () => {
     branchcustomers,
     loading,
     resetCustomer
-    } = useCustomer();
+  } = useCustomer();
 
   const blockUserHandler = (id) => {
     setBlockedUsers((prev) => ({
@@ -44,7 +41,7 @@ const CustomerList = () => {
   const handleSearchTerm = (e) => {
     const newSearch = e.target.value;
     setSearchQuery(newSearch);
-    fetchCustomers(10, branchcustomers.currentPage, newSearch || "",  "asc");
+    fetchCustomers(10, branchcustomers.currentPage, newSearch || "", "asc");
   };
 
   return (
@@ -59,14 +56,14 @@ const CustomerList = () => {
         styles="pr-90"
       />
 
-      <div className="min-h-screen flex flex-col gap-6 rounded-lg shadow-md overflow-x-auto lg:max-w-full bg-white ">
+      <div className="min-h-screen flex flex-col gap-6 shadow-md overflow-x-auto lg:max-w-full bg-white ">
 
-        <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
-          <table className="w-full  rounded-md overflow-hidden">
-            <thead className="bg-[#FF95AA] text-[#FFFFFF]">
+        <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide  border-[rgba(38,38,38,1)] border-[1.3px]">
+          <table className="w-full  overflow-hidden">
+            <thead className="bg-[#FF6584] text-[#FFFFFF]">
               <tr>
                 <th className="p-4">SR.No</th>
-                <th className="">Full Name</th>
+                <th className="pl-7">Full Name</th>
                 <th className="p-4">Phone Number</th>
                 <th className="p-4">Full Address</th>
                 <th className="p-4">Action</th>
@@ -88,25 +85,31 @@ const CustomerList = () => {
               ) : (
 
                 filteredCustomers.map((customer, index) => (
-                
+
                   <tr
                     key={customer._id}
                     className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
                   >
-                    <td className="p-4 text-center">{index + 1}</td>
-
                     <td className="p-4 text-center">
-                      <div className="flex items-center justify-bettwen gap-4">
+                      {index + 1}
+                    </td>
+
+                    <td className="p-4 text-left">
+                      <div className="flex items-center gap-4">
                         <img
                           src={customer.image}
                           alt={customer.fullName}
-                          className="w-15 h-15 rounded-full object-cover"
+                          className="w-12 h-12 rounded-full object-cover"
                         />
-                        <p className="text-center">{customer.fullName}</p>
+                        <span className="text-sm font-medium text-gray-800">
+                          {customer.fullName}
+                        </span>
                       </div>
                     </td>
 
-                    <td className="p-4 text-center">{customer.phoneNumber}</td>
+                    <td className="p-4 text-center">
+                      {customer.phoneNumber}
+                    </td>
 
                     <td className="p-4 truncate max-w-xs text-center">
                       {customer.fullAddress}
@@ -117,7 +120,7 @@ const CustomerList = () => {
                         <button
                           onClick={() => {
                             fetchCustomerDetails(customer._id);
-                             navigate(`/customers/viewInfo/${customer._id}`);
+                            navigate(`/customers/viewInfo/${customer._id}`);
                             setViewCustomer(true);
                             resetCustomer();
                           }}
@@ -128,6 +131,7 @@ const CustomerList = () => {
                       </div>
                     </td>
                   </tr>
+
 
                 )))}
             </tbody>
@@ -150,10 +154,10 @@ const CustomerList = () => {
                 "asc"                           // sort direction
               )}
 
-              className="border px-3 py-1 rounded bg-[#FF95AA] text-white hover:bg-red-600">
+              className="border border-[#FF6584] px-3 py-1 rounded text-[#FF6584] bg-white hover:bg-[#FF6584] hover:text-white">
               Previous
             </button>
-            <span className="border px-3 py-1 rounded bg-[#FF95AA] text-white">
+            <span className="border px-3 py-1 rounded bg-[#FF6584] text-white">
               {branchcustomers?.currentPage || 1}
             </span>
             <button
@@ -167,7 +171,7 @@ const CustomerList = () => {
                   "asc"
                 )
               }
-              className="border px-3 py-1 rounded bg-[#FF95AA]  text-white hover:bg-red-600">
+              className="border border-[#FF6584] px-3 py-1 rounded text-[#FF6584] bg-white hover:bg-[#FF6584] hover:text-white">
               Next
             </button>
           </div>
