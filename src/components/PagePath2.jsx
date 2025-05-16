@@ -8,7 +8,7 @@ const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch , showAddBu
       <h2 className="text-xl font-semibold ">{title}</h2>
 
       {showSearch ? (
-        <div className="flex justify-between items-center ">
+        <div className={`flex justify-between items-center ${!showAddButton && "w-[50vw]"}`}>
           <div className="flex gap-2 items-center">
             <label>Search:</label>
             <input
