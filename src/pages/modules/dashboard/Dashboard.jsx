@@ -22,25 +22,29 @@ const Dashboard = () => {
       title: "Total Product in Branch",
       value: totalProduct?.totalProducts,
       percentage: totalProduct?.percentIncrease,
-      extra: totalProduct?.thisMonthProducts
+      extra: totalProduct?.thisMonthProducts,
+      color: "blue"
     },
     {
       title: "Total Delivery Boy",
        value: totalDelivery?.totalDeliveryBoys,
       percentage: totalDelivery?.changePercent,
-      extra: totalDelivery?.thisMonthDeliveryBoys
+      extra: totalDelivery?.thisMonthDeliveryBoys,
+      color: "green"
     },
     {
       title: "Total Order",
      value: totalOrder?.totalOrders,
       percentage: totalOrder?.changePercent,
-      extra: totalOrder?.thisMonthOrders
+      extra: totalOrder?.thisMonthOrders,
+      color: "yellow"
     },
     {
       title: "Total Sales",
       value: totalIncome?.totalIncome,
       percentage: totalIncome?.changePercent,
-      extra: totalIncome?.thisMonthIncome
+      extra: totalIncome?.thisMonthIncome,
+      color: "red"
     },
   ];
 
@@ -75,13 +79,13 @@ const Dashboard = () => {
             <h3 className="text-[#212529BF] text-sm text-left">{stat.title}</h3>
             <div className="flex justify-between items-center my-4">
               <span className="text-2xl font-bold">{stat.value}</span>
-              <span className="text-green-600 bg-green-100 border-green-300 text-base">
+              <span className={`text-${stat.color}-600 bg-${stat.color}-100 border-${stat.color}-300`}>
                 {stat.percentage}
               </span>
             </div>
             <p className="text-sm text-[#212529BF]">
               You made an extra{" "}
-              <span className="text-green-500">{stat.extra}</span> this month
+              <span className={`text-${stat.color}-500`}>{stat.extra}</span> this month
             </p>
           </div>
         ))}
