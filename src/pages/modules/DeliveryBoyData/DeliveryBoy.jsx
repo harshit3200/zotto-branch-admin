@@ -1,121 +1,58 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { VscEye } from "react-icons/vsc";
 import { LuArrowUpDown } from "react-icons/lu";
 import { Link } from "react-router-dom";
-import PagePath from "../../../components/PagePath";
+import PagePath2 from "../../../components/PagePath2";
+import useDeliveryBoy from "../../../hooks/deliveryBoyData/useDeliveryBoy";
+import Pagination from "../../../components/Pagination";
 
 const DeliveryBoy = () => {
-  const [rows] = useState([
-    {
-      id: "01",
-      img: "https://randomuser.me/api/portraits/women/1.jpg",
-      fullName: "John Doe",
-      phoneNumber: "+911234567890",
-      userId: "UK Rider",
-    },
-    {
-      id: "02",
-      img: "https://randomuser.me/api/portraits/women/2.jpg",
-      fullName: "Jane Smith",
-      phoneNumber: "+911234567891",
-      userId: "UK Rider",
-    },
-    {
-      id: "03",
-      img: "https://randomuser.me/api/portraits/men/3.jpg",
-      fullName: "Michael Johnson",
-      phoneNumber: "+911234567892",
-      userId: "UK Rider",
-    },
-    {
-      id: "04",
-      img: "https://randomuser.me/api/portraits/men/4.jpg",
-      fullName: "Emily Davis",
-      phoneNumber: "+911234567893",
-      userId: "UK Rider",
-    },
-    {
-      id: "05",
-      img: "https://randomuser.me/api/portraits/men/5.jpg",
-      fullName: "David Brown",
-      phoneNumber: "+911234567894",
-      userId: "UK Rider",
-    },
-    {
-      id: "06",
-      img: "https://randomuser.me/api/portraits/women/6.jpg",
-      fullName: "Sophia Wilson",
-      phoneNumber: "+911234567895",
-      userId: "UK Rider",
-    },
-    {
-      id: "07",
-      img: "https://randomuser.me/api/portraits/men/7.jpg",
-      fullName: "Daniel Lee",
-      phoneNumber: "+911234567896",
-      userId: "UK Rider",
-    },
-    {
-      id: "08",
-      img: "https://randomuser.me/api/portraits/women/8.jpg",
-      fullName: "Olivia White",
-      phoneNumber: "+911234567897",
-      userId: "UK Rider",
-    },
-  ]);
-
+  const { deliveryBoys, loading, fetchDeliveryBoyList } = useDeliveryBoy();
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState("");
-  const [rowsPerPage] = useState(10);
+  const [sortOrder, setSortOrder] = useState("");
 
-  const filteredRows = rows.filter((row) =>
-    row.fullName.toLowerCase().includes(search.toLowerCase())
-  );
+  useEffect(() => {
+    fetchDeliveryBoyList(limit, page, search, sortOrder);
+  }, [limit, page, search, sortOrder]);
 
-  const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+  const handleSort = () => {
+    const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newSortOrder);
+  }
 
-  const paginatedRows = filteredRows.slice(
-    (page - 1) * rowsPerPage,
-    page * rowsPerPage
-  );
-
+  const totalPages = Math.ceil((deliveryBoys?.totalDeliveryBoys || 0) / limit);
+  
   const handlePageChange = (newPage) => {
-    if (newPage > 0 && newPage <= totalPages) setPage(newPage);
+    setPage(newPage);
+  };
+
+  const handleItemsPerPageChange = (newLimit) => {
+    setLimit(newLimit);
+    setPage(1);
   };
 
   return (
     <div className="w-full grid gap-6">
       <div className="flex items-center bg-white">
-        <PagePath
-          text="Delivery Boy List"
+        <PagePath2
           title="Delivery Boy List"
-          arrowhiddenClass="hidden"
+          showSearch={true}
+          searchTerm={search}
+          handleSearchTerm={(e) => setSearch(e.target.value)}
+          showAddButton={false}
         />
       </div>
-
       <div className="bg-[#FFFFFF] flex p-6 flex-col gap-6 text-gray-600 font-semibold">
-        <div className="flex gap-2 items-center">
-          <label>Search:</label>
-          <input
-            type="text"
-            className="border px-2 py-1 rounded"
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
-            }}
-          />
-        </div>
-
-        {/* Table */}
         <div className="overflow-x-auto">
           <table className="min-w-full rounded-lg border table-fixed">
             <thead className="text-lg">
               <tr className="bg-[#FF95AA] text-white">
-                <th className="w-[19%] py-3 px-4 text-center">SL.No</th>
-                <th className="w-[24%] py-3 px-4 text-center">
-                  <span className="flex min-w-30 items-center gap-1 justify-center">
-                    Full Name <LuArrowUpDown />
+                <th className="w-[19%] py-3 px-4 text-center">SR.No</th>
+                <th className="w-[24%] py-3 px-4 text-left">
+                  <span className="inline-flex items-center gap-1">
+                    Full Name <LuArrowUpDown onClick={handleSort} className="cursor-pointer" />
                   </span>
                 </th>
                 <th className="w-[19%] py-3 px-4 text-center">Phone Number</th>
@@ -124,23 +61,26 @@ const DeliveryBoy = () => {
               </tr>
             </thead>
             <tbody>
-              {paginatedRows.length > 0 ? (
-                paginatedRows.map((item) => (
-                  <tr
-                    key={item.id}
-                    className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-md"
-                  >
+              {loading ? (
+                <tr>
+                  <td colSpan={5} className="text-center py-4 text-xl text-gray-700">
+                    Loading...
+                  </td>
+                </tr>
+              ) : deliveryBoys?.deliveryBoys?.length > 0 ? (
+                deliveryBoys.deliveryBoys.map((item, index) => (
+                  <tr key={item._id} className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-md">
                     <td className="w-[19%] py-3 px-4 text-center font-[500]">
-                      {item.id}
+                      {(page - 1) * limit + index + 1}
                     </td>
-                    <td className="w-[24%] py-3 px-4 font-[500]">
-                      <div className="flex items-center justify-start gap-8">
+                    <td className="w-[24%] py-3 px-4">
+                      <div className="flex items-center gap-3">
                         <img
-                          src={item.img}
+                          src={item.image}
                           alt={item.fullName}
-                          className="w-10 h-10 rounded-full"
+                          className="w-10 h-10 rounded-full object-cover shrink-0"
                         />
-                        <span>{item.fullName}</span>
+                        <span className="font-medium">{item.fullName}</span>
                       </div>
                     </td>
                     <td className="w-[19%] py-3 px-4 text-center font-[500]">
@@ -151,7 +91,7 @@ const DeliveryBoy = () => {
                     </td>
                     <td className="w-[19%] py-3 px-4 text-center font-[500]">
                       <div className="flex items-center justify-center">
-                        <Link to="/deliveryBoy/viewDetailInfo">
+                        <Link to={`/deliveryBoy/viewDetailInfo/${item._id}`}>
                           <VscEye className="text-xl text-[#FF6584]" />
                         </Link>
                       </div>
@@ -160,58 +100,33 @@ const DeliveryBoy = () => {
                 ))
               ) : (
                 <tr>
-                  <td
-                    colSpan="5"
-                    className="text-center py-6 text-gray-500 italic"
-                  >
-                    No results found.
+                  <td colSpan={5} className="text-center py-4 text-xl text-gray-700">
+                    No data available.
                   </td>
                 </tr>
               )}
             </tbody>
           </table>
         </div>
-
-        {/* Pagination Controls */}
+        
         <div className="flex justify-between items-center text-xl text-gray-700">
           <span>
             Showing{" "}
-            {filteredRows.length === 0 ? 0 : (page - 1) * rowsPerPage + 1} to{" "}
-            {Math.min(page * rowsPerPage, filteredRows.length)} of{" "}
-            {filteredRows.length} entries
+            {(deliveryBoys?.deliveryBoys?.length || 0) === 0
+              ? 0
+              : (page - 1) * limit + 1}{" "}
+            to{" "}
+            {Math.min(page * limit, deliveryBoys?.totalDeliveryBoys || 0)} of{" "}
+            {deliveryBoys?.totalDeliveryBoys || 0} entries
           </span>
-
-          <div className="flex flex-wrap gap-2 text-[#FF6584] text-lg">
-            <button
-              onClick={() => handlePageChange(page - 1)}
-              disabled={page === 1}
-              className="px-4 py-2 border border-[#FF6584] rounded-lg disabled:opacity-50"
-            >
-              Previous
-            </button>
-
-            {[...Array(totalPages)].map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => handlePageChange(idx + 1)}
-                className={`p-2 border rounded-lg w-[40px] ${
-                  page === idx + 1
-                    ? "bg-[#FF6584] text-white"
-                    : "text-[#FF6584]"
-                }`}
-              >
-                {idx + 1}
-              </button>
-            ))}
-
-            <button
-              onClick={() => handlePageChange(page + 1)}
-              disabled={page === totalPages || totalPages === 0}
-              className="px-4 py-2 border border-[#FF6584] rounded-lg disabled:opacity-50"
-            >
-              Next
-            </button>
-          </div>
+          
+          <Pagination
+            currentPage={page}
+            totalPage={totalPages}
+            itemsPerPageOptions={[10, 15, 20]}
+            onPageChange={handlePageChange}
+            onItemsPerPageChange={handleItemsPerPageChange}
+          />
         </div>
       </div>
     </div>
