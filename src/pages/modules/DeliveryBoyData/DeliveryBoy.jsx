@@ -35,13 +35,13 @@ const DeliveryBoy = () => {
 
   return (
     <div className="w-full grid gap-6">
-      <PagePath2
-        title="Delivery Boy List"
-        showSearch={true}
-        searchTerm={search}
-        handleSearchTerm={(e) => setSearch(e.target.value)}
-        showAddButton={false}
-      />
+        <PagePath2
+          title="Delivery Boy List"
+          showSearch={true}
+          searchTerm={search}
+          handleSearchTerm={(e) => setSearch(e.target.value)}
+          showAddButton={false}
+        />
       <div className="bg-[#FFFFFF] flex p-6 flex-col gap-6 text-gray-600 font-semibold">
         <div className="overflow-x-auto">
           <table className="min-w-full rounded-lg border table-fixed">
