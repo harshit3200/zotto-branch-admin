@@ -34,6 +34,7 @@ import Setting from '../pages/modules/setting/Setting.jsx'
 import PrivacyPolicy from '../pages/modules/setting/PrivacyPolicy.jsx'
 import AboutUs from '../pages/modules/setting/AboutUs.jsx'
 import TermsCondition from '../pages/modules/setting/TermsCondition.jsx'
+import ViewInfo from "../pages/modules/customer/ViewInfo.jsx";
 
 
 const PublicRoute = () => {
@@ -61,6 +62,14 @@ const PublicRoute = () => {
           </Layout>
         }
       />
+      <Route
+        path="/customers/viewInfo/:id"
+        element={
+          <Layout>
+            <ViewInfo />
+          </Layout>
+        }
+      />
 
       {/* Product routes */}
       <Route
@@ -72,7 +81,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/products/view-product"
+        path="/products/view-product/:id"
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
             <ViewProduct />
@@ -180,7 +189,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/deliveryBoy/seeAll"
+        path="/deliveryBoy/seeAll/:id"
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
             <SeeAll />
@@ -188,7 +197,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/deliveryBoy/viewDetailInfo"
+        path="/deliveryBoy/viewDetailInfo/:id"
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
             <ViewDetailInfo />

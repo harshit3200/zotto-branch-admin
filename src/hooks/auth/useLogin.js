@@ -11,7 +11,7 @@ const useLogin = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const setUserInfo = useSetRecoilState(adminAuthState);
-  const [sAdminResponse, setSAdminResponse] = useState();
+  const [AdminResponse, setSAdminResponse] = useState();
 
   const adminLogin = async (email, password) => {
     const data = {email, password}
@@ -19,21 +19,26 @@ const useLogin = () => {
     try {
       const res = await fetchData({
         method: "POST",
-        url: `${conf.apiBaseUrl}`,
+        url: `${conf.apiBaseUrl}branchAdmin/login`,
         data,
       });
       console.log(res.success)
       if (res.success) {
+        sessionStorage.setItem("token", res.token);
         setLoading(false);
         toast.success(res?.message);
         setUserInfo({
           isAuthenticated: true,
         });
+        // navigate("/dashboard");
+        return true;
+
       } else {
         toast.error(res.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error('Invalid credential');
+      return false;
     }
   }
 
