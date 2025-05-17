@@ -25,7 +25,6 @@ const useNotification = () => {
             });
             if (res.success) {
                 setLoading(false);
-                toast?.success(res.message);
                 setNotifiCount(res.count);
             }
         } catch (err) {
@@ -44,7 +43,6 @@ const useNotification = () => {
             });
             if (res.success) {
                 setLoading(false);
-                toast?.success(res.message);
                 setReadNotification(res);
             }
         } catch (err) {
@@ -63,7 +61,6 @@ const useNotification = () => {
             });
             if (res.success) {
                 setLoading(false);
-                toast?.success(res.message);
                 setUnReadNotification(res);
             }
         } catch (err) {
@@ -81,14 +78,15 @@ const useNotification = () => {
             });
             if (res.success) {
                 setLoading(false);
-                toast?.success(res.message);
+                // Refetch lists after update
+                await fetchReadNotification();
+                await fetchUnReadNotification();
             }
         } catch (err) {
-            toast.error(err.message);
             setLoading(false);
         }
     };
-    
+
     return {
         fetchNotifiCount,
         fetchReadNotification,
