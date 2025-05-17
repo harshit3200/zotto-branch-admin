@@ -64,7 +64,7 @@ const SeeAll = () => {
     }
   };
   return (
-    <div className="w-fulltext-[#262626] font-semibold">
+    <div className="w-full text-[#262626]">
       <PagePath to={`/deliveryBoy/viewDetailInfo/${id}`} title="View Delivery Boy Info" text="View Delivery Boy Info" path={`/deliveryBoy/viewDetailInfo/${id}`} />
 
       <div className="bg-white mt-6 rounded-sm shadow-sm p-6">
@@ -72,19 +72,19 @@ const SeeAll = () => {
         <div className="flex justify-center lg:flex-row flex-col px-4 bg-white rounded-sm items-center">
           <div className="relative flex flex-col lg:flex-row gap-8 items-center">
             <div className="relative">
-              <h2 className="text-md text-start font-semibold my-2">
+              <h2 className="text-md text-start font-semibold my-2 text-[#000000]">
                 Date wise Order
               </h2>
               <div className="flex gap-4">
                 <input
                   type="date"
-                  className="w-full px-4 py-1 border rounded-md border-[#A09999] focus:outline-none focus:ring-2 focus:ring-[#FF6584]"
+                  className="w-full px-4 py-3 border border-[#A09999] rounded-md outline-none"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
                 />
                 <input
                   type="date"
-                  className="w-full px-4 py-1 border rounded-md border-[#A09999] focus:outline-none focus:ring-2 focus:ring-[#FF6584]"
+                  className="w-full px-4 py-3 border border-[#A09999] rounded-md outline-none"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
                 />
@@ -98,7 +98,7 @@ const SeeAll = () => {
 
         {/* Table  */}
         <div className="overflow-x-auto  mt-6">
-          <h2 className="text-md text-start font-semibold my-2">Delivery Details</h2>
+          <h2 className="text-xl text-start font-medium my-2">Delivery Details</h2>
           <table className="min-w-full rounded-lg border">
             <thead className="text-md bg-[#EEEEEE]">
               <tr>
@@ -127,7 +127,7 @@ const SeeAll = () => {
                     <td className="py-3 px-4 text-center font-medium">{product?.totalPrice || "N/A"}</td>
                     <td className="py-3 px-4 text-center font-medium">{product.deliveryAddress}</td>
                     <td className="py-3 px-4 flex justify-center items-center font-medium">
-                      <Eye className="text-[#FF6584]" />
+                      <Eye className="text-[#FF6584]" onClick={`{/deliveryBoy/viewOrderInfo${id}}`} />
                     </td>
                   </tr>
                 ))
