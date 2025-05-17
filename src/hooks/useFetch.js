@@ -8,7 +8,7 @@ function useFetch() {
       /* sessionStorage.setItem("authToken", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MTg2MDg5NTk0NmE5ZjE1ZDJjZTUxNyIsImlhdCI6MTc0NzM3NjU4NywiZXhwIjoxNzc4OTM0MTg3fQ.-EudhGhhDiJz2FZrpoqLSmVU5vsbG7mSN__wpgxMm-w"); */
 
       // Correct token key retrieval
-      const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MTMwNjU4YTdiMTlmMmEwZTFkYWExYSIsImlhdCI6MTc0NzI5OTc1MSwiZXhwIjoxNzc4ODU3MzUxfQ.4DkDO5lDbBejkiwlx33JchujBMsY8GMyw_D00ipq_Yo";
+      const token = sessionStorage.getItem("token");
 
       const axiosConfig = {
         method,

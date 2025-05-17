@@ -1,19 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { VscEye } from "react-icons/vsc";
 import PagePath2 from "../../../components/PagePath2"
 import useCustomer from "../../../hooks/customer/useCustomer";
 import ViewInfo from "./ViewInfo";
 import { useNavigate } from "react-router-dom";
+import Pagination from "../../../components/Pagination";
 
 
 const CustomerList = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [addCustomer, setAddCustomer] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
   const [viewCustomer, setViewCustomer] = useState(null);
-  // const [ViewCustomerOrder, setViewCustomerOrder] = useState(null);
-  const [blockedUsers, setBlockedUsers] = useState({});
   const navigate = useNavigate();
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [sortOrder, setSortOrder] = useState("asc");
 
   const {
     fetchCustomers,
@@ -21,19 +21,24 @@ const CustomerList = () => {
     branchcustomers,
     loading,
     resetCustomer
-    } = useCustomer();
+  } = useCustomer();
 
-  const blockUserHandler = (id) => {
-    setBlockedUsers((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+  useEffect(() => {
+    fetchCustomers(limit, page, searchQuery, sortOrder);
+  }, [])
+
+  const onPageChange = (data) => {
+    setPage(data);
+    fetchCustomers(limit, data, searchQuery, sortOrder);
+  };
+  const onItemsPerPageChange = (data) => {
+    setLimit(data);
+    fetchCustomers(data, page, searchQuery, sortOrder);
   };
 
   const filteredCustomers = (branchcustomers?.customers || []).filter((customer) =>
     customer.fullName.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  console.log(blockedUsers);
 
 
   // view customer
@@ -44,7 +49,7 @@ const CustomerList = () => {
   const handleSearchTerm = (e) => {
     const newSearch = e.target.value;
     setSearchQuery(newSearch);
-    fetchCustomers(10, branchcustomers.currentPage, newSearch || "",  "asc");
+    fetchCustomers(limit, page, newSearch, sortOrder);
   };
 
   return (
@@ -59,14 +64,14 @@ const CustomerList = () => {
         styles="pr-90"
       />
 
-      <div className="min-h-screen flex flex-col gap-6 rounded-lg shadow-md overflow-x-auto lg:max-w-full bg-white ">
+      <div className="min-h-screen flex flex-col gap-6 shadow-md overflow-x-auto lg:max-w-full bg-white ">
 
-        <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide">
-          <table className="w-full  rounded-md overflow-hidden">
-            <thead className="bg-[#FF95AA] text-[#FFFFFF]">
+        <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide  border-[rgba(38,38,38,1)] border-[1.3px]">
+          <table className="w-full  overflow-hidden">
+            <thead className="bg-[#FF6584] text-[#FFFFFF]">
               <tr>
                 <th className="p-4">SR.No</th>
-                <th className="">Full Name</th>
+                <th className="pl-7">Full Name</th>
                 <th className="p-4">Phone Number</th>
                 <th className="p-4">Full Address</th>
                 <th className="p-4">Action</th>
@@ -88,25 +93,31 @@ const CustomerList = () => {
               ) : (
 
                 filteredCustomers.map((customer, index) => (
-                
+
                   <tr
                     key={customer._id}
                     className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
                   >
-                    <td className="p-4 text-center">{index + 1}</td>
-
                     <td className="p-4 text-center">
-                      <div className="flex items-center justify-bettwen gap-4">
+                      {(branchcustomers?.currentPage - 1) * limit + (index + 1)}
+                    </td>
+
+                    <td className="p-4 text-left">
+                      <div className="flex items-center gap-4">
                         <img
                           src={customer.image}
                           alt={customer.fullName}
-                          className="w-15 h-15 rounded-full object-cover"
+                          className="w-12 h-12 rounded-full object-cover"
                         />
-                        <p className="text-center">{customer.fullName}</p>
+                        <span className="text-sm font-medium text-gray-800">
+                          {customer.fullName}
+                        </span>
                       </div>
                     </td>
 
-                    <td className="p-4 text-center">{customer.phoneNumber}</td>
+                    <td className="p-4 text-center">
+                      {customer.phoneNumber}
+                    </td>
 
                     <td className="p-4 truncate max-w-xs text-center">
                       {customer.fullAddress}
@@ -117,7 +128,7 @@ const CustomerList = () => {
                         <button
                           onClick={() => {
                             fetchCustomerDetails(customer._id);
-                             navigate(`/customers/viewInfo/${customer._id}`);
+                            navigate(`/customers/viewInfo/${customer._id}`);
                             setViewCustomer(true);
                             resetCustomer();
                           }}
@@ -129,47 +140,35 @@ const CustomerList = () => {
                     </td>
                   </tr>
 
+
                 )))}
             </tbody>
           </table>
         </div>
 
         {/* Pagination */}
-        <div className="flex justify-between items-center">
-          <span>
-            Showing {filteredCustomers.length} of {branchcustomers?.totalCustomers || 0} Entries
-          </span>
-          <div className="flex gap-2">
-            <button
-              disabled={!branchcustomers?.previous}
-              onClick={() => fetchCustomers(
-                10,                             // limit (items per page)
-                branchcustomers.currentPage - 1,// new page (current - 1)
-                searchQuery || "",              // search term
-                "",                             // optional filter/sort
-                "asc"                           // sort direction
-              )}
-
-              className="border px-3 py-1 rounded bg-[#FF95AA] text-white hover:bg-red-600">
-              Previous
-            </button>
-            <span className="border px-3 py-1 rounded bg-[#FF95AA] text-white">
-              {branchcustomers?.currentPage || 1}
-            </span>
-            <button
-              disabled={!branchcustomers?.next} // 1️⃣
-              onClick={() =>
-                fetchCustomers(
-                  10,
-                  branchcustomers.currentPage + 1,
-                  searchQuery || "",
-                  "",
-                  "asc"
-                )
-              }
-              className="border px-3 py-1 rounded bg-[#FF95AA]  text-white hover:bg-red-600">
-              Next
-            </button>
+        <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
+          <p className="whitespace-nowrap">
+            {branchcustomers?.currentPage && branchcustomers?.totalCustomers ? (
+              <>
+                Showing {(branchcustomers?.currentPage - 1) * limit + 1} to{" "}
+                {Math.min(
+                  branchcustomers?.currentPage * limit,
+                  branchcustomers?.totalCustomers
+                )}{" "}
+                of {branchcustomers?.totalCustomers} Entries
+              </>
+            ) : (
+              "N/A"
+            )}
+          </p>
+          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+            <Pagination
+              currentPage={branchcustomers?.currentPage}
+              totalPage={branchcustomers?.totalPages}
+              onPageChange={onPageChange}
+              onItemsPerPageChange={onItemsPerPageChange}
+            />
           </div>
         </div>
       </div>

@@ -32,6 +32,7 @@ const useCustomer = () => {
         url: `${conf.apiBaseUrl}branchCustomer/getAll-customers?${params}`,
       });
       if (res) {
+        console.log(res);
         setBranchcustomers(res);
         setLoading(false);
       }
