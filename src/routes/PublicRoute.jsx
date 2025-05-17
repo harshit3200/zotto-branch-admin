@@ -152,7 +152,7 @@ const PublicRoute = () => {
       <Route path="/payments" element={
         <Layout> <Payments/> </Layout>
      }/>
-      <Route path="/payments/viewPayment" element={
+      <Route path="/payments/viewPayment/:id" element={
         <Layout> <ViewPayment/> </Layout>
      }/>
       

@@ -1,7 +1,20 @@
-import React from "react";
+import React,{useEffect} from "react";
 import PagePath from "../../../components/PagePath"
+import usePayments from "../../../hooks/payments/usePayments";
+import { useParams } from "react-router-dom";
 
 const ViewPayment = () => {
+  const {fetchPaymentDetails, paymentDetails} = usePayments();
+  const { id } = useParams();
+  
+  useEffect(() => {
+    if(id)
+    fetchPaymentDetails(id);
+  },[id]);
+  console.log(id,paymentDetails);
+   console.log("boy",paymentDetails.deliveryBoy);
+
+
   const paymentData = [
     { id: 1, product: "Whisper Ultra Soft", customer: "Swati Kesharvani", amount: 7000 },
     { id: 2, product: "Whisper Ultra Soft", customer: "Vaishnavi R", amount: 10000 },
@@ -12,26 +25,15 @@ const ViewPayment = () => {
 
   return (
     <div className="min-h-screen  text-gray-800 font-sans">
-      {/* Header */}
-
-      {/* <div className="flex items-center mb-6">
-        <Link to='/payments'>
-          <img src={LeftArrow} alt="" className="size-10 font-bold cursor-pointer mr-4" />                
-        </Link>
-        <h1 className="text-2xl font-semibold">View Payment</h1>
-      </div> */}
       <PagePath text="View Payment" path="/payments" />
-
-
-
       {/* Info */}
       <div className="bg-white p-5  mb-6 mt-4 ">
         <div className="mb-8 grid grid-cols-2 grid-rows-2 gap-x-2 gap-y-2 max-w-md ml-0 mt-7">
           <div className="text-base font-semibold mr-17">Delivery Boy Name:</div>
-          <div className="text-base mr-8">Aditya Nikam</div>
+          <div className="text-base mr-8">{paymentDetails?.deliveryBoy?.fullName}</div>
 
           <div className="text-base font-semibold mr-43">Date:</div>
-          <div className="text-base mr-11">08/05/2024</div>
+          <div className="text-base mr-11">{paymentDetails?.deliveryBoy?.Date}</div>
         </div>
 
 
@@ -49,15 +51,15 @@ const ViewPayment = () => {
                 </tr>
               </thead>
               <tbody>
-                {paymentData.map((item, index) => (
+                {paymentDetails?.paymentHistory?.map((item, index) => (
                   <tr
                     key={item.id}
                     className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
                   >
-                    <td className="px-4 py-2">{item.id}</td>
-                    <td className="px-4 py-2">{item.product}</td>
-                    <td className="px-4 py-2">{item.customer}</td>
-                    <td className="px-4 py-2">₹{item.amount.toLocaleString()}</td>
+                    <td className="px-4 py-2">{index+1}</td>
+                    <td className="px-4 py-2">{item?.productName}</td>
+                    <td className="px-4 py-2">{item?.customerName}</td>
+                    <td className="px-4 py-2">₹{item?.totalAmount?.toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -88,7 +90,7 @@ const ViewPayment = () => {
           <div className="mr-12">
             <h3 className="font-semibold text-base mb-2 mt-4 ">Grand Total</h3>
             <div className="border ml-39 w-60 border-gray-300 rounded p-3 bg-white text-gray-800">
-              ₹{grandTotal.toLocaleString()}
+              ₹{paymentDetails.grandTotal.toLocaleString()}
             </div>
           </div>
 
