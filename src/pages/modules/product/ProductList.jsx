@@ -101,7 +101,7 @@ const ProductList = () => {
             <tbody>
               {allProducts?.products?.map((product, index) => (
                 <tr
-                  key={product._id}
+                  key={product.id}
                   className="odd:bg-[#FFFAFB] even:bg-white"
                 >
                   <td className="w-[19%] py-4 px-19 text-left font-[500]">
