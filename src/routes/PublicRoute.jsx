@@ -28,6 +28,7 @@ import DeliveryBoy from "../pages/modules/DeliveryBoyData/DeliveryBoy.jsx";
 import BranchDetails from "../pages/modules/DeliveryBoyData/BranchDetails.jsx";
 import ViewDetailInfo from "../pages/modules/DeliveryBoyData/ViewDetailInfo.jsx";
 import SeeAll from "../pages/modules/DeliveryBoyData/SeeAll.jsx";
+import ViewDeliveryBoyOrderInfo from "../pages/modules/DeliveryBoyData/ViewDeliveryBoyOrderInfo.jsx";
 
 // setting import 
 import Setting from '../pages/modules/setting/Setting.jsx'

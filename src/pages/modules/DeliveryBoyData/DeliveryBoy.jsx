@@ -107,7 +107,7 @@ const DeliveryBoy = () => {
           </table>
         </div>
 
-        <div className="flex justify-between items-center text-xl text-gray-700">
+        <div className="flex justify-between items-center text-base font-normal text-[#262626]">
           <span>
             Showing{" "}
             {(deliveryBoys?.deliveryBoys?.length || 0) === 0
@@ -121,7 +121,6 @@ const DeliveryBoy = () => {
           <Pagination
             currentPage={page}
             totalPage={totalPages}
-            itemsPerPageOptions={[10, 15, 20]}
             onPageChange={handlePageChange}
             onItemsPerPageChange={handleItemsPerPageChange}
           />
