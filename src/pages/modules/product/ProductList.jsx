@@ -52,6 +52,7 @@ const ProductList = () => {
     setSearch(newSearch);
     fetchAllProducts(limit, page, newSearch, sortBy, sortOrder);
   };
+  
 
   return (
     <div className="w-[100%]">
@@ -66,7 +67,7 @@ const ProductList = () => {
       {/* Table */}
       <div className="min-h-auto border flex flex-col gap-6 overflow-x-auto lg:max-w-full">
         <div className="w-full max-h-[599px] overflow-auto scrollbar-hide">
-          <table className="w-full min-h-[550px] overflow-hidden scrollbar-hide">
+          <table className="w-full overflow-hidden scrollbar-hide">
             <thead className="bg-rose-400 text-white">
               <tr>
                 <th className="w-[19%] py-5 px-14 text-left">SR.No</th>
