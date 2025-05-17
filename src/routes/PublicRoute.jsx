@@ -35,210 +35,194 @@ import PrivacyPolicy from '../pages/modules/setting/PrivacyPolicy.jsx'
 import AboutUs from '../pages/modules/setting/AboutUs.jsx'
 import TermsCondition from '../pages/modules/setting/TermsCondition.jsx'
 import ViewInfo from "../pages/modules/customer/ViewInfo.jsx";
-
+import ProtectedRoute from "./ProtectedRoute.jsx";
 
 const PublicRoute = () => {
   const [activeTab, setActiveTab] = useState("/");
 
   return (
     <Routes>
-      <Route path="/" element={ <Login /> }/>
-      {/* //dashboard */}
-      <Route path="/dashboard" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Dashbord /> </Layout> 
-      }/>
-      {/* customers routes */}
-      <Route path="/customers" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout> 
-      }/>
       <Route path="/" element={<Login />} />
 
-      {/* Customer routes */}
-      <Route
-        path="/customers"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <CustomerList />
-          </Layout>
-        }
-      />
-      <Route
-        path="/customers/viewInfo/:id"
-        element={
-          <Layout>
-            <ViewInfo />
-          </Layout>
-        }
-      />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Dashbord /> </Layout>
+        } />
+        {/* customers routes */}
+        <Route path="/customers" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout>
+        } />
+        <Route path="/" element={<Login />} />
 
-      {/* Product routes */}
-      <Route
-        path="/products"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <ProductList />
-          </Layout>
-        }
-      />
-      <Route
-        path="/products/view-product/:id"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <ViewProduct />
-          </Layout>
-        }
-      />
-      <Route
-        path="/products/addproduct"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <ViewProduct />
-          </Layout>
-        }
-      />
-
-      {/* Order Receive routes */}
-      <Route
-        path="/orderreceive"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <OrderReceive />
-          </Layout>
-        }
-      />
-      <Route
-        path="/orderreceive/vieworder"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <ViewOrder />
-          </Layout>
-        }
-      />
-
-
-      {/* order receive routes */}
-      <Route path="/orderreceive" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <OrderReceive /> </Layout> 
-      }/>
-      <Route path="/orderreceive/vieworder" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewOrder /> </Layout> 
-      }/>
-      <Route path="/settings" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Setting /> </Layout> 
-      }/>
-      <Route path="/settings/terms&conditions" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <TermsCondition /> </Layout> 
-      }/>
-      <Route path="/settings/privacypolicy" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <PrivacyPolicy /> </Layout> 
-      }/>
-      <Route path="/settings/aboutus" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <AboutUs /> </Layout> 
-      }/>
-       <Route path="/payments/viewpayment" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewPayment /> </Layout> 
-      }/>
-
-     {/* Admin Profile routes */}
-     <Route path="/adminprofile" element={
-        <Layout> <MyProfile/> </Layout>
-     }/>
-      
-       {/* All Notification routes */}
-     <Route path="/notification/all" element={
-        <Layout> <Notification/> </Layout>
-     }/>
-
-      <Route path="/payments" element={
-        <Layout> <Payments/> </Layout>
-     }/>
-      <Route path="/payments/viewPayment" element={
-        <Layout> <ViewPayment/> </Layout>
-     }/>
-      
-      {/* <Route element={<ProtectedRoute />}>
-    
+        {/* Customer routes */}
         <Route
-          path="/example"
+          path="/customers"
           element={
-            <Layout
-              activeTab={activeTab}
-              setActiveTab={setActiveTab}
-            >
-              <UserManagementPanel />
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <CustomerList />
+            </Layout>
+          }
+        />
+        <Route
+          path="/customers/viewInfo/:id"
+          element={
+            <Layout>
+              <ViewInfo />
             </Layout>
           }
         />
 
-      </Route> */}
-      {/* Delivery Boy / Branch Details / Info */}
-      <Route
-        path="/deliveryBoy"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <DeliveryBoy />
-          </Layout>
-        }
-      />
-      <Route
-        path="/branchDetails"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <BranchDetails />
-          </Layout>
-        }
-      />
-      <Route
-        path="/deliveryBoy/seeAll/:id"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <SeeAll />
-          </Layout>
-        }
-      />
-      <Route
-        path="/deliveryBoy/viewDetailInfo/:id"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <ViewDetailInfo />
-          </Layout>
-        }
-      />
+        {/* Product routes */}
+        <Route
+          path="/products"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ProductList />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/view-product/:id"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ViewProduct />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/addproduct"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ViewProduct />
+            </Layout>
+          }
+        />
 
-      {/* setting routes */}
-      <Route
-        path="/settings"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <Setting />
-          </Layout>
-        }
-      />
-      <Route
-        path="/settings/privacypolicy"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <PrivacyPolicy />
-          </Layout>
-        }
-      />
-      <Route
-        path="/settings/aboutus"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <AboutUs />
-          </Layout>
-        }
-      />
-       <Route
-        path="/settings/terms&conditions"
-        element={
-          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <TermsCondition/>
-          </Layout>
-        }
-      />
+        {/* Order Receive routes */}
+        <Route
+          path="/orderreceive"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <OrderReceive />
+            </Layout>
+          }
+        />
+        <Route
+          path="/orderreceive/vieworder"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ViewOrder />
+            </Layout>
+          }
+        />
 
+        {/* order receive routes */}
+        <Route path="/orderreceive" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <OrderReceive /> </Layout>
+        } />
+        <Route path="/orderreceive/vieworder" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewOrder /> </Layout>
+        } />
+        <Route path="/settings" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Setting /> </Layout>
+        } />
+        <Route path="/settings/terms&conditions" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <TermsCondition /> </Layout>
+        } />
+        <Route path="/settings/privacypolicy" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <PrivacyPolicy /> </Layout>
+        } />
+        <Route path="/settings/aboutus" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <AboutUs /> </Layout>
+        } />
+        <Route path="/payments/viewpayment" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewPayment /> </Layout>
+        } />
+
+        {/* Admin Profile routes */}
+        <Route path="/adminprofile" element={
+          <Layout> <MyProfile /> </Layout>
+        } />
+
+        {/* All Notification routes */}
+        <Route path="/notification/all" element={
+          <Layout> <Notification /> </Layout>
+        } />
+
+        <Route path="/payments" element={
+          <Layout> <Payments /> </Layout>
+        } />
+        <Route path="/payments/viewPayment" element={
+          <Layout> <ViewPayment /> </Layout>
+        } />
+
+        <Route
+          path="/deliveryBoy"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <DeliveryBoy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/branchDetails"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <BranchDetails />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/seeAll/:id"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <SeeAll />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/viewDetailInfo/:id"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ViewDetailInfo />
+            </Layout>
+          }
+        />
+
+        {/* setting routes */}
+        <Route
+          path="/settings"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <Setting />
+            </Layout>
+          }
+        />
+        <Route
+          path="/settings/privacypolicy"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <PrivacyPolicy />
+            </Layout>
+          }
+        />
+        <Route
+          path="/settings/aboutus"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <AboutUs />
+            </Layout>
+          }
+        />
+        <Route
+          path="/settings/terms&conditions"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <TermsCondition />
+            </Layout>
+          }
+        />
+      </Route>
     </Routes>
   );
 };

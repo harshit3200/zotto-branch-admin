@@ -1,22 +1,27 @@
 
-import {BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,Legend,ResponsiveContainer} from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import useDashboard from "../../../hooks/dashboard/useDashboard";
 import { useEffect, useState } from "react";
+import useAdminProfile from "../../../hooks/auth/useAdminProfile";
 
 const Dashboard = () => {
-  const {getOrderCount, totalOrder, getDeliveryBoyCount, getProductCount, getRecentOrders, getSellingBrands,
-   getTotalIncome, totalDelivery, totalIncome, totalProduct, sellingBrand, recentOrders} = useDashboard();
+  const { getOrderCount, totalOrder, getDeliveryBoyCount, getProductCount, getRecentOrders, getSellingBrands,
+    getTotalIncome, totalDelivery, totalIncome, totalProduct, sellingBrand, recentOrders } = useDashboard();
   const [branchName, setBranchName] = useState("Trakin Park");
+  const { fetchAdminProfile } = useAdminProfile();
+  const id = sessionStorage.getItem("superAdminId");
+
   useEffect(() => {
+    fetchAdminProfile();
     getOrderCount();
     getDeliveryBoyCount();
     getProductCount();
     getRecentOrders(branchName);
     getSellingBrands();
     getTotalIncome();
-  },[]);
+  }, []);
 
-  console.log(totalOrder,totalDelivery,totalIncome,totalProduct,sellingBrand,recentOrders);
+  // console.log(totalOrder, totalDelivery, totalIncome, totalProduct, sellingBrand, recentOrders);
   const stats = [
     {
       title: "Total Product in Branch",
@@ -26,13 +31,13 @@ const Dashboard = () => {
     },
     {
       title: "Total Delivery Boy",
-       value: totalDelivery?.totalDeliveryBoys,
+      value: totalDelivery?.totalDeliveryBoys,
       percentage: totalDelivery?.changePercent,
       extra: totalDelivery?.thisMonthDeliveryBoys
     },
     {
       title: "Total Order",
-     value: totalOrder?.totalOrders,
+      value: totalOrder?.totalOrders,
       percentage: totalOrder?.changePercent,
       extra: totalOrder?.thisMonthOrders
     },
