@@ -16,8 +16,15 @@ export const deliveryBoyDetailsAtom = atom({
     effects_UNSTABLE: [persistAtom],
 })
 
+export const deliveryBoyOrderDetailsAtom = atom({
+    key: "deliveryBoyOrderDetailsInfoAtom",
+    default: {},
+    effects_UNSTABLE: [persistAtom]
+})
+
 export const branchDetailsAtom = atom({
     key: "branchDetailsAtom",
     default: {},
     effects_UNSTABLE: [persistAtom],
 })
+

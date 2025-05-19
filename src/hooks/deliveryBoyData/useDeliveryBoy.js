@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import useFetch from '../useFetch';
 import { useRecoilState } from 'recoil';
-import { deliveryBoyListAtom, deliveryBoyDetailsAtom, branchDetailsAtom } from '../../state/deliveryBoyDataState/deliveryBoyState';
+import { deliveryBoyListAtom, deliveryBoyDetailsAtom, branchDetailsAtom, deliveryBoyOrderDetailsAtom } from '../../state/deliveryBoyDataState/deliveryBoyState';
 import conf from "../../config/index";
 import { toast } from 'react-toastify';
 
@@ -9,6 +9,7 @@ const useDeliveryBoy = () => {
     const [fetchData] = useFetch();
     const [deliveryBoys, setDeliveryBoys] = useRecoilState(deliveryBoyListAtom);
     const [deliveryBoyDetails, setDeliveryBoyDetails] = useRecoilState(deliveryBoyDetailsAtom);
+    const [deliveryBoyOrderInfo, setDeliveryBoyOrderInfo] = useRecoilState(deliveryBoyOrderDetailsAtom);
     const [branchDetails, setBranchDetails] = useRecoilState(branchDetailsAtom);
     const [loading, setLoading] = useState(false);
 
@@ -55,8 +56,30 @@ const useDeliveryBoy = () => {
         }
     };
     const resetDeliveryBoyDetails = () => {
-        setDeliveryBoyDetails(null);
+        setDeliveryBoyDetails({});
     };
+    const fetchDeliveryBoyOrderInfo = async (id) => {
+        setDeliveryBoyOrderInfo({});
+        setLoading(true);
+        try {
+            const res = await fetchData({
+                method: "GET",
+                url: `${conf.apiBaseUrl}branchAdminDeliveryBoy/getOrderDetailsById/${id}`
+            });
+            if (res) {
+                setDeliveryBoyOrderInfo(res);
+            }
+        }
+        catch (error) {
+            toast.error("An error occured while fetching the Order Details");
+        }
+        finally {
+            setLoading(false);
+        }
+    }
+    const resetDeliveryBoyOrderInfo = () => {
+        setDeliveryBoyOrderInfo({});
+    }
     const fetchBranchDetails = async () => {
         setBranchDetails({});
         setLoading(true);
@@ -77,6 +100,6 @@ const useDeliveryBoy = () => {
         }
     };
 
-    return { deliveryBoys, deliveryBoyDetails, loading, branchDetails, fetchDeliveryBoyList, fetchDeliveryBoyDetails, resetDeliveryBoyDetails, fetchBranchDetails };
+    return { deliveryBoys, deliveryBoyDetails, loading, branchDetails, deliveryBoyOrderInfo, fetchDeliveryBoyList, fetchDeliveryBoyDetails, resetDeliveryBoyDetails, fetchDeliveryBoyOrderInfo, resetDeliveryBoyOrderInfo, fetchBranchDetails };
 }
 export default useDeliveryBoy;

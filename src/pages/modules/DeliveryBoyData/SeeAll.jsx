@@ -1,20 +1,21 @@
 import React, { useState, useEffect } from "react";
 import PagePath from "../../../components/PagePath";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import useDeliveryBoy from "../../../hooks/deliveryBoyData/useDeliveryBoy";
 import Pagination from "../../../components/Pagination";
 import { toast } from "react-toastify";
 import { Eye } from 'lucide-react';
 
 const SeeAll = () => {
+  const navigate = useNavigate();
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [filteredOrders, setFilteredOrders] = useState([]);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
   const { id } = useParams();
-  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails } = useDeliveryBoy();
-    const allProductsWithMeta = filteredOrders?.flatMap((order) =>
+  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails, resetDeliveryBoyOrderInfo } = useDeliveryBoy();
+  const allProductsWithMeta = filteredOrders?.flatMap((order) =>
     order?.products?.map((product) => ({
       ...product,
       orderDate: order.Date,
@@ -28,6 +29,8 @@ const SeeAll = () => {
       setFilteredOrders(deliveryBoyDetails.previousDeliveryDetails);
     }
   }, [deliveryBoyDetails]);
+  console.log(deliveryBoyDetails);
+  console.log(allProductsWithMeta);
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -64,10 +67,11 @@ const SeeAll = () => {
     }
   };
   return (
-    <div className="w-full text-[#262626]">
-      <PagePath to={`/deliveryBoy/viewDetailInfo/${id}`} title="View Delivery Boy Info" text="View Delivery Boy Info" path={`/deliveryBoy/viewDetailInfo/${id}`} />
-
-      <div className="bg-white mt-6 rounded-sm shadow-sm p-6">
+    <div className="w-full text-[#262626] bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
+        <PagePath to={`/deliveryBoy/viewDetailInfo/${id}`} title="View Delivery Boy Info" text="View Delivery Boy Info" path={`/deliveryBoy/viewDetailInfo/${id}`} />
+      </div>
+      <div className="w-full bg-white flex-1 overflow-auto px-4 scrollbar-hide pt-4">
         {/* Date wise Sort  */}
         <div className="flex justify-center lg:flex-row flex-col px-4 bg-white rounded-sm items-center">
           <div className="relative flex flex-col lg:flex-row gap-8 items-center">
@@ -127,7 +131,13 @@ const SeeAll = () => {
                     <td className="py-3 px-4 text-center font-medium">{product?.totalPrice || "N/A"}</td>
                     <td className="py-3 px-4 text-center font-medium">{product.deliveryAddress}</td>
                     <td className="py-3 px-4 flex justify-center items-center font-medium">
-                      <Eye className="text-[#FF6584]" onClick={`{/deliveryBoy/viewOrderInfo${id}}`} />
+                      <Eye
+                        className="text-[#FF6584] cursor-pointer"
+                        onClick={() => {
+                          navigate(`/deliveryBoy/viewDeliveryBoyOrderInfo/${product.id}`);
+                          resetDeliveryBoyOrderInfo(); 
+                        }}
+                      />
                     </td>
                   </tr>
                 ))
@@ -166,7 +176,7 @@ const SeeAll = () => {
           />
         </div>
       </div>
-    </div>
+    </div >
   );
 };
 

@@ -253,6 +253,14 @@ const PublicRoute = () => {
             </Layout>
           }
         />
+        <Route
+          path="/deliveryBoy/viewDeliveryBoyOrderInfo/:id"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              < ViewDeliveryBoyOrderInfo/>
+            </Layout>
+          }
+        />
 
         {/* setting routes */}
         <Route

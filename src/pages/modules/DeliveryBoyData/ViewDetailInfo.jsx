@@ -3,11 +3,10 @@ import { Link } from "react-router-dom";
 import PagePath from "../../../components/PagePath";
 import useDeliveryBoy from "../../../hooks/deliveryBoyData/useDeliveryBoy";
 import { useParams } from "react-router-dom";
-import Pagination from "../../../components/Pagination";
 
 const ViewDetailInfo = () => {
   const { id } = useParams();
-  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails, resetDeliveryBoyDetails } = useDeliveryBoy();
+  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails } = useDeliveryBoy();
   useEffect(() => {
     if (id) {
       fetchDeliveryBoyDetails(id);
@@ -25,12 +24,12 @@ const ViewDetailInfo = () => {
   }
   console.log(deliveryBoyDetails);
   return (
-    <div className="w-full min-h-screen">
-      <div className="bg-white w-full">
+    <div className="w-full min-h-screen flex flex-col bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
         <PagePath to="/deliveryBoy" title="View Delivery Boy Info" text="View Delivery Boy Info" path="/deliveryboy" />
       </div>
 
-      <div className="w-full bg-white px-4 mt-6">
+      <div className="w-full bg-white flex-1 overflow-auto px-4 scrollbar-hide mt-6">
         {
           loading ? (<div className="w-full h-[60vh] flex items-center justify-center text-center text-2xl text-gray-700">Loading...</div>) : (<div className="gap-4 bg-[#FFFFFF] text-gray-600 font-semibold w-full max-h-[60vh] rounded-lg p-4">
             <div className="Body bg-white min-h-[40vh] w-full mx-auto rounded-xl px-3 py-2 flex flex-col">
@@ -50,25 +49,24 @@ const ViewDetailInfo = () => {
               {/* Input Fields */}
               {fields && Object.entries(fields).map(([key, value]) => (
                 <div
-                  className="flex flex-wrap items-center justify-center px-6 w-full my-3"
+                  className="flex flex-wrap text-left items-center justify-center px-6 w-full my-3"
                   key={key}
                 >
-                  <div className="flex w-full lg:w-[65%]">
-                    <div className="w-[40%] ">
-                      <h2 className="font-semibold text-start text-md capitalize">
+                  <div className="flex items-center w-full lg:w-[65%]">
+                    <div className="w-[40%]">
+                      <h2 className="font-medium text-xl capitalize text-[#262626]">
                         {key}:
                       </h2>
                     </div>
                     <div className="w-[50%]">
-                      <input
-                        type="text"
-                        value={value}
-                        className="px-2 py-3 rounded bg-[#D9D9D9] w-full"
-                      />
+                      <div className="px-4 py-3 rounded bg-[#D9D9D9] w-full">
+                        {value || "—"}
+                      </div>
                     </div>
                   </div>
                 </div>
               ))}
+
             </div>
 
             {/* Table */}
@@ -79,7 +77,7 @@ const ViewDetailInfo = () => {
                   Previous Delivery Details
                 </h2>
                 <Link to={`/deliveryBoy/seeAll/${id}`}>
-                  <h3 className="font-semibold text-sm text-[#FF6584] underline capitalize cursor-pointer">
+                  <h3 className="font-normal text-xl text-[#FF6584] underline capitalize cursor-pointer">
                     See all
                   </h3>
                 </Link>
@@ -101,7 +99,7 @@ const ViewDetailInfo = () => {
                     deliveryBoyDetails?.previousDeliveryDetails?.length > 0 ?
                       (deliveryBoyDetails?.previousDeliveryDetails?.slice(0, 3)?.map((item, index) => (
                         <tr
-                          key={item._id}
+                          key={index}
                           className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-sm"
                         >
                           <td className="py-3 px-4 text-center font-[500]">
