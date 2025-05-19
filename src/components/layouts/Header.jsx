@@ -84,9 +84,9 @@ const Header = () => {
       <div className="flex items-center">
         {/* Notification Icon */}
         <div className="relative mr-6 cursor-pointer" onClick={() => handleNavigation("/notification/all")}>
-          <FaRegBell className="text-black" size={20} />
+          <FaRegBell className="text-black" size={35} />
           {NotifiCount > 0 && (
-            <div className="absolute -top-1 -right-1 text-white bg-red-500 rounded-full w-4 h-4 flex justify-center items-center text-xs">
+            <div className="absolute -top-0.5 -right-0.5 text-white bg-red-500 rounded-full w-5 h-5 flex justify-center items-center text-xs">
               {NotifiCount}
             </div>
           )}
