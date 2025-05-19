@@ -48,38 +48,38 @@ const ViewDeliveryBoyOrderInfo = () => {
                   ))
                 }
               </div>
-              <div className="flex flex-col w-full border border-[#919191] mt-6 rounded-xl py-5 px-6 text-xl">
-                <div className="w-[80%] justify-start">
+              <div className="flex flex-col w-full border border-[#919191] mt-6 rounded-xl py-5 px-8 text-xl">
+                <div className="justify-start">
                   <div className="flex w-full gap-15 items-center justify-between">
-                    <div className='text-xl font-medium tracking-[0.56px] text-left w-[300px] '>Order Placed on :</div>
+                    <div className='text-xl font-medium tracking-[0.56px] text-left w-[500px] '>Order Placed on :</div>
                     <div className='flex-1 bg-[#D9D9D9] text-left px-6 py-4 rounded-xl'>{deliveryBoyOrderInfo?.orderDetails?.orderPlacedOn}</div>
                   </div>
                   <div className="flex w-full gap-15 justify-between items-center mt-6">
-                    <div className='text-xl font-medium tracking-[0.56px] text-left w-[300px] '>Order Delivered on :</div>
+                    <div className='text-xl font-medium tracking-[0.56px] text-left w-[500px] '>Order Delivered on :</div>
                     <div className='flex-1 bg-[#D9D9D9] text-left px-6 py-4 rounded-xl'>{deliveryBoyOrderInfo?.orderDetails?.orderDeliveredOn}</div>
                   </div>
                   <div className="flex w-full gap-15 justify-between items-center mt-6">
-                    <div className='text-xl font-medium tracking-[0.56px] w-[300px] text-left'>Order Number :</div>
+                    <div className='text-xl font-medium tracking-[0.56px] w-[500px] text-left'>Order Number :</div>
                     <div className='flex-1 bg-[#D9D9D9] text-left px-6 py-4 rounded-xl'>{deliveryBoyOrderInfo?.orderDetails?.orderNumber}</div>
                   </div>
                   <div className="flex w-full gap-15 justify-between items-center mt-6">
-                    <div className='text-xl font-medium tracking-[0.56px] w-[300px] text-left'>User ID :</div>
+                    <div className='text-xl font-medium tracking-[0.56px] w-[500px] text-left'>User ID :</div>
                     <div className='flex-1 bg-[#D9D9D9] text-left px-6 py-4 rounded-xl'>{deliveryBoyOrderInfo?.orderDetails?.userId}</div>
                   </div>
                   <div className="flex w-full gap-15 justify-between items-center mt-6">
-                    <div className='text-xl font-medium tracking-[0.56px] w-[300px] text-left'>Shipping Address :</div>
+                    <div className='text-xl font-medium tracking-[0.56px] w-[500px] text-left'>Shipping Address :</div>
                     <div className='flex-1 bg-[#D9D9D9] text-left px-6 py-4 rounded-xl'>{deliveryBoyOrderInfo?.orderDetails?.shippingAddress}</div>
                   </div>
                   <div className="flex w-full gap-15 justify-between items-center mt-6">
-                    <div className='text-xl font-medium tracking-[0.56px] w-[300px] text-left'>Payment Method :</div>
+                    <div className='text-xl font-medium tracking-[0.56px] w-[500px] text-left'>Payment Method :</div>
                     <div className='flex-1 bg-[#D9D9D9] text-left px-6 py-4 rounded-xl'>{deliveryBoyOrderInfo?.orderDetails?.paymentMethod}</div>
                   </div>
                   <div className="flex w-full gap-15 justify-between items-center mt-6">
-                    <div className='text-xl font-medium tracking-[0.56px] w-[300px] text-left'>Total Amount :</div>
+                    <div className='text-xl font-medium tracking-[0.56px] w-[500px] text-left'>Total Amount :</div>
                     <div className='flex-1 bg-[#D9D9D9] text-left px-6 py-4 rounded-xl'>{deliveryBoyOrderInfo?.orderDetails?.totalAmount}</div>
                   </div>
                   <div className="flex w-full gap-15 justify-between items-center mt-6">
-                    <div className='text-xl font-medium tracking-[0.56px] w-[300px] text-left'>Delivery Boy Earning :</div>
+                    <div className='text-xl font-medium tracking-[0.56px] w-[500px] text-left'>Delivery Boy Earning :</div>
                     <div className='flex-1 bg-[#D9D9D9] text-left px-6 py-4 rounded-xl'>{deliveryBoyOrderInfo?.orderDetails?.deliveryBoyEarning}</div>
                   </div>
                 </div>
