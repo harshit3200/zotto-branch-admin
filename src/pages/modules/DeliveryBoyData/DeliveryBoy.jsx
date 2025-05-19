@@ -111,7 +111,7 @@ const DeliveryBoy = () => {
           </div>
         </div>
         <div className="flex justify-between items-center text-base font-normal text-[#262626]">
-          <span>
+          <span className="text-xl text-gray-700 whitespace-nowrap">
             Showing{" "}
             {(deliveryBoys?.deliveryBoys?.length || 0) === 0
               ? 0

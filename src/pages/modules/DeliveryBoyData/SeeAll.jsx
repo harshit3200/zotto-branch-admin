@@ -29,8 +29,6 @@ const SeeAll = () => {
       setFilteredOrders(deliveryBoyDetails.previousDeliveryDetails);
     }
   }, [deliveryBoyDetails]);
-  console.log(deliveryBoyDetails);
-  console.log(allProductsWithMeta);
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -60,8 +58,8 @@ const SeeAll = () => {
         return itemDate >= start && itemDate <= end;
       });
       setFilteredOrders(filtered);
-      setStartDate("");
-      setEndDate("");
+    } else if (!startDate || !endDate) {
+      toast.error("Please enter start date & end Date");
     } else {
       toast.error("Please ensure Start Date is before End Date.");
     }
@@ -72,31 +70,35 @@ const SeeAll = () => {
         <PagePath to={`/deliveryBoy/viewDetailInfo/${id}`} title="View Delivery Boy Info" text="View Delivery Boy Info" path={`/deliveryBoy/viewDetailInfo/${id}`} />
       </div>
       <div className="w-full bg-white flex-1 overflow-auto px-4 scrollbar-hide pt-4">
-        {/* Date wise Sort  */}
-        <div className="flex justify-center lg:flex-row flex-col px-4 bg-white rounded-sm items-center">
-          <div className="relative flex flex-col lg:flex-row gap-8 items-center">
-            <div className="relative">
-              <h2 className="text-md text-start font-semibold my-2 text-[#000000]">
-                Date wise Order
-              </h2>
-              <div className="flex gap-4">
-                <input
-                  type="date"
-                  className="w-full px-4 py-3 border border-[#A09999] rounded-md outline-none"
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                />
-                <input
-                  type="date"
-                  className="w-full px-4 py-3 border border-[#A09999] rounded-md outline-none"
-                  value={endDate}
-                  onChange={(e) => setEndDate(e.target.value)}
-                />
-              </div>
+        {/* Date wise Sort */}
+        <div className="flex justify-center items-center px-4 bg-white rounded-sm">
+          <div className="w-full max-w-4xl">
+            {/* Label only above Start Date */}
+            <label className="text-md font-semibold text-[#000000] mb-2 text-left block">
+              Date wise Order
+            </label>
+
+            {/* Row with Start Date, End Date, and Search */}
+            <div className="flex flex-wrap lg:flex-nowrap gap-4 items-center">
+              <input
+                type="date"
+                className="px-3 py-2 border border-[#A09999] rounded-md outline-none"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+              />
+              <input
+                type="date"
+                className="px-3 py-2 border border-[#A09999] rounded-md outline-none"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+              />
+              <button
+                className="px-3 py-2 bg-[#FF6584] text-white rounded-lg"
+                onClick={searchOrders}
+              >
+                Search
+              </button>
             </div>
-            <button className="px-4 py-2 bg-[#FF6584] text-white rounded-lg lg:mt-11" onClick={searchOrders}>
-              Search
-            </button>
           </div>
         </div>
 
@@ -135,7 +137,7 @@ const SeeAll = () => {
                         className="text-[#FF6584] cursor-pointer"
                         onClick={() => {
                           navigate(`/deliveryBoy/viewDeliveryBoyOrderInfo/${product.id}`);
-                          resetDeliveryBoyOrderInfo(); 
+                          resetDeliveryBoyOrderInfo();
                         }}
                       />
                     </td>
@@ -158,7 +160,7 @@ const SeeAll = () => {
 
         {/* Pagination Controls */}
         <div className="flex justify-between items-center text-md text-gray-700 mt-10">
-          <span>
+          <span className="text-xl text-gray-700 whitespace-nowrap">
             Showing{" "}
             {allProductsWithMeta.length === 0
               ? 0
