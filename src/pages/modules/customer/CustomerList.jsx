@@ -5,6 +5,7 @@ import useCustomer from "../../../hooks/customer/useCustomer";
 import ViewInfo from "./ViewInfo";
 import { useNavigate } from "react-router-dom";
 import Pagination from "../../../components/Pagination";
+import { LuArrowUpDown } from "react-icons/lu";
 
 
 const CustomerList = () => {
@@ -25,7 +26,7 @@ const CustomerList = () => {
 
   useEffect(() => {
     fetchCustomers(limit, page, searchQuery, sortOrder);
-  }, [])
+  }, [limit, page, searchQuery])
 
   const onPageChange = (data) => {
     setPage(data);
@@ -35,10 +36,6 @@ const CustomerList = () => {
     setLimit(data);
     fetchCustomers(data, page, searchQuery, sortOrder);
   };
-
-  const filteredCustomers = (branchcustomers?.customers || []).filter((customer) =>
-    customer.fullName.toLowerCase().includes(searchQuery.toLowerCase())
-  );
 
 
   // view customer
@@ -52,6 +49,17 @@ const CustomerList = () => {
     fetchCustomers(limit, page, newSearch, sortOrder);
   };
 
+  const handleSort = () => {
+
+    const newSortOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newSortOrder);
+    fetchCustomers(limit, page, search, newSortOrder);
+
+    //   setSortOrder("asc");
+    //   fetchAllProducts(limit, page, search, column, "asc");
+
+  }
+
   return (
     <div className="w-[100%] bg-[#FFFAFB] ">
 
@@ -64,14 +72,23 @@ const CustomerList = () => {
         styles="pr-90"
       />
 
-      <div className="min-h-screen flex flex-col gap-6 shadow-md overflow-x-auto lg:max-w-full bg-white ">
-
-        <div className="w-full max-h-[500px] overflow-auto md:max-w-150 sm:w-max-100 lg:max-w-full scrollbar-hide  border-[rgba(38,38,38,1)] border-[1.3px]">
-          <table className="w-full  overflow-hidden">
+      <div className="min-h-auto  flex flex-col gap-6 overflow-x-auto lg:max-w-full ">
+        <div className="w-full max-h-[599px] overflow-x-auto border">
+          <table className="w-full min-w-[700px]">
             <thead className="bg-[#FF6584] text-[#FFFFFF]">
               <tr>
                 <th className="p-4">SR.No</th>
-                <th className="pl-7">Full Name</th>
+                <th className="pl-7">
+                  <div className="flex min-w-30 items-center gap-1 j">
+                    Full Name {" "}
+                    <LuArrowUpDown
+                      className={`ml-2 cursor-pointer ${sortOrder === "desc" ? "text-black" : ""
+                        }`}
+                      onClick={() => handleSort()}
+                    />
+                  </div>
+
+                </th>
                 <th className="p-4">Phone Number</th>
                 <th className="p-4">Full Address</th>
                 <th className="p-4">Action</th>
@@ -80,36 +97,30 @@ const CustomerList = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="text-center p-4">
-                    Loading...
-                  </td>
+                  <td colSpan="5" className="text-center p-4">Loading...</td>
                 </tr>
-              ) : filteredCustomers.length === 0 ? (
+              ) : branchcustomers?.customers?.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="text-center p-4">
-                    No customers found.
-                  </td>
+                  <td colSpan="5" className="text-center p-4">No customers found.</td>
                 </tr>
               ) : (
-
-                filteredCustomers.map((customer, index) => (
-
+                branchcustomers?.customers?.map((customer, index) => (
                   <tr
                     key={customer._id}
                     className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
                   >
-                    <td className="p-4 text-center">
-                      {(branchcustomers?.currentPage - 1) * limit + (index + 1)}
+                    <td className="w-[19%] py-1 px-6  font-[500]">
+                       {(branchcustomers?.currentPage - 1) * limit + (index + 1)}
                     </td>
 
-                    <td className="p-4 text-left">
-                      <div className="flex items-center gap-4">
+                    <td className="w-[24%] py-4 px-4 font-[500]">
+                      <div className="flex items-center justify-start gap-8">
                         <img
                           src={customer.image}
                           alt={customer.fullName}
-                          className="w-12 h-12 rounded-full object-cover"
+                          className="w-14 h-14 rounded-full object-cover"
                         />
-                        <span className="text-sm font-medium text-gray-800">
+                        <span className="text-sm text-left font-medium text-gray-800">
                           {customer.fullName}
                         </span>
                       </div>
@@ -119,7 +130,7 @@ const CustomerList = () => {
                       {customer.phoneNumber}
                     </td>
 
-                    <td className="p-4 truncate max-w-xs text-center">
+                    <td className="p-4 max-w-xs text-center">
                       {customer.fullAddress}
                     </td>
 
@@ -139,12 +150,12 @@ const CustomerList = () => {
                       </div>
                     </td>
                   </tr>
-
-
-                )))}
+                ))
+              )}
             </tbody>
           </table>
         </div>
+
 
         {/* Pagination */}
         <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
