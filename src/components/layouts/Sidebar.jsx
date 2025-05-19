@@ -34,7 +34,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
 
   return (
     <aside
-      className={`min-h-screen transition-all duration-300 ${isCollapsed ? "w-20" : "w-[300px]"
+      className={`h-full relative transition-all duration-300 ${isCollapsed ? "w-20" : "w-[300px]"
         } text-white flex flex-col`}
     >
       {/* Sidebar Header */}
@@ -122,7 +122,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         {/* Logout Button (Moved Up) */}
         <div onClick={() => handleLogout()}
           className={`flex items-center gap-3 text-lg rounded-l-2xl p-1 cursor-pointer transition-all duration-300 ${isCollapsed ? "justify-center px-0" : "justify-start"
-            } text-white hover:bg-white hover:text-[#FF6584]  mt-56`}
+            } text-white hover:bg-white hover:text-[#FF6584]  absolute bottom-2`}
         >
           <div className="w-6 h-6 flex justify-center items-center">
             <IoLogOut size={20} />

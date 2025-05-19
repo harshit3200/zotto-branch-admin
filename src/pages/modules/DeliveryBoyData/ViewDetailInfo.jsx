@@ -24,7 +24,7 @@ const ViewDetailInfo = () => {
   }
   console.log(deliveryBoyDetails);
   return (
-    <div className="w-full min-h-screen flex flex-col bg-[#FFFAFB]">
+    <div className="w-full h-full flex flex-col bg-[#FFFAFB]">
       <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
         <PagePath to="/deliveryBoy" title="View Delivery Boy Info" text="View Delivery Boy Info" path="/deliveryboy" />
       </div>

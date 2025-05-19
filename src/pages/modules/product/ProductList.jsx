@@ -55,7 +55,7 @@ const ProductList = () => {
   
 
   return (
-    <div className="w-[100%]">
+    <div className="w-[100%] h-full">
       <PagePath2
         title="Product List"
         showSearch={true}

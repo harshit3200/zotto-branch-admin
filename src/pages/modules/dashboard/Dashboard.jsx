@@ -69,7 +69,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="p-5 bg-[#FFFFFF] ">
+    <div className="p-5 bg-[#FFFFFF] h-full">
       <header className="">
         <h1 className="flex text-2xl font-bold mb-2">Hi, {adminProfile?.fullName}</h1>
         <h2 className="flex text-2xl font-bold">

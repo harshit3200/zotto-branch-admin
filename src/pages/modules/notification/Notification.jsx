@@ -26,7 +26,7 @@ const Notification = () => {
       : readNotification?.notifications || [];
 
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="w-full h-full flex flex-col gap-6">
       <PagePath text="Notification"  />
 
       <div className="grid gap-7 p-3 bg-[#FFFFFF]">
