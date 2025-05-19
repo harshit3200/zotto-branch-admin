@@ -20,8 +20,10 @@ const ViewInfo = ({ onClose }) => {
     <>
       <div className="bg-[#FFFFFF] rounded-lg shadow">
         <PagePath text="View Customer Info" path="/customers" />
-        <div className="p-6">
-          <div className="flex flex-col mb-6">
+        </div>
+        <div className="mt-6">
+        <div className="p-6 bg-[#FFFFFF] ">
+          <div className="flex flex-col mb-6  ">
             <img
               src={customerDetails?.customerDetails?.image}
               alt=""
@@ -103,9 +105,7 @@ const ViewInfo = ({ onClose }) => {
               </tbody>
             </table>
           </div>
-
         </div>
-
       </div>
     </>
   );
