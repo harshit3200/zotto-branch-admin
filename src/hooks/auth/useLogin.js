@@ -1,21 +1,18 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useRecoilState, useSetRecoilState } from "recoil";
 import conf from "../../config/index";
 import useFetch from "../useFetch";
 import { toast } from 'react-toastify';
-import { adminAuthState, getAdminProfileState } from "../../state/authenticatedState/authenticatedState";
+import { adminAuthState, adminResponseAtom } from "../../state/authenticatedState/authenticatedState";
 
 const useLogin = () => {
   const [fetchData] = useFetch();
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const setUserInfo = useSetRecoilState(adminAuthState);
-  const [adminProfile, setAdminProfile] = useRecoilState(getAdminProfileState);
-  const [AdminResponse, setSAdminResponse] = useState();
+  const [adminResponse, setAdminResponse] = useRecoilState(adminResponseAtom);
 
   const adminLogin = async (email, password) => {
-    const data = {email, password}
+    const data = { email, password }
     setLoading(true);
     try {
       const res = await fetchData({
@@ -24,52 +21,32 @@ const useLogin = () => {
         data,
       });
       console.log(res.success)
-      if (res.success) {
-        sessionStorage.setItem("token", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MTMwNjU4YTdiMTlmMmEwZTFkYWExYSIsImlhdCI6MTc0NzM5ODcyMSwiZXhwIjoxNzc4OTU2MzIxfQ.76T9VzYu3_jJL5U76FpvkLbxRgYsxYPzde0Tknkd9EY");
+      if (res?.success) {
         setLoading(false);
         toast.success(res?.message);
+        setAdminResponse(res);
+        sessionStorage.setItem("token", res.token);
+        sessionStorage.setItem("superAdminName", res?.fullName);
+        sessionStorage.setItem("superAdminProfile", res?.profileImage);
         setUserInfo({
           isAuthenticated: true,
         });
-        // navigate("/dashboard");
         return true;
-
-      } else {
-        toast.error(res.message);
-      }
+      } 
     } catch (error) {
       toast.error('Invalid credential');
-      return false;
-    }
-  };
-
-  const fetchAdminProfile = async() => {
-    setLoading(true);
-    try{
-        const res = await fetchData({
-          method: "GET",
-          url : `${conf.apiBaseUrl}branchAdmin/getProfile`
-        })
-        if(res){
-          setLoading(false);
-          setAdminProfile(res?.profile);
-        }
-    }catch(error){
-      console.log(error);
+      console.error("Error fetching Sign in:", error);
       setLoading(false);
+      return false;
     }
   }
 
-  const resetAdmin = () => {
-    setSAdminResponse(null);
+  const resetAdminLogin = () => {
+    setAdminResponse(null);
   };
 
   return {
-    resetAdmin,
-    adminLogin, 
-    loading,
-    fetchAdminProfile,
-    adminProfile
+    resetAdminLogin, adminResponse, adminLogin, loading,
   }
 }
 

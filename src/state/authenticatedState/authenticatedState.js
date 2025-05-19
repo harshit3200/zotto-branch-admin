@@ -10,8 +10,8 @@ export const adminAuthState = atom({
     effects_UNSTABLE: [persistAtom],
 });
 
-export const getAdminProfileState = atom({
-    key: "getAdminProfileState",
-    default: {},
+export const adminResponseAtom = atom({
+    key: "adminResponse",
+    default: null,
     effects_UNSTABLE: [persistAtom],
 });

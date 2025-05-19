@@ -1,16 +1,19 @@
 
-import {BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,Legend,ResponsiveContainer} from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import useDashboard from "../../../hooks/dashboard/useDashboard";
 import { useEffect, useState } from "react";
+import useAdminProfile from "../../../hooks/auth/useAdminProfile";
 import useLogin from "../../../hooks/auth/useLogin";
 
 const Dashboard = () => {
-  const {getOrderCount, totalOrder, getDeliveryBoyCount, getProductCount, getRecentOrders, getSellingBrands,
-   getTotalIncome, totalDelivery, totalIncome, totalProduct, sellingBrand, recentOrders} = useDashboard();
-  const { fetchAdminProfile, adminProfile } = useLogin();
-  const [branchName, setBranchName] = useState(adminProfile?.branchName);
+  const { getOrderCount, totalOrder, getDeliveryBoyCount, getProductCount, getRecentOrders, getSellingBrands,
+    getTotalIncome, totalDelivery, totalIncome, totalProduct, sellingBrand, recentOrders } = useDashboard();
+  const { fetchAdminProfile, adminProfile } = useAdminProfile();
+  const branchName = adminProfile?.branchName;
+  console.log("adminProfile", adminProfile);
 
   useEffect(() => {
+    fetchAdminProfile();
     getOrderCount();
     getDeliveryBoyCount();
     getProductCount();
@@ -20,8 +23,7 @@ const Dashboard = () => {
     fetchAdminProfile();
   },[]);
 
-/*   console.log(totalOrder,totalDelivery,totalIncome,totalProduct,sellingBrand,recentOrders); */
-console.log(adminProfile);
+
   const stats = [
     {
       title: "Total Product in Branch",
@@ -32,14 +34,14 @@ console.log(adminProfile);
     },
     {
       title: "Total Delivery Boy",
-       value: totalDelivery?.totalDeliveryBoys,
+      value: totalDelivery?.totalDeliveryBoys,
       percentage: totalDelivery?.changePercent,
       extra: totalDelivery?.thisMonthDeliveryBoys,
       color: "green"
     },
     {
       title: "Total Order",
-     value: totalOrder?.totalOrders,
+      value: totalOrder?.totalOrders,
       percentage: totalOrder?.changePercent,
       extra: totalOrder?.thisMonthOrders,
       color: "yellow"
