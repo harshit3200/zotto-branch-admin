@@ -53,7 +53,7 @@ const ProductList = () => {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full h-full">
       <PagePath text="Order Receive" />
 
       {/* Filter Bar */}

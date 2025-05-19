@@ -61,7 +61,7 @@ const CustomerList = () => {
   }
 
   return (
-    <div className="w-[100%] bg-[#FFFAFB] ">
+    <div className="w-[100%] bg-[#FFFAFB] h-full">
 
       <PagePath2
         title="Customer List"

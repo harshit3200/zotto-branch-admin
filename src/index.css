@@ -6,15 +6,14 @@
 }
 
 @layer utilities {
-  /* Hide scrollbar but still allow scrolling */
-  .hide-scrollbar {
-    overflow: auto;
-    scrollbar-width: none; /* Firefox */
+  .scrollbar-none {
+    -ms-overflow-style: none;  /* IE */
+    scrollbar-width: none;     /* Firefox */
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;             /* Chrome, Safari, Edge */
   }
 
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Edge */
-  }
 
   /* Optional: A utility class to hide scrollbars */
   .scrollbar-hide {

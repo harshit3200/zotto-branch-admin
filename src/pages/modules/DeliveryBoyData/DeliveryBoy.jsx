@@ -34,7 +34,7 @@ const DeliveryBoy = () => {
   };
   console.log(deliveryBoys);
   return (
-    <div className="min-h-auto">
+    <div className="h-full">
         <PagePath2
           title="Delivery Boy List"
           showSearch={true}

@@ -18,7 +18,7 @@ const ViewInfo = ({ onClose }) => {
 
   return (
     <>
-      <div className="bg-[#FFFFFF] rounded-lg shadow">
+      <div className="bg-[#FFFFFF] rounded-lg shadow h-full">
         <PagePath text="View Customer Info" path="/customers" />
         </div>
         <div className="mt-6">
