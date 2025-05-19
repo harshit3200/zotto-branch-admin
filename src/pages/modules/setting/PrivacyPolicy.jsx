@@ -11,18 +11,18 @@ const PrivacyPolicy = () => {
   }, []);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div className='text-center text-2xl text-gray-700'>Loading...</div>;
   }
 
   return (
-    <div className="min-h-screen bg-white p-5   ">
+    <div className="min-h-screen w-full bg-[#FFFAFB]">
       {/* Header */}
-      <div className="heading flex gap-4 items-center bg-white py-4 px-4 mx-3 mb-3">
-        <PagePath text="Privacy Policy" path="/settings" />
+      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
+        <PagePath text="Settings" path="/settings" />
       </div>
 
       {/* Content wrapper */}
-      <div className="space-y-6 max-w-8xl mx-3">
+      <div className="space-y-6 max-w-8xl flex-1 pt-4">
 
         {/* Privacy Policy Section */}
         <div className="bg-white   border border-gray-100 p-6 mb-0">

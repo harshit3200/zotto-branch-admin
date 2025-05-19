@@ -30,18 +30,18 @@ const Setting = () => {
   };
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div className='text-center text-2xl text-gray-700'>Loading...</div>;
   }
 
   return (
-    <div className="min-h-screen ">
+    <div className="min-h-screen w-full bg-[#FFFAFB]">
       {/* Header */}
-      <div className="heading flex gap-4 items-center bg-white  mb-3">
-        <PagePath text="Setting" />
+       <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
+        <PagePath text="Settings" />
       </div>
 
       {/* Content wrapper */}
-      <div className="space-y-6 max-w-8xl">
+      <div className="space-y-6 max-w-8xl flex-1 pt-4">
 
         {/* Terms and Conditions Section */}
         <div className="bg-white border border-gray-100 p-6 mb-4 ">

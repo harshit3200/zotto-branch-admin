@@ -27,10 +27,10 @@ const ViewProductDetails = () => {
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4 py-4">
       <PagePath path={"/products"} text="View Product" />
 
-      <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
+      <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs  flex flex-col gap-6">
         {/* First row */}
         <div className="px-6">
-          <div className="flex gap-2 my-10 flex-col">
+          <div className="flex gap-2 my-5 flex-col">
             <h2 className="font-medium text-xl capitalize text-left">
               Product Name
             </h2>

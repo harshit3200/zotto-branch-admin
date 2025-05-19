@@ -1,20 +1,21 @@
 import React, { useState, useEffect } from "react";
 import PagePath from "../../../components/PagePath";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import useDeliveryBoy from "../../../hooks/deliveryBoyData/useDeliveryBoy";
 import Pagination from "../../../components/Pagination";
 import { toast } from "react-toastify";
 import { Eye } from 'lucide-react';
 
 const SeeAll = () => {
+  const navigate = useNavigate();
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [filteredOrders, setFilteredOrders] = useState([]);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
   const { id } = useParams();
-  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails } = useDeliveryBoy();
-    const allProductsWithMeta = filteredOrders?.flatMap((order) =>
+  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails, resetDeliveryBoyOrderInfo } = useDeliveryBoy();
+  const allProductsWithMeta = filteredOrders?.flatMap((order) =>
     order?.products?.map((product) => ({
       ...product,
       orderDate: order.Date,
@@ -57,42 +58,47 @@ const SeeAll = () => {
         return itemDate >= start && itemDate <= end;
       });
       setFilteredOrders(filtered);
-      setStartDate("");
-      setEndDate("");
+    } else if (!startDate || !endDate) {
+      toast.error("Please enter start date & end Date");
     } else {
       toast.error("Please ensure Start Date is before End Date.");
     }
   };
   return (
-    <div className="w-full text-[#262626]">
-      <PagePath to={`/deliveryBoy/viewDetailInfo/${id}`} title="View Delivery Boy Info" text="View Delivery Boy Info" path={`/deliveryBoy/viewDetailInfo/${id}`} />
+    <div className="w-full text-[#262626] bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
+        <PagePath to={`/deliveryBoy/viewDetailInfo/${id}`} title="View Delivery Boy Info" text="View Delivery Boy Info" path={`/deliveryBoy/viewDetailInfo/${id}`} />
+      </div>
+      <div className="w-full bg-white flex-1 overflow-auto px-4 scrollbar-hide pt-4">
+        {/* Date wise Sort */}
+        <div className="flex justify-center items-center px-4 bg-white rounded-sm">
+          <div className="w-full max-w-4xl">
+            {/* Label only above Start Date */}
+            <label className="text-md font-semibold text-[#000000] mb-2 text-left block">
+              Date wise Order
+            </label>
 
-      <div className="bg-white mt-6 rounded-sm shadow-sm p-6">
-        {/* Date wise Sort  */}
-        <div className="flex justify-center lg:flex-row flex-col px-4 bg-white rounded-sm items-center">
-          <div className="relative flex flex-col lg:flex-row gap-8 items-center">
-            <div className="relative">
-              <h2 className="text-md text-start font-semibold my-2 text-[#000000]">
-                Date wise Order
-              </h2>
-              <div className="flex gap-4">
-                <input
-                  type="date"
-                  className="w-full px-4 py-3 border border-[#A09999] rounded-md outline-none"
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                />
-                <input
-                  type="date"
-                  className="w-full px-4 py-3 border border-[#A09999] rounded-md outline-none"
-                  value={endDate}
-                  onChange={(e) => setEndDate(e.target.value)}
-                />
-              </div>
+            {/* Row with Start Date, End Date, and Search */}
+            <div className="flex flex-wrap lg:flex-nowrap gap-4 items-center">
+              <input
+                type="date"
+                className="px-3 py-2 border border-[#A09999] rounded-md outline-none"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+              />
+              <input
+                type="date"
+                className="px-3 py-2 border border-[#A09999] rounded-md outline-none"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+              />
+              <button
+                className="px-3 py-2 bg-[#FF6584] text-white rounded-lg"
+                onClick={searchOrders}
+              >
+                Search
+              </button>
             </div>
-            <button className="px-4 py-2 bg-[#FF6584] text-white rounded-lg lg:mt-11" onClick={searchOrders}>
-              Search
-            </button>
           </div>
         </div>
 
@@ -127,7 +133,13 @@ const SeeAll = () => {
                     <td className="py-3 px-4 text-center font-medium">{product?.totalPrice || "N/A"}</td>
                     <td className="py-3 px-4 text-center font-medium">{product.deliveryAddress}</td>
                     <td className="py-3 px-4 flex justify-center items-center font-medium">
-                      <Eye className="text-[#FF6584]" onClick={`{/deliveryBoy/viewOrderInfo${id}}`} />
+                      <Eye
+                        className="text-[#FF6584] cursor-pointer"
+                        onClick={() => {
+                          navigate(`/deliveryBoy/viewDeliveryBoyOrderInfo/${product.id}`);
+                          resetDeliveryBoyOrderInfo();
+                        }}
+                      />
                     </td>
                   </tr>
                 ))
@@ -147,8 +159,9 @@ const SeeAll = () => {
         </div>
 
         {/* Pagination Controls */}
-        <div className="flex justify-between items-center text-md text-gray-700 mt-10">
-          <span>
+        {
+          allProductsWithMeta.length > 0 ?    (<div className="flex justify-between items-center text-md text-gray-700 mt-10">
+          <span className="text-xl text-gray-700 whitespace-nowrap">
             Showing{" "}
             {allProductsWithMeta.length === 0
               ? 0
@@ -164,9 +177,10 @@ const SeeAll = () => {
             onPageChange={handlePageChange}
             onItemsPerPageChange={handleItemsPerPageChange}
           />
-        </div>
+        </div>):(<div></div>)
+        }
       </div>
-    </div>
+    </div >
   );
 };
 

@@ -23,7 +23,7 @@ const ViewInfo = ({ onClose }) => {
         <div className="p-6">
           <div className="flex flex-col mb-6">
             <img
-              src={customerDetails?.customerDetails?.image }
+              src={customerDetails?.customerDetails?.image}
               alt=""
               className="lg:size-40 md:size-30 size-25 my-5 mx-4 rounded-full object-cover"
             />

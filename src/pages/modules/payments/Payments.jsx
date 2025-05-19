@@ -69,16 +69,16 @@ const Payments = () => {
     <div className="w-full text-start">
       <PagePath text="Payment" />
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
-        {/* <h1 className="text-2xl font-semibold">Payments</h1> */}
 
+        <div className="mx-auto mt-3 bg-white w-full">
+          <div className="flex flex-col lg:flex-row justify-between gap-4 py-2 bg-white shadow-xs rounded-sm items-stretch">
 
-        <div className="mx-auto mt-3 bg-white">
-          <div className="flex lg:flex-row flex-col justify-between px-1 py-2 bg-white shadow-xs rounded-sm items-center ">
-            <div className="relative w-[48%] ">
-              <h2 className="text-lg font-semibold mb-1">Select Payment Mode</h2>
+            {/* Payment Mode Filter */}
+            <div className="relative w-full lg:w-[48%] flex flex-col">
+              <h2 className="text-lg mb-1 font-medium text-[#262626]">Select Payment Mode</h2>
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-120 px-4 py-4 text-left font-semibold border rounded-md text-gray-800 flex justify-between items-center relative"
+                className="w-full px-4 py-3 text-left font-semibold border rounded-md text-gray-800 flex justify-between items-center"
               >
                 {selectedBranch}
                 <span className="text-lg">
@@ -89,35 +89,38 @@ const Payments = () => {
                   )}
                 </span>
 
+                {/* Dropdown */}
                 {isOpen && (
-                  <div className="px-4 py-2 border-t text-gray-700 space-y-2 absolute bg-white rounded-md z-10 w-44 top-14 right-0">
-                    {branches.map((branch) => (
-                      <p
+                  <div className="absolute bg-white rounded-md z-10 w-full lg:w-44 border top-14 right-0 mt-1 text-gray-700">
+                    {branches.map((branch, index) => (
+                      <div
                         key={branch}
-                        className="hover:text-blue-600 cursor-pointer"
+                        className={`hover:text-blue-600 cursor-pointer px-4 py-2 ${index !== branches.length - 1 ? 'border-b' : ''}`}
                         onClick={() => handleSelect(branch)}
                       >
                         {branch}
-                      </p>
+                      </div>
                     ))}
                   </div>
                 )}
               </button>
             </div>
 
-            <div className="relative w-[48%]">
-              <h2 className="text-lg font-semibold mb-1">
+            {/* Date Filter */}
+            <div className="relative w-full lg:w-[48%] flex flex-col">
+              <h2 className="text-lg font-medium mb-1 text-[#262626]">
                 Select Date to View Payments List
               </h2>
               <input
                 type="date"
                 value={date}
                 onChange={(e) => handleDate(e.target.value)}
-                className="w-120 px-4 py-4 border  rounded-md  focus:outline-none focus:ring-2 focus:ring-[#FF6584]"
+                className="w-full px-4 py-3 border text-[#262626] rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF6584]"
               />
             </div>
           </div>
         </div>
+
 
         <div className="my-7 ml-1 ">
           <h3 className="text-lg font-semibold mb-2">Payment List</h3>
@@ -158,12 +161,13 @@ const Payments = () => {
                       <td className="py-3 px-4 text-center font-[500]">{item.deliveryBoyName}</td>
                       <td className="py-3 px-4 text-center font-[500]">{item.status}</td>
                       <td className="py-3 px-4 text-center font-[500] flex items-center justify-center">
-                       <button
-                       onClick={()=>{
-                        navigate(`/payments/viewPayment/${item.deliveryBoyId}`)
-                      }}>
-                      <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />
-                       </button>
+                        <button
+                          onClick={() => {
+                            navigate(`/payments/viewPayment/${item.deliveryBoyId}`)
+                            resetViewPayment()
+                          }}>
+                          <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -173,7 +177,7 @@ const Payments = () => {
         </div>
 
         {/* Pagination controls */}
-        <div className="flex justify-between items-center text-xl text-gray-700 mt-10 lg:mt-28">
+        <div className="flex justify-between items-center text-xl text-gray-700 ">
           <span>
             Showing {(paymentList?.currentPage - 1) * limit + 1} to{" "}
             {Math.min(
@@ -182,7 +186,7 @@ const Payments = () => {
             )}{" "}
             of {paymentList?.totalRecords} Entries
           </span>
-          <div className="flex flex-wrap gap-2 text-[#FF6584] text-lg">
+          <div className="flex flex-wrap items-start gap-2 mb-2 text-[#FF6584] text-lg ">
 
             <Pagination
               currentPage={paymentList?.currentPage}

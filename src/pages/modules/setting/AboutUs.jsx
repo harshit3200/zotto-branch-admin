@@ -11,20 +11,20 @@ const AboutUs = () => {
   }, []);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div className='text-center text-2xl text-gray-700'>Loading...</div>;
   }
 
   console.log("aboutUs", aboutUs);
 
   return (
-    <div className="min-h-screen bg-white p-5">
+    <div className="min-h-screen w-full bg-[#FFFAFB]">
       {/* Header */}
-      <div className="heading flex gap-4 items-center py-4 px-4 mx-3 mb-3">
-        <PagePath text="About Us" path="/settings" />
+      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
+        <PagePath text="Settings" path="/settings" />
       </div>
 
       {/* Content wrapper */}
-      <div className="space-y-6 max-w-8xl mx-3">
+      <div className="space-y-6 max-w-8xl flex-1 pt-4">
 
         {/* Privacy Policy Section */}
         <div className="bg-white   border border-gray-100 p-6 mb-0">
@@ -40,13 +40,13 @@ const AboutUs = () => {
           {aboutUs?.images?.length > 0 && (
             <div className="mt-6">
               <h3 className="text-md font-semibold text-gray-800 mb-4">Gallery</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {aboutUs.images.map((imageUrl, index) => (
+              <div className="flex flex-wrap gap-8">
+                {aboutUs?.images?.map((imageUrl, index) => (
                   <div key={index} className="rounded-lg overflow-hidden shadow-md">
                     <img 
                       src={imageUrl} 
                       alt={`About Us ${index + 1}`}
-                      className="w-full h-auto object-cover"
+                      className="w-64 h-64 object-cover"
                       onError={(e) => {
                         e.target.onerror = null; 
                         e.target.src = "https://via.placeholder.com/300x200?text=Image+Not+Available";

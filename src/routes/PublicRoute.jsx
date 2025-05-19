@@ -24,6 +24,7 @@ import ViewPayment from "../pages/modules/payments/ViewPayment.jsx";
 
 // customer 
 import CustomerList from "../pages/modules/customer/CustomerList.jsx";
+import CustomerViewInfo from "../pages/modules/customer/ViewInfo.jsx"
 import DeliveryBoy from "../pages/modules/DeliveryBoyData/DeliveryBoy.jsx";
 import BranchDetails from "../pages/modules/DeliveryBoyData/BranchDetails.jsx";
 import ViewDetailInfo from "../pages/modules/DeliveryBoyData/ViewDetailInfo.jsx";
@@ -53,6 +54,10 @@ const PublicRoute = () => {
         <Route path="/customers" element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout>
         } />
+
+        <Route path="/customers/viewInfo/:id"element={
+          <Layout activeTab={activeTab}setActiveTab={setActiveTab}><CustomerViewInfo/></Layout>
+        }/>
 
         {/* Product routes */}
         <Route
@@ -250,6 +255,14 @@ const PublicRoute = () => {
           element={
             <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
               <ViewDetailInfo />
+            </Layout>
+          }
+        />
+        <Route
+          path="/deliveryBoy/viewDeliveryBoyOrderInfo/:id"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              < ViewDeliveryBoyOrderInfo/>
             </Layout>
           }
         />
