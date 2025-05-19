@@ -159,7 +159,8 @@ const SeeAll = () => {
         </div>
 
         {/* Pagination Controls */}
-        <div className="flex justify-between items-center text-md text-gray-700 mt-10">
+        {
+          allProductsWithMeta.length > 0 ?    (<div className="flex justify-between items-center text-md text-gray-700 mt-10">
           <span className="text-xl text-gray-700 whitespace-nowrap">
             Showing{" "}
             {allProductsWithMeta.length === 0
@@ -176,7 +177,8 @@ const SeeAll = () => {
             onPageChange={handlePageChange}
             onItemsPerPageChange={handleItemsPerPageChange}
           />
-        </div>
+        </div>):(<div></div>)
+        }
       </div>
     </div >
   );
