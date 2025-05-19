@@ -34,7 +34,8 @@ const DeliveryBoy = () => {
   };
   console.log(deliveryBoys);
   return (
-    <div className="h-full">
+    <div className="h-full w-full flex flex-col  bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
         <PagePath2
           title="Delivery Boy List"
           showSearch={true}
@@ -42,6 +43,7 @@ const DeliveryBoy = () => {
           handleSearchTerm={(e) => setSearch(e.target.value)}
           showAddButton={false}
         />
+      </div>
       <div className="bg-[#FFFFFF] flex p-6 flex-col gap-6 text-gray-600 font-semibold mt-5">
         <div className="overflow-x-auto">
           <div className="overflow-y-auto border rounded-lg scrollbar-hide">
@@ -111,28 +113,28 @@ const DeliveryBoy = () => {
           </div>
         </div>
         {
-          deliveryBoys?.deliveryBoys?.length > 0 ?(
+          deliveryBoys?.deliveryBoys?.length > 0 ? (
             <div className="flex justify-between items-center text-base font-normal text-[#262626]">
-          <span className="text-xl text-gray-700 whitespace-nowrap">
-            Showing{" "}
-            {(deliveryBoys?.deliveryBoys?.length || 0) === 0
-              ? 0
-              : (page - 1) * limit + 1}{" "}
-            to{" "}
-            {Math.min(page * limit, deliveryBoys?.totalDeliveryBoys || 0)} of{" "}
-            {deliveryBoys?.totalDeliveryBoys || 0} entries
-          </span>
+              <span className="text-xl text-gray-700 whitespace-nowrap">
+                Showing{" "}
+                {(deliveryBoys?.deliveryBoys?.length || 0) === 0
+                  ? 0
+                  : (page - 1) * limit + 1}{" "}
+                to{" "}
+                {Math.min(page * limit, deliveryBoys?.totalDeliveryBoys || 0)} of{" "}
+                {deliveryBoys?.totalDeliveryBoys || 0} entries
+              </span>
 
-          <Pagination
-            currentPage={page}
-            totalPage={totalPages}
-            onPageChange={handlePageChange}
-            onItemsPerPageChange={handleItemsPerPageChange}
-          />
-        </div>
-          ):(<div></div>)
+              <Pagination
+                currentPage={page}
+                totalPage={totalPages}
+                onPageChange={handlePageChange}
+                onItemsPerPageChange={handleItemsPerPageChange}
+              />
+            </div>
+          ) : (<div></div>)
         }
-        
+
       </div>
     </div>
   );
