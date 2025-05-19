@@ -28,6 +28,7 @@ import DeliveryBoy from "../pages/modules/DeliveryBoyData/DeliveryBoy.jsx";
 import BranchDetails from "../pages/modules/DeliveryBoyData/BranchDetails.jsx";
 import ViewDetailInfo from "../pages/modules/DeliveryBoyData/ViewDetailInfo.jsx";
 import SeeAll from "../pages/modules/DeliveryBoyData/SeeAll.jsx";
+import ViewDeliveryBoyOrderInfo from "../pages/modules/DeliveryBoyData/ViewDeliveryBoyOrderInfo.jsx";
 
 // setting import 
 import Setting from '../pages/modules/setting/Setting.jsx'
@@ -52,27 +53,91 @@ const PublicRoute = () => {
         <Route path="/customers" element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout>
         } />
-        <Route path="/" element={<Login />} />
-
-        {/* Customer routes */}
-        <Route
-          path="/customers"
-          element={
-            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-              <CustomerList />
-            </Layout>
-          }
-        />
-        <Route
-          path="/customers/viewInfo/:id"
-          element={
-            <Layout>
-              <ViewInfo />
-            </Layout>
-          }
-        />
 
         {/* Product routes */}
+        <Route
+          path="/products"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ProductList />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/view-product/:id"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ViewProduct />
+            </Layout>
+          }
+        />
+        <Route
+          path="/products/addproduct"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ViewProduct />
+            </Layout>
+          }
+        />
+
+        {/* Order Receive routes */}
+        <Route
+          path="/orderreceive"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <OrderReceive />
+            </Layout>
+          }
+        />
+        <Route
+          path="/orderreceive/vieworder"
+          element={
+            <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+              <ViewOrder />
+            </Layout>
+          }
+        />
+
+        {/* order receive routes */}
+        <Route path="/orderreceive" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <OrderReceive /> </Layout>
+        } />
+        <Route path="/orderreceive/vieworder" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewOrder /> </Layout>
+        } />
+        <Route path="/settings" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Setting /> </Layout>
+        } />
+        <Route path="/settings/terms&conditions" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <TermsCondition /> </Layout>
+        } />
+        <Route path="/settings/privacypolicy" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <PrivacyPolicy /> </Layout>
+        } />
+        <Route path="/settings/aboutus" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <AboutUs /> </Layout>
+        } />
+        <Route path="/payments/viewpayment" element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewPayment /> </Layout>
+        } />
+
+        {/* Admin Profile routes */}
+        <Route path="/adminprofile" element={
+          <Layout> <MyProfile /> </Layout>
+        } />
+
+        {/* All Notification routes */}
+        <Route path="/notification/all" element={
+          <Layout> <Notification /> </Layout>
+        } />
+
+        <Route path="/payments" element={
+          <Layout> <Payments /> </Layout>
+        } />
+        <Route path="/payments/viewPayment/:id" element={
+          <Layout> <ViewPayment /> </Layout>
+        } />
+
         <Route
           path="/products"
           element={

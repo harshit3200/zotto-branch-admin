@@ -19,8 +19,6 @@ function useFetch() {
       const result = await axios(axiosConfig);
       return result.data;
     } catch (error) {
-      // Handle error appropriately
-      // You can log the error or show a notification
       // eslint-disable-next-line no-console
       console.error(
         `Error fetching data from ${url}:`,

@@ -16,6 +16,7 @@ export const useProduct = () => {
     useRecoilState(productDetailsAtom);
 
   const fetchAllProducts = async (limit,page,search,sortBy,sortOrder) => {
+    setProductDetails(null);
      setLoading(true);
     try {
       const params = new URLSearchParams({
