@@ -20,11 +20,11 @@ const ViewDeliveryBoyOrderInfo = () => {
       <div className="w-full sticky top-0 z-10 pb-8 bg-[#FFFAFB]">
         <PagePath to="/deliveryBoy" title="View Delivery Boy Order Info" text="View Delivery Boy Order Info" path={`/deliveryboy/seeAll/${deliveryBoyOrderInfo?.orderDetails?.DeliveryBoyId}`} />
       </div>
-      <div className="flex-1 bg-white w-full pt-4 overflow-y-auto max-h-[70%]">
+      <div className="flex-1 bg-white w-full pt-4 overflow-y-auto">
         {
-          loading ? (<div className="w-full h-[60vh] flex items-center justify-center text-center text-2xl text-gray-700">Loading...</div>) :
+          loading ? (<div className="w-full flex items-center justify-center text-center text-2xl text-gray-700">Loading...</div>) :
             (<div className='p-4 '>
-              <div className="flex flex-wrap gap-12 h-auto">
+              <div className="flex flex-wrap gap-12 h-auto scrollbar-hide">
                 {
                   deliveryBoyOrderInfo?.orderDetails?.products.map((product, index) => (
                     <div
