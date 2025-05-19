@@ -35,7 +35,7 @@ export const useOrder = () => {
       });
 
       if (res) {
-        console.log("Fetched Orders:", res); // ✅ Debug
+        console.log("Fetched Orders:", res); 
         setBranchOrders(res);
       }
     } catch (error) {
