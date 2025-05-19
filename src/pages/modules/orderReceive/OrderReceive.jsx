@@ -18,10 +18,25 @@ const ProductList = () => {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("");
   const [sortOrder, setSortOrder] = useState("");
+  const [selectedStatus, setSelectedStatus] = useState("");
+  const [selectedDate, setSelectedDate] = useState("");
+
+  const orders = branchOrders?.orders || [];
+  const currentPage = branchOrders?.currentPage || 1;
+  const totalProducts = branchOrders?.totalProducts || 0;
+  const totalPages = branchOrders?.totalPages || 1;
 
   useEffect(() => {
-    fetchAllBranchOrders({ limit, page, search, sortBy, sortOrder });
-  }, [limit, page, search, sortBy, sortOrder]);
+    fetchAllBranchOrders({
+      limit,
+      page,
+      search,
+      sortBy,
+      sortOrder,
+      status: selectedStatus,
+      date: selectedDate,
+    });
+  }, [limit, page, search, sortBy, sortOrder, selectedStatus, selectedDate]);
 
   const onPageChange = (data) => {
     setPage(data);
@@ -32,78 +47,115 @@ const ProductList = () => {
     setPage(1);
   };
 
-  const handleSort = (column) => {
-    if (sortBy === column) {
-      setSortOrder(sortOrder === "asc" ? "desc" : "asc");
-    } else {
-      setSortBy(column);
-      setSortOrder("asc");
-    }
-  };
-
   const handleSearchTerm = (e) => {
     setSearch(e.target.value);
     setPage(1);
   };
 
-  const orders = branchOrders?.orders || [];
-  const currentPage = branchOrders?.currentPage || 1;
-  const totalProducts = branchOrders?.totalProducts || 0;
-  const totalPages = branchOrders?.totalPages || 1;
-
   return (
     <div className="w-full">
       <PagePath text="Order Receive" />
 
-      <div className="my-4 flex justify-between items-center">
-        <input
-          type="text"
-          placeholder="Search by customer or product"
-          value={search}
-          onChange={handleSearchTerm}
-          className="p-2 border rounded-md w-full max-w-sm"
-        />
+      {/* Filter Bar */}
+      <div className="bg-white border p-4 mb-4 rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-4">
+        {/* Order Status Filter */}
+        <div className="flex items-center gap-2">
+          <label className="font-semibold">Order Status:</label>
+          <select
+            value={selectedStatus}
+            onChange={(e) => setSelectedStatus(e.target.value)}
+            className="border border-gray-300 rounded px-3 py-2"
+          >
+            <option value="">Select</option>
+            <option value="Delivered">Delivered</option>
+            <option value="In Process">In Process</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        {/* Date Filter */}
+        <div className="flex items-center gap-2">
+          <label className="font-semibold">Date wise Order:</label>
+          <input
+            type="date"
+            value={selectedDate}
+            onChange={(e) => setSelectedDate(e.target.value)}
+            className="border border-gray-300 rounded px-3 py-2"
+          />
+        </div>
+
+        {/* Search Button */}
+        <button
+          onClick={() =>
+            fetchAllBranchOrders({
+              limit,
+              page,
+              search,
+              sortBy,
+              sortOrder,
+              status: selectedStatus,
+              date: selectedDate,
+            })
+          }
+          className="bg-rose-400 text-white px-4 py-2 rounded hover:bg-rose-500 transition"
+        >
+          Search
+        </button>
       </div>
 
+      {/* Order Table */}
       <div className="min-h-auto border flex flex-col gap-6 overflow-x-auto lg:max-w-full">
         <div className="w-full max-h-[599px] overflow-auto scrollbar-hide">
           <table className="w-full overflow-hidden scrollbar-hide">
             <thead className="bg-rose-400 text-white">
               <tr>
-                <th className="w-[10%] py-5 px-4 text-left">SR.No</th>
-                <th className="w-[25%] py-5 px-4 text-left cursor-pointer" onClick={() => handleSort("customer")}>
-                  Customer Info
-                </th>
-                <th className="w-[30%] py-5 px-4 text-left cursor-pointer" onClick={() => handleSort("product")}>
-                  Product Name
-                </th>
-                <th className="w-[15%] py-5 px-4 text-center">Order Status</th>
-                <th className="w-[15%] py-5 px-4 text-center">Action</th>
+                <th className="w-[19%] py-5 px-14 text-left">SR.No</th>
+                <th className="w-[24%] py-5 px-14 text-center">Customer Info</th>
+                <th className="w-[24%] py-5 px-4 text-center">Product Name</th>
+                <th className="w-[19%] py-5 px-4 text-center">Order Status</th>
+                <th className="w-[19%] py-5 px-4 text-center">Action</th>
               </tr>
             </thead>
             <tbody>
               {orders.length > 0 ? (
                 orders.map((order, index) => (
                   <tr key={order._id || index} className="odd:bg-[#FFFAFB] even:bg-white">
-                    <td className="py-4 px-4 text-left font-[500]">
+                    <td className="w-[19%] py-4 px-14 text-left font-[500]">
                       {(currentPage - 1) * limit + index + 1}
                     </td>
-                    <td className="py-4 px-4 font-[500]">
-                      {order?.customerInfo?.name || "N/A"}
+                    <td className="w-[24%] py-4 px-4 font-[500] text-center">
+                      <div className="flex flex-col items-center justify-center">
+                        <p>{order.customerInfo?.name}</p>
+                        <p className="text-sm">{order.customerInfo?.email}</p>
+                        <p className="text-sm">{order.customerInfo?.phone}</p>
+                        <p className="text-sm">{order.customerInfo?.address}</p>
+                      </div>
                     </td>
-                    <td className="py-5 px-4 text-left font-[500] flex items-center gap-4">
-                      <img
-                        src={order?.products?.image || product1}
-                        alt={order?.products?.name || "Product"}
-                        className="w-14 h-14 rounded object-cover"
-                      />
-                      <span>{order?.products?.name || "N/A"}</span>
+                    <td className="w-[24%] py-5 px-4 text-center font-[500]">
+                      <div className="flex flex-col items-center">
+                        <img
+                          src={order.products?.image || product1}
+                          alt={order.products?.name || "Product"}
+                          className="w-16 h-16 rounded mb-1"
+                        />
+                        <p className="text-sm">{order.products?.name}</p>
+                      </div>
                     </td>
-                    <td className="py-5 px-4 text-center font-[500]">
-                      {order?.orderStatus || "Pending"}
+                    <td className="w-[19%] py-5 px-4 text-center font-[500]">
+                      <span
+                        className={`${
+                          order?.orderStatus === "Delivered"
+                            ? "text-green-500"
+                            : order?.orderStatus === "In Process"
+                            ? "text-yellow-500"
+                            : "text-red-500"
+                        }`}
+                      >
+                        {order?.orderStatus}
+                      </span>
                     </td>
-                    <td className="py-4 px-4 text-center font-[500]">
-                      <Link to={`/orderreceive/vieworder/${order._id}`}>
+                    <td className="w-[19%] py-4 px-4 text-center font-[500]">
+                      <Link to={`/orderreceive/vieworder/${order.id}`}>
                         <button className="text-[#FF6584] hover:text-[#FF6586] flex justify-center items-center mx-auto">
                           <VscEye size={25} />
                         </button>
@@ -144,11 +196,6 @@ const ProductList = () => {
           />
         </div>
       </div>
-
-      {/* DEBUGGING OUTPUT */}
-      <pre className="text-xs mt-4 max-h-[300px] overflow-auto bg-gray-100 p-2">
-        {JSON.stringify(branchOrders, null, 2)}
-      </pre>
     </div>
   );
 };
