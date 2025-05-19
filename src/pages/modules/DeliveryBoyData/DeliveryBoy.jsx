@@ -48,7 +48,7 @@ const DeliveryBoy = () => {
         <div className="overflow-x-auto">
           <div className="overflow-y-auto border rounded-lg scrollbar-hide">
             <table className="min-w-full table-fixed">
-              <thead className="sticky top-0 bg-[#FF6584] text-white text-lg z-10">
+              <thead className="bg-[#FF6584] text-white text-lg z-10">
                 <tr>
                   <th className="w-[19%] py-3 px-4 text-center">SR.No</th>
                   <th className="w-[24%] py-3 px-4 text-left">
