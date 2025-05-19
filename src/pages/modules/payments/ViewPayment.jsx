@@ -18,11 +18,11 @@ const ViewPayment = () => {
       {/* Info */}
       <div className="bg-white p-5  mb-6 mt-4 ">
         <div className="mb-8 grid grid-cols-2 grid-rows-2 gap-x-2 gap-y-2 max-w-md ml-0 mt-7">
-          <div className="text-base font-semibold mr-17">Delivery Boy Name:</div>
-          <div className="text-base mr-11 text-left text-[16px] text-[#262626]  font-[400]">{paymentDetails?.deliveryBoy?.fullName}</div>
+          <div className="text-base font-semibold text-left text-[19px]">Delivery Boy Name:</div>
+          <div className="text-base mr-11 text-left text-[19px] text-[#262626]  font-[400]">{paymentDetails?.deliveryBoy?.fullName}</div>
 
-          <div className="text-base font-semibold mr-43">Date:</div>
-          <div className="text-base mr-11 text-left text-[16px] text-[#262626] font-[400]">{paymentDetails?.deliveryBoy?.Date}</div>
+          <div className="text-base font-semibold mr-43 text-[19px]">Date:</div>
+          <div className="text-base mr-11 text-left text-[18px] text-[#262626] font-[400]">{paymentDetails?.deliveryBoy?.Date}</div>
         </div>
 
 
