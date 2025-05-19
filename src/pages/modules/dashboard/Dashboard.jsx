@@ -1,46 +1,57 @@
 
-import {BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,Legend,ResponsiveContainer} from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import useDashboard from "../../../hooks/dashboard/useDashboard";
 import { useEffect, useState } from "react";
+import useAdminProfile from "../../../hooks/auth/useAdminProfile";
+import useLogin from "../../../hooks/auth/useLogin";
 
 const Dashboard = () => {
-  const {getOrderCount, totalOrder, getDeliveryBoyCount, getProductCount, getRecentOrders, getSellingBrands,
-   getTotalIncome, totalDelivery, totalIncome, totalProduct, sellingBrand, recentOrders} = useDashboard();
-  const [branchName, setBranchName] = useState("Trakin Park");
+  const { getOrderCount, totalOrder, getDeliveryBoyCount, getProductCount, getRecentOrders, getSellingBrands,
+    getTotalIncome, totalDelivery, totalIncome, totalProduct, sellingBrand, recentOrders } = useDashboard();
+  const { fetchAdminProfile, adminProfile } = useAdminProfile();
+  const branchName = adminProfile?.branchName;
+  console.log("adminProfile", adminProfile);
+
   useEffect(() => {
+    fetchAdminProfile();
     getOrderCount();
     getDeliveryBoyCount();
     getProductCount();
     getRecentOrders(branchName);
     getSellingBrands();
     getTotalIncome();
+    fetchAdminProfile();
   },[]);
 
-  console.log(totalOrder,totalDelivery,totalIncome,totalProduct,sellingBrand,recentOrders);
+
   const stats = [
     {
       title: "Total Product in Branch",
       value: totalProduct?.totalProducts,
       percentage: totalProduct?.percentIncrease,
-      extra: totalProduct?.thisMonthProducts
+      extra: totalProduct?.thisMonthProducts,
+      color: "blue"
     },
     {
       title: "Total Delivery Boy",
-       value: totalDelivery?.totalDeliveryBoys,
+      value: totalDelivery?.totalDeliveryBoys,
       percentage: totalDelivery?.changePercent,
-      extra: totalDelivery?.thisMonthDeliveryBoys
+      extra: totalDelivery?.thisMonthDeliveryBoys,
+      color: "green"
     },
     {
       title: "Total Order",
-     value: totalOrder?.totalOrders,
+      value: totalOrder?.totalOrders,
       percentage: totalOrder?.changePercent,
-      extra: totalOrder?.thisMonthOrders
+      extra: totalOrder?.thisMonthOrders,
+      color: "yellow"
     },
     {
       title: "Total Sales",
       value: totalIncome?.totalIncome,
       percentage: totalIncome?.changePercent,
-      extra: totalIncome?.thisMonthIncome
+      extra: totalIncome?.thisMonthIncome,
+      color: "red"
     },
   ];
 
@@ -50,7 +61,7 @@ const Dashboard = () => {
         return "text-red-500";
       case "In Process":
         return "text-yellow-500";
-      case "Announced":
+      case "Delivered":
         return "text-green-500";
       default:
         return "text-gray-600";
@@ -60,7 +71,7 @@ const Dashboard = () => {
   return (
     <div className="p-5 bg-[#FFFFFF] ">
       <header className="">
-        <h1 className="flex text-2xl font-bold mb-2">Hi,{totalProduct?.branchId?.branchManagerName}</h1>
+        <h1 className="flex text-2xl font-bold mb-2">Hi, {adminProfile?.fullName}</h1>
         <h2 className="flex text-2xl font-bold">
           Welcome To Zotto (Chhatrapati Square) Branch Admin
         </h2>
@@ -75,13 +86,22 @@ const Dashboard = () => {
             <h3 className="text-[#212529BF] text-sm text-left">{stat.title}</h3>
             <div className="flex justify-between items-center my-4">
               <span className="text-2xl font-bold">{stat.value}</span>
-              <span className="text-green-600 bg-green-100 border-green-300 text-base">
+              <span className={`
+                ${stat.color == "red" ? "text-red-600 bg-red-100 border-red-300"
+                  : stat.color == "yellow" ? "text-yellow-600 bg-yellow-100 border-yellow-300"
+                  : stat.color == "green" ? "text-green-600 bg-green-100 border-red-300"
+                  : "text-blue-600 bg-blue-100 border-blue-300"
+                }`}>
                 {stat.percentage}
               </span>
             </div>
             <p className="text-sm text-[#212529BF]">
               You made an extra{" "}
-              <span className="text-green-500">{stat.extra}</span> this month
+              <span className={` ${stat.color == "red" ? "text-red-600"
+                  : stat.color == "yellow" ? "text-yellow-600"
+                  : stat.color == "green" ? "text-green-600"
+                  : "text-blue-600"
+                }`}>{stat.extra}</span> this month
             </p>
           </div>
         ))}
@@ -111,7 +131,7 @@ const Dashboard = () => {
           >
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="brand" />
-            <YAxis domain={[0, 30]} tickCount={5} />
+            <YAxis domain={[0, 200]} tickCount={5} />
             <Tooltip />
             <Bar dataKey="salesThisMonth" fill="#F7B928" barSize={30} />
             <Bar dataKey="salesLastMonth" fill="#3270CD" barSize={30} />

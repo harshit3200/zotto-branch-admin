@@ -8,12 +8,20 @@ import useProduct from "../../../hooks/product/useProduct";
 
 const ViewProductDetails = () => {
   const { id } = useParams();
-  const { fetchProductById, productDetails } = useProduct();
+  const { fetchProductById, productDetails, loading } = useProduct();
 
   useEffect(() => {
     fetchProductById(id);
   }, [id]);
   console.log("productDetails", productDetails);
+
+  if (loading) {
+    return (
+      <div className="flex items-center h-96">
+        <span className="text-rose-400 text-xl font-semibold">Loading...</span>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4 py-4">
