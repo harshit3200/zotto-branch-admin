@@ -98,7 +98,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
           },
           {
             icon: <IoSettingsOutline size={20} />,
-            label: "Setting",
+            label: "Settings",
             path: "/settings",
           },
         ].map((item, index) => {
