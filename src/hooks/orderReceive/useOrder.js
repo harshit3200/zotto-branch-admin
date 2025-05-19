@@ -1,45 +1,133 @@
-// src/hooks/useOrder.js
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
+import { useRecoilState } from "recoil";
+import useFetch from "../useFetch";
+import conf from "../../config";
+import {
+  branchOrdersAtom,
+  branchOrderDetailsAtom,
+  orderStatusAtom,
+  deliveryBoyListAtom,
+} from "../../state/orderReceiveState/orderState";
 
-const useOrder = () => {
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+export const useOrder = () => {
+  const [fetchData] = useFetch();
+  const [loading, setLoading] = useState(false);
 
-  // Fetch order list
-  const fetchOrders = async () => {
+  const [branchOrders, setBranchOrders] = useRecoilState(branchOrdersAtom);
+  const [branchOrderDetails, setBranchOrderDetails] = useRecoilState(branchOrderDetailsAtom);
+  const [orderStatuses, setOrderStatuses] = useRecoilState(orderStatusAtom);
+  const [deliveryBoyList, setDeliveryBoyList] = useRecoilState(deliveryBoyListAtom);
+
+  const fetchAllBranchOrders = async ({ limit, page, search, sortBy, sortOrder }) => {
+    setLoading(true);
     try {
-      const response = await axios.get("https://womens-care-be.onrender.com/api/order/getAllOrders");
-      setOrders(response.data);
+      const params = new URLSearchParams({
+        limit,
+        page,
+        search,
+        sortBy,
+        sortOrder,
+      });
+
+      const res = await fetchData({
+        method: "GET",
+        url: `${conf.apiBaseUrl}branchOrder/all-branch-orders?${params}`,
+      });
+
+      if (res) {
+        console.log("Fetched Orders:", res); // ✅ Debug
+        setBranchOrders(res);
+      }
     } catch (error) {
-      console.error("Error fetching orders:", error);
+      console.error("Error fetching all branch orders:", error);
     } finally {
       setLoading(false);
     }
   };
 
-  // Assign delivery to order
-  const assignDelivery = async (orderId, deliveryPerson) => {
+  const fetchBranchOrderById = async (id) => {
+    setLoading(true);
     try {
-      const response = await axios.post(`/api/orders/${orderId}/assign`, {
-        deliveryPerson,
+      const res = await fetchData({
+        method: "GET",
+        url: `${conf.apiBaseUrl}branchOrder/branch-order-details/${id}`,
       });
-      return response.data;
+
+      if (res) {
+        setBranchOrderDetails(res);
+      }
     } catch (error) {
-      console.error("Error assigning delivery:", error);
-      throw error;
+      console.error("Error fetching branch order by ID:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
-  useEffect(() => {
-    fetchOrders();
-  }, []);
+  const fetchOrderStatuses = async () => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "GET",
+        url: `${conf.apiBaseUrl}branchOrder/order-status`,
+      });
+
+      if (res) {
+        setOrderStatuses(res);
+      }
+    } catch (error) {
+      console.error("Error fetching order statuses:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const assignDeliveryBoy = async (orderId, deliveryBoyId) => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "PUT",
+        url: `${conf.apiBaseUrl}branchOrder/assignDelivery/${orderId}`,
+        body: { deliveryBoyId },
+      });
+
+      return res;
+    } catch (error) {
+      console.error("Error assigning delivery boy:", error);
+      throw error;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchDeliveryBoyDropdown = async () => {
+    setLoading(true);
+    try {
+      const res = await fetchData({
+        method: "GET",
+        url: `${conf.apiBaseUrl}branchOrder/DeliveryBoyDropdown`,
+      });
+
+      if (res) {
+        setDeliveryBoyList(res);
+      }
+    } catch (error) {
+      console.error("Error fetching delivery boy dropdown:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return {
-    orders,
+    fetchAllBranchOrders,
+    fetchBranchOrderById,
+    fetchOrderStatuses,
+    assignDeliveryBoy,
+    fetchDeliveryBoyDropdown,
     loading,
-    fetchOrders,
-    assignDelivery,
+    branchOrders,
+    branchOrderDetails,
+    orderStatuses,
+    deliveryBoyList,
   };
 };
 
