@@ -62,7 +62,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
       </div>
 
       {/* Sidebar Menu */}
-      <section className="space-y-4 bg-[#FF95AA] pl-4 pt-5 text-[20px] flex-grow">
+      <section className="space-y-4 bg-[#FF6584] pl-4 pt-5 text-[20px] flex-grow">
         {[
           {
             icon: <MdOutlineDashboard size={20}/>,
