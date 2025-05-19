@@ -110,7 +110,7 @@ const CustomerList = () => {
                     className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
                   >
                     <td className="w-[19%] py-1 px-6  font-[500]">
-                       {(branchcustomers?.currentPage - 1) * limit + (index + 1)}
+                      {(branchcustomers?.currentPage - 1) * limit + (index + 1)}
                     </td>
 
                     <td className="w-[24%] py-4 px-4 font-[500]">
