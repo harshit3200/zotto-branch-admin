@@ -24,7 +24,7 @@ const AboutUs = () => {
       </div>
 
       {/* Content wrapper */}
-      <div className="space-y-6 max-w-8xl mx-3 flex-1">
+      <div className="space-y-6 max-w-8xl flex-1">
 
         {/* Privacy Policy Section */}
         <div className="bg-white   border border-gray-100 p-6 mb-0">
@@ -40,13 +40,13 @@ const AboutUs = () => {
           {aboutUs?.images?.length > 0 && (
             <div className="mt-6">
               <h3 className="text-md font-semibold text-gray-800 mb-4">Gallery</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-                {aboutUs.images.map((imageUrl, index) => (
+              <div className="flex flex-wrap gap-8">
+                {aboutUs?.images?.map((imageUrl, index) => (
                   <div key={index} className="rounded-lg overflow-hidden shadow-md">
                     <img 
                       src={imageUrl} 
                       alt={`About Us ${index + 1}`}
-                      className="w-full h-full object-cover"
+                      className="w-64 h-64 object-cover"
                       onError={(e) => {
                         e.target.onerror = null; 
                         e.target.src = "https://via.placeholder.com/300x200?text=Image+Not+Available";

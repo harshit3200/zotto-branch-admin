@@ -29,7 +29,7 @@ const ViewDetailInfo = () => {
         <PagePath to="/deliveryBoy" title="View Delivery Boy Info" text="View Delivery Boy Info" path="/deliveryboy" />
       </div>
 
-      <div className="w-full bg-white flex-1 overflow-auto px-4 scrollbar-hide mt-6">
+      <div className="w-full bg-white flex-1 overflow-auto px-4 scrollbar-hide pt-4">
         {
           loading ? (<div className="w-full h-[60vh] flex items-center justify-center text-center text-2xl text-gray-700">Loading...</div>) : (<div className="gap-4 bg-[#FFFFFF] text-gray-600 font-semibold w-full max-h-[60vh] rounded-lg p-4">
             <div className="Body bg-white min-h-[40vh] w-full mx-auto rounded-xl px-3 py-2 flex flex-col">
