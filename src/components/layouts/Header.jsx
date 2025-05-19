@@ -115,7 +115,7 @@ const Header = () => {
             />
           </div>
           {isOpen && (
-            <div className="absolute right-6 top-14 w-35 mr-4 bg-white border border-[#8C8C8C] rounded-b-lg shadow-lg">
+            <div className="absolute z-50 right-6 top-14 w-35 mr-4 bg-white border border-[#8C8C8C] rounded-b-lg shadow-lg">
               <ul className="">
                 <li onClick={() => { navigate("/adminprofile"), setIsOpen(!isOpen) }} className="px-4 py-1 hover:bg-gray-100 text-center cursor-pointer border-b-1 border-[#8C8C8C] ">
                   Account
