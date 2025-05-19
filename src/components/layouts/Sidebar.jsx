@@ -34,7 +34,7 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
 
   return (
     <aside
-      className={`h-full transition-all duration-300 ${isCollapsed ? "w-20" : "w-[300px]"
+      className={`min-h-screen transition-all duration-300 ${isCollapsed ? "w-20" : "w-[300px]"
         } text-white flex flex-col`}
     >
       {/* Sidebar Header */}
