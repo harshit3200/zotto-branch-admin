@@ -43,15 +43,15 @@ const PublicRoute = () => {
 
   return (
     <Routes>
-      <Route path="/" element={ <Login /> }/>
+      <Route path="/" element={<Login />} />
       {/* //dashboard */}
-      <Route path="/dashboard" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Dashbord /> </Layout> 
-      }/>
+      <Route path="/dashboard" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Dashbord /> </Layout>
+      } />
       {/* customers routes */}
-      <Route path="/customers" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout> 
-      }/>
+      <Route path="/customers" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <CustomerList /> </Layout>
+      } />
       <Route path="/" element={<Login />} />
 
       {/* Customer routes */}
@@ -118,45 +118,45 @@ const PublicRoute = () => {
 
 
       {/* order receive routes */}
-      <Route path="/orderreceive" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <OrderReceive /> </Layout> 
-      }/>
-      <Route path="/orderreceive/vieworder" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewOrder /> </Layout> 
-      }/>
-      <Route path="/settings" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Setting /> </Layout> 
-      }/>
-      <Route path="/settings/terms&conditions" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <TermsCondition /> </Layout> 
-      }/>
-      <Route path="/settings/privacypolicy" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <PrivacyPolicy /> </Layout> 
-      }/>
-      <Route path="/settings/aboutus" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <AboutUs /> </Layout> 
-      }/>
-       <Route path="/payments/viewpayment" element={ 
-        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewPayment /> </Layout> 
-      }/>
+      <Route path="/orderreceive" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <OrderReceive /> </Layout>
+      } />
+      <Route path="/orderreceive/vieworder" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewOrder /> </Layout>
+      } />
+      <Route path="/settings" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <Setting /> </Layout>
+      } />
+      <Route path="/settings/terms&conditions" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <TermsCondition /> </Layout>
+      } />
+      <Route path="/settings/privacypolicy" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <PrivacyPolicy /> </Layout>
+      } />
+      <Route path="/settings/aboutus" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <AboutUs /> </Layout>
+      } />
+      <Route path="/payments/viewpayment" element={
+        <Layout activeTab={activeTab} setActiveTab={setActiveTab}> <ViewPayment /> </Layout>
+      } />
 
-     {/* Admin Profile routes */}
-     <Route path="/adminprofile" element={
-        <Layout> <MyProfile/> </Layout>
-     }/>
-      
-       {/* All Notification routes */}
-     <Route path="/notification/all" element={
-        <Layout> <Notification/> </Layout>
-     }/>
+      {/* Admin Profile routes */}
+      <Route path="/adminprofile" element={
+        <Layout> <MyProfile /> </Layout>
+      } />
+
+      {/* All Notification routes */}
+      <Route path="/notification/all" element={
+        <Layout> <Notification /> </Layout>
+      } />
 
       <Route path="/payments" element={
-        <Layout> <Payments/> </Layout>
-     }/>
+        <Layout> <Payments /> </Layout>
+      } />
       <Route path="/payments/viewPayment" element={
-        <Layout> <ViewPayment/> </Layout>
-     }/>
-      
+        <Layout> <ViewPayment /> </Layout>
+      } />
+
       {/* <Route element={<ProtectedRoute />}>
     
         <Route
@@ -205,6 +205,14 @@ const PublicRoute = () => {
           </Layout>
         }
       />
+      <Route
+        path="/deliveryBoy/viewPreviousOrderDetails/:id"
+        element={
+          <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+            <ViewDeliveryBoyOrderInfo />
+          </Layout>
+        }
+      />
 
       {/* setting routes */}
       <Route
@@ -231,11 +239,11 @@ const PublicRoute = () => {
           </Layout>
         }
       />
-       <Route
+      <Route
         path="/settings/terms&conditions"
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
-            <TermsCondition/>
+            <TermsCondition />
           </Layout>
         }
       />
