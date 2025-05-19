@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
       </div>
 
       {/* Content wrapper */}
-      <div className="space-y-6 max-w-8xl mx-3 flex-1">
+      <div className="space-y-6 max-w-8xl flex-1">
 
         {/* Privacy Policy Section */}
         <div className="bg-white   border border-gray-100 p-6 mb-0">
