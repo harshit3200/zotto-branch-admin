@@ -65,7 +65,7 @@ const SeeAll = () => {
     }
   };
   return (
-    <div className="w-full text-[#262626] bg-[#FFFAFB]">
+    <div className="w-full text-[#262626] bg-[#FFFAFB] min-h-screen">
       <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
         <PagePath to={`/deliveryBoy/viewDetailInfo/${id}`} title="View Delivery Boy Info" text="View Delivery Boy Info" path={`/deliveryBoy/viewDetailInfo/${id}`} />
       </div>
