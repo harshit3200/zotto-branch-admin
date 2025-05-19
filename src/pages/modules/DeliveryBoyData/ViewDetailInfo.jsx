@@ -6,7 +6,7 @@ import { useParams } from "react-router-dom";
 
 const ViewDetailInfo = () => {
   const { id } = useParams();
-  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails, resetDeliveryBoyDetails } = useDeliveryBoy();
+  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails } = useDeliveryBoy();
   useEffect(() => {
     if (id) {
       fetchDeliveryBoyDetails(id);
@@ -99,7 +99,7 @@ const ViewDetailInfo = () => {
                     deliveryBoyDetails?.previousDeliveryDetails?.length > 0 ?
                       (deliveryBoyDetails?.previousDeliveryDetails?.slice(0, 3)?.map((item, index) => (
                         <tr
-                          key={item._id}
+                          key={index}
                           className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-sm"
                         >
                           <td className="py-3 px-4 text-center font-[500]">

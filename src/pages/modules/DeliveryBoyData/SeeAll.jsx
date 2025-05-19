@@ -14,7 +14,7 @@ const SeeAll = () => {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
   const { id } = useParams();
-  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails } = useDeliveryBoy();
+  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails, resetDeliveryBoyOrderInfo } = useDeliveryBoy();
   const allProductsWithMeta = filteredOrders?.flatMap((order) =>
     order?.products?.map((product) => ({
       ...product,
@@ -30,6 +30,7 @@ const SeeAll = () => {
     }
   }, [deliveryBoyDetails]);
   console.log(deliveryBoyDetails);
+  console.log(allProductsWithMeta);
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -130,7 +131,13 @@ const SeeAll = () => {
                     <td className="py-3 px-4 text-center font-medium">{product?.totalPrice || "N/A"}</td>
                     <td className="py-3 px-4 text-center font-medium">{product.deliveryAddress}</td>
                     <td className="py-3 px-4 flex justify-center items-center font-medium">
-                      <Eye className="text-[#FF6584]" onClick={() => navigate(`/deliveryBoy/viewPreviousOrderDetails/${deliveryBoyDetails?.previousDeliveryDetails?.id}`)} />
+                      <Eye
+                        className="text-[#FF6584] cursor-pointer"
+                        onClick={() => {
+                          navigate(`/deliveryBoy/viewDeliveryBoyOrderInfo/${product.id}`);
+                          resetDeliveryBoyOrderInfo(); 
+                        }}
+                      />
                     </td>
                   </tr>
                 ))
