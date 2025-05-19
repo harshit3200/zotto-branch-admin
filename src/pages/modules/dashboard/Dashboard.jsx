@@ -153,7 +153,10 @@ const Dashboard = () => {
             </tr>
           </thead>
           <tbody>
-            {recentOrders?.recentOrders?.map((order, index) => (
+            {recentOrders?.recentOrders?.length == 0 ? <tr>
+              <td colSpan={4} className="py-4">No Data available</td>
+              </tr>
+            :  recentOrders?.recentOrders?.map((order, index) => (
               <tr key={index} className="border-b border-gray-200">
                 {/* <td className="py-3">{order.tracking}</td>  */}
                 <td className="py-3">{order.productName}</td>
