@@ -1,105 +1,42 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import OrderNotificationCard from "../../../components/OrderNotificationCard";
 import PagePath from "../../../components/PagePath";
 import useNotification from "../../../hooks/notification/useNotification";
-
-const notifications = [
-  {
-    id: 1,
-    user: "Priya S",
-    date: "06-Jan-2025",
-    isRead: false,
-    title: "Order Receive",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Massa cursus ipsum sed etiam vel imperdiet feugiat luctus.",
-  },
-  {
-    id: 2,
-    user: "Priya S",
-    date: "06-Jan-2025",
-    isRead: false,
-    title: "Order Receive",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Massa cursus ipsum sed etiam vel imperdiet feugiat luctus.",
-  },
-
-  {
-    id: 3,
-    user: "Priya S",
-    date: "06-Jan-2025",
-    isRead: false,
-    title: "Order Receive",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Massa cursus ipsum sed etiam vel imperdiet feugiat luctus.",
-  },
-
-  {
-    id: 4,
-    user: "Priya S",
-    date: "06-Jan-2025",
-    isRead: false,
-    title: "Order Receive",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Massa cursus ipsum sed etiam vel imperdiet feugiat luctus.",
-  },
-
-  {
-    id: 6,
-    user: "Priya S",
-    date: "06-Jan-2025",
-    isRead: false,
-    title: "Order Receive",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Massa cursus ipsum sed etiam vel imperdiet feugiat luctus.",
-  },
-
-  {
-    id: 5,
-    user: "Alex T",
-    date: "10-Jan-2025",
-    isRead: true,
-    title: "Order Delivered",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Massa cursus ipsum sed etiam vel imperdiet feugiat luctus.",
-  },
-
-  {
-    id: 6,
-    user: "Alex T",
-    date: "10-Jan-2025",
-    isRead: true,
-    title: "Order Delivered",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Massa cursus ipsum sed etiam vel imperdiet feugiat luctus.",
-  },
-];
+import PagePath2 from "../../../components/PagePath2";
 
 const Notification = () => {
   const [activeTab, setActiveTab] = useState("unread");
 
-  const { loading, readNotification, unReadNotification } = useNotification();
-  
-  const filtered = notifications.filter((n) =>
-    activeTab === "unread" ? !n.isRead : n.isRead
-  );
+  const {
+    fetchReadNotification,
+    fetchUnReadNotification,
+    readNotification,
+    unReadNotification,
+  } = useNotification();
+
+  useEffect(() => {
+    fetchReadNotification();
+    fetchUnReadNotification();
+    
+  }, []);
+
+  const rawList =
+    activeTab === "unread"
+      ? unReadNotification?.notifications || []
+      : readNotification?.notifications || [];
 
   return (
     <div className="w-full flex flex-col gap-6">
-      {/* <div className="flex lg:flex lg:flex-row flex-col gap-30 p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-        <h2 className="text-2xl font-semibold ">Notification</h2>
-      </div> */}
-      <PagePath
-        title="Notification"
-        arrowhiddenClass="hidden"
-      />
+      <PagePath text="Notification"  />
 
       <div className="grid gap-7 p-3 bg-[#FFFFFF]">
-        <div className="flex gap-16  border-b border[#9A9A9A] px-9">
-          {["unread", "read"].map((tab) => (
+        {/* Tab Buttons */}
+        <div className="flex gap-16 border-b border-[#9A9A9A] px-9">
+          {["unread", "read"]?.map((tab) => (
             <button
-              className={`text-xl leading-5 font-bold pb-2.5 text-[#000000] capitalize transition-colors duration-200 relative`}
               key={tab}
               onClick={() => setActiveTab(tab)}
+              className={`text-xl leading-5 font-bold pb-2.5 text-[#000000] capitalize transition-colors duration-200 relative`}
             >
               {tab}
               {activeTab === tab && (
@@ -109,20 +46,27 @@ const Notification = () => {
           ))}
         </div>
 
-        <div className=" grid gap-6">
-          {filtered.length === 0 ? (
+        {/* Notifications */}
+        <div className="grid gap-6">
+          {rawList?.length === 0 ? (
             <p className="text-gray-500 text-center">
               No {activeTab} notifications.
             </p>
           ) : (
-            filtered.map((n) => (
+            rawList?.map((n) => (
               <OrderNotificationCard
-                key={n.id}
-                user={n.user}
-                title={n.title}
-                description={n.description}
-                date={n.date}
-                isRead={n.isRead}
+                key={n?._id}
+                id={n?._id}
+                image={n?.image}
+                fullName={n?.fullName}
+                title={n?.title}
+                description={n?.message}
+                date={new Date(n?.createdAt).toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })}
+                isRead={n?.isRead}
               />
             ))
           )}

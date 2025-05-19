@@ -55,7 +55,7 @@ const useDashboard = () => {
     try {
       const res = await fetchData({
         method: "GET",
-        url: `${conf.apiBaseUrl}branchAdmin/dashboard/delivered-income`,
+        url: `${conf.apiBaseUrl}branchAdmin/dashboard/sales-income`,
       });
       if (res) {
         setLoading(false);

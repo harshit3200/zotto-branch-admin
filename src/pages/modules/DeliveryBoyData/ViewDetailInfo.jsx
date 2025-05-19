@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import PagePath from "../../../components/PagePath";
 import useDeliveryBoy from "../../../hooks/deliveryBoyData/useDeliveryBoy";
 import { useParams } from "react-router-dom";
+import Pagination from "../../../components/Pagination";
 
 const ViewDetailInfo = () => {
   const { id } = useParams();
-  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails } = useDeliveryBoy();
+  const { deliveryBoyDetails, loading, fetchDeliveryBoyDetails, resetDeliveryBoyDetails } = useDeliveryBoy();
   useEffect(() => {
     if (id) {
       fetchDeliveryBoyDetails(id);
@@ -22,6 +23,7 @@ const ViewDetailInfo = () => {
     "Address": deliveryBoyDetails?.deliveryBoy?.address,
     "Branch": deliveryBoyDetails?.deliveryBoy?.branch,
   }
+  console.log(deliveryBoyDetails);
   return (
     <div className="w-full min-h-screen">
       <div className="bg-white w-full">
@@ -61,7 +63,7 @@ const ViewDetailInfo = () => {
                       <input
                         type="text"
                         value={value}
-                        className="border px-2 py-1 rounded bg-[#D9D9D9] w-full"
+                        className="px-2 py-3 rounded bg-[#D9D9D9] w-full"
                       />
                     </div>
                   </div>
@@ -85,7 +87,7 @@ const ViewDetailInfo = () => {
               <table className="w-full rounded-lg border table-auto">
                 <thead className="text-md">
                   <tr className="bg-[#EEEEEE]">
-                    <th className="py-3 px-4 text-center">Sr.No</th>
+                    <th className="py-3 px-4 text-center">SR.No</th>
                     <th className="py-3 px-4 text-center">Date</th>
                     <th className="py-3 px-4 text-center">Product Name</th>
                     <th className="py-3 px-4 text-center">Quantity</th>
@@ -97,10 +99,10 @@ const ViewDetailInfo = () => {
                 <tbody>
                   {
                     deliveryBoyDetails?.previousDeliveryDetails?.length > 0 ?
-                      (deliveryBoyDetails?.previousDeliveryDetails?.slice(0,3)?.map((item, index) => (
+                      (deliveryBoyDetails?.previousDeliveryDetails?.slice(0, 3)?.map((item, index) => (
                         <tr
                           key={item._id}
-                          className="border-t border-gray-200 odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-sm"
+                          className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-sm"
                         >
                           <td className="py-3 px-4 text-center font-[500]">
                             {index + 1}
@@ -109,16 +111,16 @@ const ViewDetailInfo = () => {
                             {item.Date}
                           </td>
                           <td className="py-3 px-4 text-center font-[500]">
-                            {item.productName}
+                            {item.products[0].productName}
                           </td>
                           <td className="py-3 px-4 text-center font-[500]">
-                            {item.quantity}
+                            {item.products[0].quantity}
                           </td>
                           <td className="py-3 px-4 text-center font-[500]">
-                            ₹{item.price}
+                            ₹{item.products[0].price}
                           </td>
                           <td className="py-3 px-4 text-center font-[500]">
-                            {item.totalPrice}
+                            {item.products[0].totalPrice}
                           </td>
                           <td className="py-3 px-4 text-center font-[500]">
                             {item.deliveryAddress}
