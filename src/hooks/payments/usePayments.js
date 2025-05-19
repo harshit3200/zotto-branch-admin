@@ -18,7 +18,6 @@ const usePayments = () => {
 
     const fetchPaymentList = async (limit, payment, date, page) => {
         setLoading(true);
-        console.log(payment)
         try {
             const params = new URLSearchParams({
                 limit: limit,

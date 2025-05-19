@@ -75,7 +75,7 @@ const Payments = () => {
         <div className="mx-auto mt-3 bg-white">
           <div className="flex lg:flex-row flex-col justify-between px-1 py-2 bg-white shadow-xs rounded-sm items-center ">
             <div className="relative w-[48%] ">
-              <h2 className="text-lg font-semibold mb-1">Select Payment Mode</h2>
+              <h2 className="text-lg  mb-1 font-medium text-[#262626]">Select Payment Mode</h2>
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-120 px-4 py-4 text-left font-semibold border rounded-md text-gray-800 flex justify-between items-center relative"
@@ -106,7 +106,7 @@ const Payments = () => {
             </div>
 
             <div className="relative w-[48%]">
-              <h2 className="text-lg font-semibold mb-1">
+              <h2 className="text-lg font-medium mb-1  text-[#262626]">
                 Select Date to View Payments List
               </h2>
               <input
@@ -158,12 +158,13 @@ const Payments = () => {
                       <td className="py-3 px-4 text-center font-[500]">{item.deliveryBoyName}</td>
                       <td className="py-3 px-4 text-center font-[500]">{item.status}</td>
                       <td className="py-3 px-4 text-center font-[500] flex items-center justify-center">
-                       <button
-                       onClick={()=>{
-                        navigate(`/payments/viewPayment/${item.deliveryBoyId}`)
-                      }}>
-                      <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />
-                       </button>
+                        <button
+                          onClick={() => {
+                            navigate(`/payments/viewPayment/${item.deliveryBoyId}`)
+                            resetViewPayment()
+                          }}>
+                          <VscEye className="text-xl  text-[#FF6584] cursor-pointer" />
+                        </button>
                       </td>
                     </tr>
                   ))}
