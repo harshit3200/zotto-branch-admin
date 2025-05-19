@@ -31,7 +31,7 @@ export const useOrder = () => {
 
       const res = await fetchData({
         method: "GET",
-        url: `${conf.apiBaseUrl}branchOrder/all-branch-orders?${params}`,
+        url: `${conf.apiBaseUrl}branchOrder/all-branch-orders`,
       });
 
       if (res) {
