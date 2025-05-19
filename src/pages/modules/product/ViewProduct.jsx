@@ -24,7 +24,7 @@ const ViewProductDetails = () => {
   }
 
   return (
-    <div className="mx-auto container min-w-[75vw] flex flex-col gap-4 py-4">
+    <div className="mx-auto h-full container min-w-[75vw] flex flex-col gap-4 py-4">
       <PagePath path={"/products"} text="View Product" />
 
       <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs  flex flex-col gap-6">

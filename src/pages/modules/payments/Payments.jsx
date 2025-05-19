@@ -66,7 +66,7 @@ const Payments = () => {
 
   return (
 
-    <div className="w-full text-start">
+    <div className="w-full h-full text-start">
       <PagePath text="Payment" />
       <div className="bg-white my-3 gap-4 text-gray-600 font-semibold p-5">
 

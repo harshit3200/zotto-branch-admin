@@ -16,7 +16,7 @@ const BranchDetails = () => {
   }, []);
 
   return (
-    <div className="w-full flex flex-col min-h-screen bg-[#FFFAFB]">
+    <div className="w-full h-full flex flex-col h-full bg-[#FFFAFB]">
       <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
         {/* <div className="heading flex gap-4 items-center bg-white py-4 px-4 mb-3">
           <h1 className="text-2xl my-4 font-medium ml-3 text-[#262626]">Branch Details</h1>

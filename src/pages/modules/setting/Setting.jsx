@@ -34,7 +34,7 @@ const Setting = () => {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#FFFAFB]">
+    <div className="h-full w-full bg-[#FFFAFB]">
       {/* Header */}
        <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
         <PagePath text="Settings" />

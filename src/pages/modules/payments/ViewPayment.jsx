@@ -13,7 +13,7 @@ const ViewPayment = () => {
   }, [id]);
 
   return (
-    <div className="min-h-screen  text-gray-800 font-sans">
+    <div className="h-full text-gray-800 font-sans">
       <PagePath text="View Payment" path="/payments" />
       {/* Info */}
       <div className="bg-white p-5  mb-6 mt-4 ">

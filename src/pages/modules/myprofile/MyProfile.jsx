@@ -61,7 +61,7 @@ const MyProfile = () => {
   ];
 
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="w-full h-full flex flex-col gap-6">
       <PagePath text={!isEditing ? ("My Profile") : ("Edit My Profile")} path="/dashboard" />
     <div className="w-full px-4 py-8 flex flex-col-reverse md:flex-row items-start gap-8 bg-white rounded-lg shadow-sm">
         {/* Input Fields Section */}
