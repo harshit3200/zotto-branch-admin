@@ -15,14 +15,14 @@ const TermsCondition = () => {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#FFFAFB]">
+    <div className="min-h-full w-full bg-[#FFFAFB]">
       {/* Header */}
       <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
         <PagePath text="Settings" path="/settings" />
       </div>
 
       {/* Content wrapper */}
-      <div className="space-y-6 max-w-8xl flex-1 pt-4">
+      <div className="flex-1 pt-4">
 
         {/* Privacy Policy Section */}
         <div className="bg-white border border-gray-100 p-6 mb-0">
@@ -30,7 +30,7 @@ const TermsCondition = () => {
             <h2 className="text-lg font-semibold text-gray-800 mb-3 ml-2 mt-2">Terms & Conditions</h2>
 
           </div>
-          <ul className="list-disc pl-5 text-gray-700 space-y-2 text-sm leading-relaxed text-justify ml-5 mr-4">
+          <ul className="list-disc pl-5 text-gray-700 text-sm leading-relaxed text-justify ml-5 mr-4">
             <li>
               <SanitizedHTML html={terms?.description || ''} />
             </li>
