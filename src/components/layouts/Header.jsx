@@ -1,7 +1,6 @@
 /* eslint-disable no-unused-vars */
-import React, { useEffect } from "react";
-import { useState, useRef } from "react";
-import { FaRegBell } from "react-icons/fa";
+import React, { useEffect, useState, useRef } from "react";
+import { FaRegBell, FaUser } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { CiSearch } from "react-icons/ci";
 import { RiArrowDropDownLine } from "react-icons/ri";
@@ -9,6 +8,7 @@ import { adminAuthState } from "../../state/authenticatedState/authenticatedStat
 import useLogin from "../../hooks/auth/useLogin";
 import { useSetRecoilState } from "recoil";
 import useNotification from "../../hooks/notification/useNotification";
+import useAdminProfile from "../../hooks/auth/useAdminProfile";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -16,20 +16,19 @@ const Header = () => {
   const dropdownRef = useRef(null);
   const imageRef = useRef(null);
   const setAdminInfo = useSetRecoilState(adminAuthState);
-  const { resetAdmin } = useLogin()
-  // const { fetchAdminProfile , adminProfile , updateAdminProfile } = useAdminProfile()
+  const { resetAdminLogin } = useLogin()
+  const { adminProfile } = useAdminProfile()
+  console.log("adminProfile", adminProfile)
 
   const { NotifiCount, fetchNotifiCount } = useNotification()
-
-  // console.log("notificount", NotifiCount)
 
   useEffect(() => {
     fetchNotifiCount()
   }, [])
+
   const handleNavigation = (path) => {
     navigate(path);
   };
-
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -53,10 +52,11 @@ const Header = () => {
   }, [isOpen]);
 
   const handleLogout = () => {
-    setAdminInfo({ isAuthenticated: false }); // Update state first
-    sessionStorage.clear(); // Clear session storage
-    resetAdmin()
-    navigate("/"); // Navigate afterward
+    setAdminInfo({ isAuthenticated: false });
+    sessionStorage.clear();
+    localStorage.clear();
+    resetAdminLogin()
+    navigate("/");
   };
 
   return (
@@ -93,20 +93,17 @@ const Header = () => {
         </div>
         {/* Full-Height Divider */}
         <div className="h-[54px] w-[1px] bg-gray-400"></div>
-        {/* User Profile */}
-        <div className="flex items-center gap-3 pl-6">
+        <div className="flex items-center gap-3 pl-6"
+          onClick={() => { setIsOpen(!isOpen); }}
+        >
           <img
-            // ref={imageRef}
-            // src={adminProfile.url}
-            // src={adminProfile?.url || userIcon}
+            src={adminProfile?.profileImage || <FaUser />}
             alt="User"
             className="w-10 h-10 rounded-full border border-gray-300 cursor-pointer"
-            onClick={() => {
-              // console.log("Before toggle:", isOpen); // Log the current state
-              setIsOpen(!isOpen);
-              // console.log("After toggle:", isOpen);  // This will log the state before it updates (due to the async nature of state updates)
-            }}
           />
+          <div className="user-info">
+            <p className="user-name mb-0">{adminProfile?.fullName}</p>
+          </div>
         </div>
 
         <div className="px-4 cursor-pointer" ref={dropdownRef}>
