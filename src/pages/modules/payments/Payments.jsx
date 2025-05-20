@@ -178,6 +178,8 @@ const Payments = () => {
           </div>
 
           {/* Pagination controls */}
+          {
+            paymentList?.paymentHistory?.length > 0?(
           <div className="flex justify-between items-center text-xl font-normal text-base text-[#262626] bg-white mt-5">
             <span>
               Showing {(paymentList?.currentPage - 1) * limit + 1} to{" "}
@@ -196,6 +198,9 @@ const Payments = () => {
               />
             </div>
           </div>
+          ):(<div></div>)
+          }
+
         </div>
       </div>
     </div>

@@ -11,7 +11,7 @@ import ProductList from "../pages/modules/product/ProductList.jsx";
 import ViewProduct from "../pages/modules/product/ViewProduct.jsx";
 
 // order receive import
-import OrderReceive from '../pages/modules/orderReceive/OrderReceive.jsx'
+import OrderReceive from "../pages/modules/orderReceive/OrderReceive.jsx";
 import ViewOrder from '../pages/modules/orderReceive/ViewOrder.jsx'
 //Payment import
 
