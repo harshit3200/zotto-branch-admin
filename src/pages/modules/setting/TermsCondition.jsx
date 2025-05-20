@@ -22,7 +22,7 @@ const TermsCondition = () => {
         {loading ? (
           <div className='text-center py-4 text-xl text-gray-700'>Loading...</div>
         ) : (
-          <div className="bg-white mb-0">
+          <div className="bg-white p-6 mb-0">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-medium text-[#262626] mb-3 ml-2 mt-2">Terms & Conditions</h2>
             </div>

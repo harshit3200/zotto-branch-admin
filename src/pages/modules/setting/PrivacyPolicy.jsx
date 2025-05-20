@@ -21,9 +21,8 @@ const PrivacyPolicy = () => {
         {loading ? (
           <div className='text-center py-4 text-xl text-gray-700'>Loading...</div>
         ) : (
-          <div className="space-y-6 max-w-8xl flex-1 pt-4">
-            {/* Privacy Policy Section */}
-            <div className="bg-white border border-gray-100 p-6 mb-0">
+      
+            <div className="bg-white p-6 mb-0">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-medium text-[#262626] mb-3 ml-2 mt-2">Privacy Policy</h2>
               </div>
@@ -33,7 +32,6 @@ const PrivacyPolicy = () => {
                 </li>
               </ul>
             </div>
-          </div>
         )}
       </div>
     </div>
