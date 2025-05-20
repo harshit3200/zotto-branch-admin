@@ -82,7 +82,7 @@ const DeliveryBoy = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="text-center py-4 text-xl text-gray-700">
+                  <td colSpan={5} className="text-center text-xl text-gray-700">
                     Loading...
                   </td>
                 </tr>
