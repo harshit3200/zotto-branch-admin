@@ -19,8 +19,7 @@ const PagePath2 = ({
           <label>Search:</label>
           <input
             type="text"
-            placeholder="Search..."
-            className="border p-2 rounded-lg"
+            className="border py-4 px-7 rounded-lg"
             value={searchTerm}
             onChange={handleSearchTerm}
           />
