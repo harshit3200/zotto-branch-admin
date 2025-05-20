@@ -61,24 +61,23 @@ const CustomerList = () => {
   }
 
   return (
-    <div className="w-[100%] bg-[#FFFAFB] h-full">
-
-      <PagePath2
-        title="Customer List"
-        showSearch={true}
-        searchTerm={searchQuery}
-        handleSearchTerm={handleSearchTerm}
-        showAddButton={false}
-        styles="pr-90"
-      />
-
-      <div className="min-h-auto  flex flex-col gap-6 overflow-x-auto lg:max-w-full ">
-        <div className="w-full max-h-[599px] overflow-x-auto border">
+    <div className="flex flex-col w-full h-full bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-4 bg-[#FFFAFB] flex-none">
+        <PagePath2
+          title="Customer List"
+          showSearch={true}
+          searchTerm={searchQuery}
+          handleSearchTerm={handleSearchTerm}
+          showAddButton={false}
+        />
+      </div>
+      <div className="bg-white gap-4 p-6 flex-1">
+        <div className="w-full max-h-[599px] overflow-x-auto border bg-[#FFFAFB]">
           <table className="w-full min-w-[700px]">
-            <thead className="bg-[#FF6584] text-[#FFFFFF]">
+            <thead className="bg-[#FF6584] text-[#FFFFFF] font-medium text-xl">
               <tr>
-                <th className="p-4">SR.No</th>
-                <th className="pl-7">
+                <th className="p-5">SR.No.</th>
+                <th className="pl-14">
                   <div className="flex min-w-30 items-center gap-1 j">
                     Full Name {" "}
                     <LuArrowUpDown
@@ -91,29 +90,29 @@ const CustomerList = () => {
                 </th>
                 <th className="p-4">Phone Number</th>
                 <th className="p-4">Full Address</th>
-                <th className="p-4">Action</th>
+                <th className="p-4 pr-6">Action</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="text-center p-4">Loading...</td>
+                  <td colSpan="5" className="text-center text-xl text-gray-700 py-4">Loading...</td>
                 </tr>
               ) : branchcustomers?.customers?.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="text-center p-4">No customers found.</td>
+                  <td colSpan="5" className="text-center py-4 text-xl text-gray-700">No data available.</td>
                 </tr>
               ) : (
                 branchcustomers?.customers?.map((customer, index) => (
                   <tr
                     key={customer._id}
-                    className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF]"
+                    className="odd:bg-[#FFFAFB] even:bg-[#FFFFFF] text-base font-normal"
                   >
-                    <td className="w-[19%] py-1 px-6  font-[500]">
+                    <td className="w-[12%] py-1 px-4">
                       {(branchcustomers?.currentPage - 1) * limit + (index + 1)}
                     </td>
 
-                    <td className="w-[24%] py-4 px-4 font-[500]">
+                    <td className="w-[24%] py-4 px-4">
                       <div className="flex items-center justify-start gap-8">
                         <img
                           src={customer.image}
@@ -143,9 +142,9 @@ const CustomerList = () => {
                             setViewCustomer(true);
                             resetCustomer();
                           }}
-                          className="text-red-500 cursor-pointer hover:text-red-700"
+                          className="text-red-500 cursor-pointer text-2xl hover:text-red-700"
                         >
-                          <VscEye />
+                          <VscEye size={30} />
                         </button>
                       </div>
                     </td>
@@ -158,30 +157,37 @@ const CustomerList = () => {
 
 
         {/* Pagination */}
-        <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
-          <p className="whitespace-nowrap">
-            {branchcustomers?.currentPage && branchcustomers?.totalCustomers ? (
-              <>
-                Showing {(branchcustomers?.currentPage - 1) * limit + 1} to{" "}
-                {Math.min(
-                  branchcustomers?.currentPage * limit,
-                  branchcustomers?.totalCustomers
-                )}{" "}
-                of {branchcustomers?.totalCustomers} Entries
-              </>
-            ) : (
-              "N/A"
-            )}
-          </p>
-          <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
-            <Pagination
-              currentPage={branchcustomers?.currentPage}
-              totalPage={branchcustomers?.totalPages}
-              onPageChange={onPageChange}
-              onItemsPerPageChange={onItemsPerPageChange}
-            />
-          </div>
-        </div>
+        {
+          branchcustomers?.customers?.length > 0 ? (
+            <div className="flex justify-between items-center text-xl font-normal text-base text-[#262626] bg-white mt-5">
+              <p className="whitespace-nowrap py-2">
+                {branchcustomers?.currentPage && branchcustomers?.totalCustomers ? (
+                  <>
+                    Showing {(branchcustomers?.currentPage - 1) * limit + 1} to{" "}
+                    {Math.min(
+                      branchcustomers?.currentPage * limit,
+                      branchcustomers?.totalCustomers
+                    )}{" "}
+                    of {branchcustomers?.totalCustomers} Entries
+                  </>
+                ) : (
+                  "N/A"
+                )}
+              </p>
+              <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+                <Pagination
+                  currentPage={branchcustomers?.currentPage}
+                  totalPage={branchcustomers?.totalPages}
+                  onPageChange={onPageChange}
+                  onItemsPerPageChange={onItemsPerPageChange}
+                />
+              </div>
+            </div>
+          ):(
+            <div></div>
+          )
+        }
+
       </div>
     </div>
   );

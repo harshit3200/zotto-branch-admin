@@ -6,9 +6,11 @@ import PagePath from "../../../components/PagePath";
 import useOrder from "../../../hooks/orderReceive/useOrder";
 import Pagination from "../../../components/Pagination";
 
-const ProductList = () => {
+const OrderReceive = () => {
   const {
     fetchAllBranchOrders,
+    fetchOrderStatus,
+    orderStatus,
     loading,
     branchOrders,
   } = useOrder();
@@ -16,40 +18,45 @@ const ProductList = () => {
   const [limit, setLimit] = useState(10);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState("");
+  // const [sortBy, setSortBy] = useState("");
   const [sortOrder, setSortOrder] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
+  const [date, setdate] = useState("")
 
-  const orders = branchOrders?.orders || [];
-  const currentPage = branchOrders?.currentPage || 1;
-  const totalProducts = branchOrders?.totalProducts || 0;
-  const totalPages = branchOrders?.totalPages || 1;
+  // const orders = branchOrders?.orders || [];
+  // const currentPage = branchOrders?.currentPage || 1;
+  // const totalProducts = branchOrders?.totalProducts || 0;
+  // const totalPages = branchOrders?.totalPages || 1;
+
 
   useEffect(() => {
-    fetchAllBranchOrders({
-      limit,
-      page,
-      search,
-      sortBy,
-      sortOrder,
-      status: selectedStatus,
-      date: selectedDate,
-    });
-  }, [limit, page, search, sortBy, sortOrder, selectedStatus, selectedDate]);
+    fetchOrderStatus();
+    fetchAllBranchOrders(limit, page, search, sortOrder, selectedDate, selectedStatus);
+  }, []);
+
+  console.log(orderStatus);
+  console.log(branchOrders);
 
   const onPageChange = (data) => {
     setPage(data);
+    fetchOrders(limit, data, search, sortBy, sortOrder, selectedDate, selectedStatus);
   };
-
   const onItemsPerPageChange = (data) => {
     setLimit(data);
-    setPage(1);
+    fetchAllBranchOrders(data, page, search, sortBy, sortOrder, selectedDate, selectedStatus);
   };
 
-  const handleSearchTerm = (e) => {
-    setSearch(e.target.value);
-    setPage(1);
+  const handleSearch = () => {
+    const formattedDate = selectedDate
+      ? new Date(selectedDate).toLocaleDateString("en-GB")
+      : "";
+    fetchAllBranchOrders(limit, page, search, sortOrder, formattedDate, selectedStatus)
+  };
+  const handleSelect = (status) => {
+    setSelectedStatus(status)
+    setIsOpen(false)
+    fetchAllBranchOrders(limit, page, search, sortOrder, selectedDate, status)
   };
 
   return (
@@ -57,47 +64,40 @@ const ProductList = () => {
       <PagePath text="Order Receive" />
 
       {/* Filter Bar */}
-      <div className="bg-white border p-4 mb-4 rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white  border border-gray-300  p-4 mt-12 mb-3 rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-4">
         {/* Order Status Filter */}
         <div className="flex items-center gap-2">
-          <label className="font-semibold">Order Status:</label>
+          <label className="font-semibold">Order Status</label>
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2"
+            className="border-3 ml-15 border-gray-300 rounded-lg px-2 py-1"
           >
-            <option value="">Select</option>
-            <option value="Delivered">Delivered</option>
-            <option value="In Process">In Process</option>
-            <option value="Cancelled">Cancelled</option>
+            <option value="" className="">Select</option>
+            {orderStatus?.statuses?.map((status, idx) => (
+              <option key={idx} value={status}>
+                {status}
+              </option>
+            ))}
           </select>
+
         </div>
 
         {/* Date Filter */}
         <div className="flex items-center gap-2">
-          <label className="font-semibold">Date wise Order:</label>
+          <label className="font-semibold">Date wise Order</label>
           <input
             type="date"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2"
+            className="border-3 ml-15 border-gray-300 rounded-lg  px-2 py-1"
           />
         </div>
 
         {/* Search Button */}
         <button
-          onClick={() =>
-            fetchAllBranchOrders({
-              limit,
-              page,
-              search,
-              sortBy,
-              sortOrder,
-              status: selectedStatus,
-              date: selectedDate,
-            })
-          }
           className="bg-rose-400 text-white px-4 py-2 rounded hover:bg-rose-500 transition"
+          onClick={handleSearch}
         >
           Search
         </button>
@@ -117,39 +117,53 @@ const ProductList = () => {
               </tr>
             </thead>
             <tbody>
-              {orders.length > 0 ? (
-                orders.map((order, index) => (
-                  <tr key={order._id || index} className="odd:bg-[#FFFAFB] even:bg-white">
-                    <td className="w-[19%] py-4 px-14 text-left font-[500]">
-                      {(currentPage - 1) * limit + index + 1}
+              {loading ? (
+                  <tr>
+                    <td colSpan="5" className="text-center p-4">
+                      Loading...
                     </td>
-                    <td className="w-[24%] py-4 px-4 font-[500] text-center">
-                      <div className="flex flex-col items-center justify-center">
-                        <p>{order.customerInfo?.name}</p>
-                        <p className="text-sm">{order.customerInfo?.email}</p>
-                        <p className="text-sm">{order.customerInfo?.phone}</p>
-                        <p className="text-sm">{order.customerInfo?.address}</p>
+                  </tr>
+                ) :branchOrders?.data?.length > 0 ? (
+                branchOrders?.data?.map((order, index) => (
+                  <tr key={order._id} className="odd:bg-[#FFFAFB] even:bg-white">
+                    <td className="w-[19%] py-4 px-14 text-left font-[500]">
+                      {index + 1}
+                    </td>
+                    <td className="w-[24%] py-4 px-4 font-[500] ">
+                      <div className="flex flex-col  text-left ">
+                        <p className=" ">{order?.customerInfo?.name}</p>
+                        <p className="text-sm  ">{order?.customerInfo?.email}</p>
+                        <p className="text-sm  ">{order?.customerInfo?.phone}</p>
+                        <p className="text-sm ">{order?.customerInfo?.address}</p>
                       </div>
                     </td>
                     <td className="w-[24%] py-5 px-4 text-center font-[500]">
-                      <div className="flex flex-col items-center">
+                      <div className="flex flex-row items-center">
                         <img
-                          src={order.products?.image || product1}
-                          alt={order.products?.name || "Product"}
+                          src={order?.products[0]?.image}
+                          alt={order?.products?.name}
                           className="w-16 h-16 rounded mb-1"
                         />
-                        <p className="text-sm">{order.products?.name}</p>
+                        <p className="text-sm">{order?.products[0]?.name}</p>
                       </div>
                     </td>
                     <td className="w-[19%] py-5 px-4 text-center font-[500]">
                       <span
-                        className={`${
-                          order?.orderStatus === "Delivered"
-                            ? "text-green-500"
-                            : order?.orderStatus === "In Process"
+                        className={`${order?.orderStatus === "Delivered"
+                          ? "text-green-500"
+                          : order?.orderStatus === "In Process"
                             ? "text-yellow-500"
-                            : "text-red-500"
-                        }`}
+                            : order?.orderStatus === "Pending"
+                              ? "text-blue-500"
+                              : order?.orderStatus === "Cancelled"
+                                ? "text-red-500"
+                                : order?.orderStatus === "Returned"
+                                  ? "text-orange-500"
+                                  : order?.orderStatus === "Refunded"
+                                    ? "text-purple-500"
+
+                                    : "text-red-500"
+                          }`}
                       >
                         {order?.orderStatus}
                       </span>
@@ -174,30 +188,33 @@ const ProductList = () => {
           </table>
         </div>
       </div>
-
-      {/* Pagination */}
-      <div className="flex justify-between items-center text-xl text-gray-700 bg-white mt-4">
+      {}
+      <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
         <p className="whitespace-nowrap">
-          {orders.length > 0 ? (
+          {
+          branchOrders?.currentPage && branchOrders?.totalOrders ? (
             <>
-              Showing {(currentPage - 1) * limit + 1} to{" "}
-              {Math.min(currentPage * limit, totalProducts)} of {totalProducts} Entries
+              Showing {(branchOrders?.currentPage - 1) * limit + 1} to{" "}
+              {Math.min(branchOrders?.currentPage * limit, branchOrders?.totalOrders)} of{" "}
+              {branchOrders?.totalOrders} Entries
             </>
           ) : (
-            "No Orders Found"
+            "No Entries Found !"
           )}
         </p>
         <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
           <Pagination
-            currentPage={currentPage}
-            totalPage={totalPages}
+            currentPage={branchOrders?.currentPage}
+            totalPage={branchOrders?.totalPages}
             onPageChange={onPageChange}
             onItemsPerPageChange={onItemsPerPageChange}
           />
         </div>
       </div>
+
+
     </div>
   );
 };
 
-export default ProductList;
+export default OrderReceive;

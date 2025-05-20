@@ -25,13 +25,13 @@ const ViewDetailInfo = () => {
   console.log(deliveryBoyDetails);
   return (
     <div className="w-full h-full flex flex-col bg-[#FFFAFB]">
-      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-4 flex-none bg-[#FFFAFB]">
         <PagePath to="/deliveryBoy" title="View Delivery Boy Info" text="View Delivery Boy Info" path="/deliveryboy" />
       </div>
 
-      <div className="w-full bg-white flex-1 overflow-auto px-4 scrollbar-hide pt-4">
+      <div className="w-full bg-white flex-1 overflow-auto p-6 scrollbar-hide">
         {
-          loading ? (<div className="w-full h-[60vh] flex items-center justify-center text-center text-2xl text-gray-700">Loading...</div>) : (<div className="gap-4 bg-[#FFFFFF] text-gray-600 font-semibold w-full max-h-[60vh] rounded-lg p-4">
+          loading ? (<div className="">Loading...</div>) : (<div className="gap-4 bg-[#FFFFFF] text-gray-600 font-semibold w-full max-h-[60vh] rounded-lg p-4">
             <div className="Body bg-white min-h-[40vh] w-full mx-auto rounded-xl px-3 py-2 flex flex-col">
               <div className="flex items-center justify-center w-full my-4">
                 {
@@ -126,7 +126,7 @@ const ViewDetailInfo = () => {
                         </tr>
                       ))) : (<tr>
                         <td colSpan="7" className="text-center py-4 text-lg text-gray-600">
-                          There are no previous order records.
+                          No data available.
                         </td>
                       </tr>
                       )

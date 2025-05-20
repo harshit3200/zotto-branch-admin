@@ -17,12 +17,12 @@ const ViewDeliveryBoyOrderInfo = () => {
   console.log(deliveryBoyOrderInfo);
   return (
     <div className='h-full w-full flex flex-col bg-[#FFFAFB]'>
-      <div className="w-full sticky top-0 z-10 pb-8 bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-4 bg-[#FFFAFB]">
         <PagePath to="/deliveryBoy" title="View Delivery Boy Order Info" text="View Delivery Boy Order Info" path={`/deliveryboy/seeAll/${deliveryBoyOrderInfo?.orderDetails?.DeliveryBoyId}`} />
       </div>
-      <div className="flex-1 bg-white w-full pt-4 overflow-y-auto">
+      <div className="flex-1 bg-white w-full p-6">
         {
-          loading ? (<div className="w-full flex items-center justify-center text-center text-2xl text-gray-700">Loading...</div>) :
+          loading ? (<div className="text-center text-xl text-gray-700 py-4">Loading...</div>) :
             (<div className='p-4 '>
               <div className="flex flex-wrap gap-12 h-auto scrollbar-hide">
                 {

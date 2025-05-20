@@ -10,58 +10,56 @@ const AboutUs = () => {
     fetchAboutUs();
   }, []);
 
-  if (loading) {
-    return <div className='text-center text-2xl text-gray-700'>Loading...</div>;
-  }
-
   console.log("aboutUs", aboutUs);
 
   return (
-    <div className="h-full w-full bg-[#FFFAFB]">
+    <div className="flex flex-col w-full h-full bg-[#FFFAFB]">
       {/* Header */}
-      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-4 flex-none bg-[#FFFAFB]">
         <PagePath text="Settings" path="/settings" />
       </div>
 
       {/* Content wrapper */}
-      <div className="space-y-6 flex-1 pt-4">
-
-        {/* Privacy Policy Section */}
-        <div className="bg-white   border border-gray-100 p-6 mb-0">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-800 mb-3 ml-2 mt-2">About Us</h2>
-          </div>
-          {/* Description */}
-          <div className="text-gray-700 space-y-2 text-sm leading-relaxed text-justify ml-4 mr-4">
-            <SanitizedHTML html={aboutUs?.description || ''} />
-          </div>
-          
-          {/* Images Gallery */}
-          {aboutUs?.images?.length > 0 && (
-            <div className="mt-6">
-              <h3 className="text-md font-semibold text-gray-800 mb-4">Gallery</h3>
-              <div className="flex flex-wrap gap-8">
-                {aboutUs?.images?.map((imageUrl, index) => (
-                  <div key={index} className="rounded-lg overflow-hidden shadow-md">
-                    <img 
-                      src={imageUrl} 
-                      alt={`About Us ${index + 1}`}
-                      className="w-64 h-64 object-cover"
-                      onError={(e) => {
-                        e.target.onerror = null; 
-                        e.target.src = "https://via.placeholder.com/300x200?text=Image+Not+Available";
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
+      <div className="flex-1 p-6 bg-white">
+        {loading ? (
+          <div className='text-center py-4 text-xl text-gray-700'>Loading...</div>
+        ) : (
+          <div className="bg-white p-6 mb-0">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-medium text-[#262626] mb-3 ml-2 mt-2">About Us</h2>
             </div>
-          )}
-        </div>
+
+            {/* Description */}
+            <div className="text-[#262626] space-y-2 text-base font-normal leading-relaxed text-justify ml-4 mr-4">
+              <SanitizedHTML html={aboutUs?.description || ''} />
+            </div>
+
+            {/* Images Gallery */}
+            {aboutUs?.images?.length > 0 && (
+              <div className="mt-6">
+                <h3 className="text-md font-semibold text-gray-800 mb-4">Gallery</h3>
+                <div className="flex flex-wrap gap-8">
+                  {aboutUs.images.map((imageUrl, index) => (
+                    <div key={index} className="rounded-lg overflow-hidden shadow-md">
+                      <img
+                        src={imageUrl}
+                        alt={`About Us ${index + 1}`}
+                        className="w-64 h-64 object-cover"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = "https://via.placeholder.com/300x200?text=Image+Not+Available";
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
-  )
+  );
 }
 
-export default AboutUs
-
+export default AboutUs;
