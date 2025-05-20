@@ -98,7 +98,7 @@ const PublicRoute = () => {
         }
       />
       <Route
-        path="/orderreceive/vieworder"
+        path="/orderreceive/vieworder/:id"
         element={
           <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
             <ViewOrder />

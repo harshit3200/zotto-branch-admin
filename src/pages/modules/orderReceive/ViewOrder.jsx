@@ -1,175 +1,156 @@
-import React, { useState } from "react";
-// import { Link, useNavigate } from "react-router-dom";
-import LeftArrow from "../../../assets/LeftArrow.svg";
-// import ViewImg from '../../../assets/ViewImg.svg';
+import React, {useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import productImg from "../../../assets/product1.png";
-import { FaPlus } from "react-icons/fa";
-
-import { MdOutlineKeyboardArrowUp } from "react-icons/md";
-import { IoIosArrowDown } from "react-icons/io";
 import PagePath from "../../../components/PagePath";
+import useOrder from "../../../hooks/orderReceive/useOrder";
 
 const ViewProductDetails = () => {
-  const [isBranchOpen, setIsBranchOpen] = useState(false);
-  const [selectedBranch, setSelectedBranch] = useState("Select ");
-  const branch = ["delivery1 ", "delivery2", "delivery3", "delivery4"];
+  const { id } = useParams();
 
-  const handleSelectBrand = (brand) => {
-    setSelectedBranch(brand);
-    setIsBranchOpen(false);
-  };
+  const {
+    fetchBranchOrderById,
+    deliveryBoyList,
+    branchOrderDetails,
+    fetchDeliveryBoyDropdown,
+    loading,
+  } = useOrder();
+  const [selectedStatus, setSelectedStatus] = useState("");
+console.log(deliveryBoyList);
+  useEffect(() => {
+    if (id) {
+      fetchBranchOrderById(id);
+    }
+    fetchDeliveryBoyDropdown();
+  }, [id]);
+  console.log(branchOrderDetails);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-96">
+        <span className="text-rose-400 text-xl font-semibold">Loading...</span>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto container min-w-[75vw] flex flex-col gap-4">
-      {/* <PagePath to="/orderreceive" title="View Order / Assign Delivery" /> */}
-      <PagePath path="/orderreceive" text="View Order / Assign Delivery" />
+      <PagePath path="/orderreceive" text="View order / Assign Delivery" />
 
       <div className="Body bg-white min-h-[40vh] min-w-[75vw] rounded-xl shadow-xs px-6 py-4 flex flex-col gap-6">
-        {/* img */}
-        <div className="img flex px-6">
-          <img src={productImg} alt="" className="size-30" />
+        <div className="img flex p-3   border-gray-300  ">
+          <img src={branchOrderDetails?.data?.image || productImg} alt="Product" className="size-30" />
         </div>
 
-        {/* First row */}
         <div className="px-6 text-start">
-          <div className="gap-7 flex my-10">
+          <div className="gap-39 flex my-4">
             <h2 className="font-medium text-xl capitalize">Order ID:</h2>
-            <p className="text-base flex items-center font-[400] ">
-              9BDHJBDD158456
+            <p className="text-base ">{branchOrderDetails?.data?.OrderID}</p>
+          </div>
+
+          <div className="flex gap-24 my-4">
+            <h2 className="font-medium text-xl capitalize">Customer Info:</h2>
+            <p className="text-base w-90">
+              {branchOrderDetails?.data?.customerInfo?.name} +{branchOrderDetails?.data?.customerInfo?.phone}{" "}
+              {branchOrderDetails?.data?.customerInfo?.email} Address: {branchOrderDetails?.data?.customerInfo?.address}
             </p>
           </div>
-          <div className="flex gap-7 my-10">
-            <h2 className="font-medium text-xl capitalize ">Customer Info:</h2>
-            <p className="text-base flex items-center font-[400] w-90">
-              Brooklyn Simmons +919876543210 example@gmail.com Address: 2715 Ash
-              Dr. San Jose, South Dakota 83475
+
+          <div className="flex gap-30 my-4">
+            <h2 className="font-medium text-xl capitalize">Branch Info:</h2>
+            <p className="text-base w-90">
+              {branchOrderDetails?.data?.branchInfo?.name} {branchOrderDetails?.data?.branchInfo?.phone}{" "}
+              {branchOrderDetails?.data?.branchInfo?.email} Address: {branchOrderDetails?.data?.branchInfo?.address}
             </p>
           </div>
-          <div className="flex gap-7 my-10">
-            <h2 className="font-medium text-xl capitalize ">Branch Info:</h2>
-            <p className="text-base flex items-center font-[400] w-90">
-              Brooklyn Simmons Supply Wing +919876543210 example@gmail.com5
-            </p>
-          </div>
-          <div className="gap-7 flex my-10">
-            <h2 className="font-medium text-xl capitalize">Product Code:</h2>
-            <p className="text-base flex items-center font-[400] ">WH8746</p>
-          </div>
-          <div className="gap-7 flex my-10">
-            <h2 className="font-medium text-xl capitalize">Product Brand:</h2>
-            <p className="text-base flex items-center font-[400] ">Whisper</p>
-          </div>
-          <div className="gap-7 flex my-10">
+
+          <div className="gap-23 flex my-4">
             <h2 className="font-medium text-xl capitalize">Product Name:</h2>
-            <p className="text-base flex items-center font-[400] ">
-              Whisper Ultra Soft
+            <p className="text-base">{branchOrderDetails?.data?.ProductName || "No product name available"}</p>
+          </div>
+
+          <div className="gap-15 flex my-4">
+            <h2 className="font-medium text-xl capitalize">Product Sub Type:</h2>
+            <p className="text-base">{branchOrderDetails?.data?.ProductSubType || "No sub type available"}</p>
+          </div>
+
+          <div className="gap-10 flex my-4">
+            <h2 className="font-medium text-xl capitalize">Product Description:</h2>
+            <p className="text-base">
+              {branchOrderDetails?.data?.ProductDescription || "No description available"}
             </p>
           </div>
-          <div className="gap-7 flex my-10">
-            <h2 className="font-medium text-xl capitalize">
-              Product Sub Type:
-            </h2>
-            <p className="text-base flex items-center font-[400] ">
-              Ultra Soft Air Fresh
-            </p>
-          </div>
-          <div className="gap-7 my-10">
-            <h2 className="font-medium text-xl capitalize text-left">
-              Product Description:
-            </h2>
-            <p className="text-base flex items-center font-[400] text-left">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam
-              ab quaerat ea laudantium sint, eius fugiat at eveniet
-              perspiciatis, nulla accusamus aut illo sapiente? Facilis
-              exercitationem molestias consectetur autem officia!
-            </p>
-          </div>
-          <div className="gap-7 flex my-10">
+
+          <div className="gap-50 flex my-4">
             <h2 className="font-medium text-xl capitalize">Size:</h2>
-            <p className="text-base flex items-center font-[400] ">XL</p>
+            <p className="text-base">{branchOrderDetails?.data?.Size}</p>
           </div>
-          <div className="gap-7 flex my-10">
+
+          <div className="gap-23 flex my-4">
             <h2 className="font-medium text-xl capitalize">Order Quantity:</h2>
-            <p className="text-base flex items-center font-[400] ">15</p>
+            <p className="text-base">{branchOrderDetails?.data?.OrderQuantity}</p>
           </div>
-          <div className="gap-7 flex my-10">
+
+          <div className="gap-47 flex my-4">
             <h2 className="font-medium text-xl capitalize">Price:</h2>
-            <p className="text-base flex items-center font-[400] ">123</p>
+            <p className="text-base">{branchOrderDetails?.data?.Price}</p>
           </div>
-          <div className="gap-7 flex my-5">
+
+          <div className="gap-26 flex my-4">
             <h2 className="font-medium text-xl capitalize">Delivery Type:</h2>
-            <p className="text-base flex items-center font-[400] ">
-              Emergency(40 Extra)
-            </p>
+            <p className="text-base">{branchOrderDetails?.data?.DeliveryType || "Standard Delivery"}</p>
           </div>
-          <div className="gap-7 flex my-5">
+
+          <div className="gap-29 flex my-4">
             <h2 className="font-medium text-xl capitalize">Grand Total:</h2>
-            <p className="text-base flex items-center font-[400] ">1865</p>
+            <p className="text-base">{branchOrderDetails?.data?.GrandTotal}</p>
           </div>
-          <div className="gap-7 flex my-10">
+
+          <div className="gap-28 flex my-4">
             <h2 className="font-medium text-xl capitalize">Order Status:</h2>
-            <p className="text-base flex items-center font-[400] ">Delivered</p>
+            <p className="text-base">{branchOrderDetails?.data?.OrderStatus}</p>
           </div>
-          <div className="gap-7 flex my-10">
+
+          <div className="gap-21 flex my-4">
             <h2 className="font-medium text-xl capitalize">Payment Mode:</h2>
-            <p className="text-base flex items-center font-[400] ">
-              Cash On Delivery
-            </p>
+            <p className="text-base">{branchOrderDetails?.data?.PaymentMode || "Cash on Delivery"}</p>
           </div>
-          <div className="gap-7 flex my-10">
+
+          <div className="gap-40 flex my-4">
             <h2 className="font-medium text-xl capitalize">Reason:</h2>
-            <p className="text-base flex items-center font-[400] ">
-              Order cancelled from delivery boy
-            </p>
+            <p className="text-base">{branchOrderDetails?.data?.reason || "No reason provided"}</p>
           </div>
+         
 
-          <div className="gap-2 flex flex-col my-10">
-            <h2 className="font-medium text-xl capitalize text-left">
-              Assign Delivery
-            </h2>
-            <div className="border w-full rounded-base border-zinc-200 bg-white">
-              <button
-                onClick={() => setIsBranchOpen(!isBranchOpen)}
-                className="w-full px-4 py-3 text-left font-semibold text-gray-800 flex justify-between items-center"
-              >
-                {selectedBranch}
-                <span className="text-lg">
-                  {isBranchOpen ? (
-                    <MdOutlineKeyboardArrowUp className="size-6" />
-                  ) : (
-                    <IoIosArrowDown />
-                  )}
-                </span>
-              </button>
+ {/* Order Status Filter */}
+        <div className="flex items-center gap-2">
+          <label className="font-semibold"> Delivery BoyList</label>
+         <select
+  value={selectedStatus}
+  onChange={(e) => setSelectedStatus(e.target.value)}
+  className="border-3 ml-15 border-gray-300 rounded-lg px-2 py-1"
+>
+  <option value="" className="">Select</option>
+  {deliveryBoyList.deliveryBoys.map((status, idx) => (
+    <option key={idx} value={status}>
+      {status}
+    </option>
+  ))}
+</select>
 
-              {isBranchOpen && (
-                <div className="px-4 py-2 border-t text-gray-700 space-y-2">
-                  {branch.map((branch) => (
-                    <p
-                      key={branch}
-                      className="hover:text-blue-600 cursor-pointer text-left"
-                      onClick={() => handleSelectBrand(branch)}
-                    >
-                      {branch}
-                    </p>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+        </div>
 
           {/* buttons */}
-          <div className="flex gap-5">
+          
+          <div className="flex gap-5 mt-10">
             <button className="bg-[#FF6584] text-white px-4 py-2 rounded flex justify-center min-w-40 items-center gap-2 hover:bg-[#FF7698] my-4 lg:my-0">
               Send a Lead
             </button>
             <button className="text-[#FF6584] border border-[#FF6584] px-4 py-2 rounded flex justify-center min-w-40 items-center gap-2 hover:bg-[#FF6584] hover:text-white my-4 lg:my-0">
               Cancel Lead
             </button>
-          </div>
+          </div> 
         </div>
       </div>
-
     </div>
   );
 };
