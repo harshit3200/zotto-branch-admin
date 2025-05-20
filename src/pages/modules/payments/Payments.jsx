@@ -91,11 +91,11 @@ const Payments = () => {
 
                 {/* Dropdown */}
                 {isOpen && (
-                  <div className="absolute bg-white rounded-md z-10 w-full lg:w-44 border top-14 right-0 mt-1 text-gray-700">
+                  <div className="absolute bg-white rounded-md z-10 w-full lg:w-44 border top-14 right-0 mt-8 text-gray-700">
                     {branches.map((branch, index) => (
                       <div
                         key={branch}
-                        className={`hover:text-blue-600 cursor-pointer px-4 py-2 ${index !== branches.length - 1 ? 'border-b' : ''}`}
+                        className={`hover:text-blue-600 cursor-pointer px-4 py-2  ${index !== branches.length - 1 ? 'border-b' : ''}`}
                         onClick={() => handleSelect(branch)}
                       >
                         {branch}
