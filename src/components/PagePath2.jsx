@@ -1,30 +1,34 @@
-// components/PageHeader.jsx
 import { Link } from 'react-router-dom';
 import { FaPlus } from 'react-icons/fa';
 
-const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch, showAddButton = true, addButtonLink, addButtonText }) => {
+const PagePath2 = ({
+  title,
+  searchTerm,
+  handleSearchTerm,
+  showSearch,
+  showAddButton = true,
+  addButtonLink,
+  addButtonText
+}) => {
   return (
-    <div className="flex lg:flex justify-between p-4 bg-white shadow-xs rounded-sm items-center pb-4 mb-4 ">
-      <h2 className="text-xl font-semibold ">{title}</h2>
+    <div className="flex justify-between items-center bg-white shadow-xs rounded-sm gap-4 px-6 py-6">
+      <h2 className="text-2xl font-medium">{title}</h2>
 
-      {showSearch ? (
-        <div className={`flex justify-between items-center ${!showAddButton && "w-[50vw]"}`}>
-          <div className="flex gap-2 items-center">
-            <label>Search:</label>
-            <input
-              type="text"
-              placeholder="Search..."
-              className="border p-2 rounded-lg"
-              value={searchTerm}
-              onChange={handleSearchTerm}
-            />
-          </div>
+      {showSearch && (
+        <div className={`flex items-center gap-4 ${!showAddButton ? "w-[50vw]" : ""}`}>
+          <label>Search:</label>
+          <input
+            type="text"
+            className="border py-2 px-7 rounded-lg"
+            value={searchTerm}
+            onChange={handleSearchTerm}
+          />
         </div>
-      ) : null}
+      )}
 
       {showAddButton && (
         <Link to={addButtonLink}>
-          <button className="bg-[#FF6584] text-white px-6 py-1 rounded flex justify-center min-w-40 items-center gap-2 cursor-pointer my-4 lg:my-0">
+          <button className="bg-[#FF6584] text-white px-6 py-2 rounded flex items-center gap-2 min-w-40 cursor-pointer">
             <FaPlus /> {addButtonText}
           </button>
         </Link>
@@ -33,4 +37,4 @@ const PagePath2 = ({ title, searchTerm, handleSearchTerm, showSearch, showAddBut
   );
 };
 
-export default PagePath2
+export default PagePath2;

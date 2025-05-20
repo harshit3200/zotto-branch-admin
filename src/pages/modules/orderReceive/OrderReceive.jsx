@@ -6,52 +6,58 @@ import PagePath from "../../../components/PagePath";
 import useOrder from "../../../hooks/orderReceive/useOrder";
 import Pagination from "../../../components/Pagination";
 
-const ProductList = () => {
+const OrderReceive = () => {
   const {
     fetchAllBranchOrders,
-  
-    orderStatuses,
+    fetchOrderStatus,
+    orderStatus,
     loading,
     branchOrders,
   } = useOrder();
 
-  // const [limit, setLimit] = useState(10);
-  // const [page, setPage] = useState(1);
-  // const [search, setSearch] = useState("");
+  const [limit, setLimit] = useState(10);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
   // const [sortBy, setSortBy] = useState("");
-  // const [sortOrder, setSortOrder] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
+  const [date, setdate] = useState("")
 
   // const orders = branchOrders?.orders || [];
   // const currentPage = branchOrders?.currentPage || 1;
   // const totalProducts = branchOrders?.totalProducts || 0;
   // const totalPages = branchOrders?.totalPages || 1;
 
+
   useEffect(() => {
-    fetchAllBranchOrders(
-     
-    );
- 
-   
-
+    fetchOrderStatus();
+    fetchAllBranchOrders(limit, page, search, sortOrder, selectedDate, selectedStatus);
   }, []);
-  
-  console.log(orderStatuses);
-console.log(branchOrders);
-  // const onPageChange = (data) => {
-  //   setPage(data);
-  // };
 
-  // const onItemsPerPageChange = (data) => {
-  //   setLimit(data);
-  //   setPage(1);
-  // };
+  console.log(orderStatus);
+  console.log(branchOrders);
 
-  // const handleSearchTerm = (e) => {
-  //   setSearch(e.target.value);
-  //   setPage(1);
-  // };
+  const onPageChange = (data) => {
+    setPage(data);
+    fetchOrders(limit, data, search, sortBy, sortOrder, selectedDate, selectedStatus);
+  };
+  const onItemsPerPageChange = (data) => {
+    setLimit(data);
+    fetchAllBranchOrders(data, page, search, sortBy, sortOrder, selectedDate, selectedStatus);
+  };
+
+  const handleSearch = () => {
+    const formattedDate = selectedDate
+      ? new Date(selectedDate).toLocaleDateString("en-GB")
+      : "";
+    fetchAllBranchOrders(limit, page, search, sortOrder, formattedDate, selectedStatus)
+  };
+  const handleSelect = (status) => {
+    setSelectedStatus(status)
+    setIsOpen(false)
+    fetchAllBranchOrders(limit, page, search, sortOrder, selectedDate, status)
+  };
 
   return (
     <div className="w-full h-full">
@@ -62,18 +68,18 @@ console.log(branchOrders);
         {/* Order Status Filter */}
         <div className="flex items-center gap-2">
           <label className="font-semibold">Order Status</label>
-         <select
-  value={selectedStatus}
-  onChange={(e) => setSelectedStatus(e.target.value)}
-  className="border-3 ml-15 border-gray-300 rounded-lg px-2 py-1"
->
-  <option value="" className="">Select</option>
-  {orderStatuses?.statuses?.map((status, idx) => (
-    <option key={idx} value={status}>
-      {status}
-    </option>
-  ))}
-</select>
+          <select
+            value={selectedStatus}
+            onChange={(e) => setSelectedStatus(e.target.value)}
+            className="border-3 ml-15 border-gray-300 rounded-lg px-2 py-1"
+          >
+            <option value="" className="">Select</option>
+            {orderStatus?.statuses?.map((status, idx) => (
+              <option key={idx} value={status}>
+                {status}
+              </option>
+            ))}
+          </select>
 
         </div>
 
@@ -90,8 +96,8 @@ console.log(branchOrders);
 
         {/* Search Button */}
         <button
-         
           className="bg-rose-400 text-white px-4 py-2 rounded hover:bg-rose-500 transition"
+          onClick={handleSearch}
         >
           Search
         </button>
@@ -111,11 +117,17 @@ console.log(branchOrders);
               </tr>
             </thead>
             <tbody>
-              {branchOrders?.data?.length > 0 ? (
+              {loading ? (
+                  <tr>
+                    <td colSpan="5" className="text-center p-4">
+                      Loading...
+                    </td>
+                  </tr>
+                ) :branchOrders?.data?.length > 0 ? (
                 branchOrders?.data?.map((order, index) => (
-                  <tr key={order._id || index} className="odd:bg-[#FFFAFB] even:bg-white">
+                  <tr key={order._id} className="odd:bg-[#FFFAFB] even:bg-white">
                     <td className="w-[19%] py-4 px-14 text-left font-[500]">
-                      { index + 1}
+                      {index + 1}
                     </td>
                     <td className="w-[24%] py-4 px-4 font-[500] ">
                       <div className="flex flex-col  text-left ">
@@ -126,33 +138,32 @@ console.log(branchOrders);
                       </div>
                     </td>
                     <td className="w-[24%] py-5 px-4 text-center font-[500]">
-                      <div className="flex flex-col items-center">
+                      <div className="flex flex-row items-center">
                         <img
-                          src={order?.products?.image || product1}
-                          alt={order?.products?.name || "Product"}
+                          src={order?.products[0]?.image}
+                          alt={order?.products?.name}
                           className="w-16 h-16 rounded mb-1"
                         />
-                        <p className="text-sm">{order?.products?.name}</p>
+                        <p className="text-sm">{order?.products[0]?.name}</p>
                       </div>
                     </td>
                     <td className="w-[19%] py-5 px-4 text-center font-[500]">
                       <span
-                        className={`${
-                          order?.orderStatus === "Delivered"
-                            ? "text-green-500"
-                            : order?.orderStatus === "In Process"
+                        className={`${order?.orderStatus === "Delivered"
+                          ? "text-green-500"
+                          : order?.orderStatus === "In Process"
                             ? "text-yellow-500"
                             : order?.orderStatus === "Pending"
-                            ? "text-blue-500"
-                            : order?.orderStatus === "Cancelled"
-                            ? "text-red-500"
-                            : order?.orderStatus === "Returned"
-                            ? "text-orange-500"
-                            : order?.orderStatus === "Refunded"
-                            ? "text-purple-500"
-                            
-                            : "text-red-500"
-                        }`}
+                              ? "text-blue-500"
+                              : order?.orderStatus === "Cancelled"
+                                ? "text-red-500"
+                                : order?.orderStatus === "Returned"
+                                  ? "text-orange-500"
+                                  : order?.orderStatus === "Refunded"
+                                    ? "text-purple-500"
+
+                                    : "text-red-500"
+                          }`}
                       >
                         {order?.orderStatus}
                       </span>
@@ -177,35 +188,33 @@ console.log(branchOrders);
           </table>
         </div>
       </div>
-
-     <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
+      {}
+      <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
         <p className="whitespace-nowrap">
-          {branchOrders?.currentPage && branchOrders?.totalProducts ? (
+          {
+          branchOrders?.currentPage && branchOrders?.totalOrders ? (
             <>
-              Showing {(branchOrders?.currentPage - 1) * length + 1} to{" "}
-              {Math.min(
-                branchOrders?.currentPage * length+1,
-                branchOrders?.totalProducts
-              )}{" "}
-              of {branchOrders?.totalProducts} Entries
+              Showing {(branchOrders?.currentPage - 1) * limit + 1} to{" "}
+              {Math.min(branchOrders?.currentPage * limit, branchOrders?.totalOrders)} of{" "}
+              {branchOrders?.totalOrders} Entries
             </>
           ) : (
-            "N/A"
+            "No Entries Found !"
           )}
         </p>
         <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
           <Pagination
             currentPage={branchOrders?.currentPage}
             totalPage={branchOrders?.totalPages}
-            onPageChange={branchOrders}
-            onItemsPerPageChange={branchOrders}
+            onPageChange={onPageChange}
+            onItemsPerPageChange={onItemsPerPageChange}
           />
         </div>
       </div>
-      
-      
+
+
     </div>
   );
 };
 
-export default ProductList;
+export default OrderReceive;

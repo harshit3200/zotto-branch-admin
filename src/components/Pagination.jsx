@@ -36,7 +36,7 @@ const Pagination = ({
   };
 
   return (
-    <div className="flex items-center justify-center p-2 gap-2 rounded-lg mt-6 hide-scrollbar bg-transparent">
+    <div className="flex items-center justify-center px-2 gap-2 rounded-lg py-2 hide-scrollbar bg-transparent">
       {/* Previous Button */}
       <button
         className="bg-white border px-3 py-2 border-[#FF6584] text-[#FF6584] flex items-center justify-center rounded-lg cursor-pointer"

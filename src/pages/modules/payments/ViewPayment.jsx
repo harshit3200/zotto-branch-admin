@@ -16,19 +16,19 @@ const ViewPayment = () => {
     <div className="h-full text-gray-800 font-sans">
       <PagePath text="View Payment" path="/payments" />
       {/* Info */}
-      <div className="bg-white p-5  mb-6 mt-4 ">
+      <div className="bg-white p-5  mb-6 mt-6 ">
         <div className="mb-8 grid grid-cols-2 grid-rows-2 gap-x-2 gap-y-2 max-w-md ml-0 mt-7">
-          <div className="text-base font-semibold text-left text-[19px]">Delivery Boy Name:</div>
-          <div className="text-base mr-11 text-left text-[19px] text-[#262626]  font-[400]">{paymentDetails?.deliveryBoy?.fullName}</div>
+          <div className="text-base font-semibold text-left text-[19px] ">Delivery Boy Name:</div>
+          <div className="text-base mr-11 text-left text-[19px] text-[#262626]  ml-15 font-[400]">{paymentDetails?.deliveryBoy?.fullName}</div>
 
           <div className="text-base font-semibold mr-43 text-[19px]">Date:</div>
-          <div className="text-base mr-11 text-left text-[18px] text-[#262626] font-[400]">{paymentDetails?.deliveryBoy?.Date}</div>
+          <div className="text-base mr-11 text-left text-[18px] text-[#262626] ml-15 font-[400]">{paymentDetails?.deliveryBoy?.Date}</div>
         </div>
 
 
         {/* Table */}
         <div className="mb-6 ml-1 mr-1">
-          <h2 className="grid text-lg font-semibold mb-5 text-left">Payment History :</h2>
+          <h2 className="grid text-lg font-semibold mb-5 text-left ">Payment History :</h2>
           <div className="overflow-x-auto border border-gray-400">
             <table className="min-w-full text-sm text-left">
               <thead className="bg-gray-100 text-gray-700 h-13">

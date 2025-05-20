@@ -15,23 +15,24 @@ export const useOrder = () => {
 
   const [branchOrders, setBranchOrders] = useRecoilState(branchOrdersAtom);
   const [branchOrderDetails, setBranchOrderDetails] = useRecoilState(branchOrderDetailsAtom);
-  const [orderStatuses, setOrderStatuses] = useRecoilState(orderStatusAtom);
+  const [orderStatus, setOrderStatus] = useRecoilState(orderStatusAtom);
   const [deliveryBoyList, setDeliveryBoyList] = useRecoilState(deliveryBoyListAtom);
 
-  const fetchAllBranchOrders = async ({ limit, page, search, sortBy, sortOrder }) => {
+  const fetchAllBranchOrders = async (limit, page, search,sortOrder, date, status ) => {
     setLoading(true);
     try {
       const params = new URLSearchParams({
         limit,
         page,
         search,
-        sortBy,
         sortOrder,
+        date,
+        status
       });
 
       const res = await fetchData({
         method: "GET",
-        url: `${conf.apiBaseUrl}branchOrder/all-branch-orders`,
+        url: `${conf.apiBaseUrl}branchOrder/all-branch-orders?${params}`,
       });
 
       if (res) {
@@ -63,7 +64,7 @@ export const useOrder = () => {
     }
   };
 
-  const fetchOrderStatuses = async () => {
+  const fetchOrderStatus = async () => {
     setLoading(true);
     try {
       const res = await fetchData({
@@ -72,7 +73,7 @@ export const useOrder = () => {
       });
 
       if (res) {
-        setOrderStatuses(res);
+        setOrderStatus(res);
       }
     } catch (error) {
       console.error("Error fetching order statuses:", error);
@@ -87,7 +88,7 @@ export const useOrder = () => {
       const res = await fetchData({
         method: "PUT",
         url: `${conf.apiBaseUrl}branchOrder/assignDelivery/${orderId}`,
-        body: { deliveryBoyId },
+        data: { deliveryBoyId },
       });
 
       return res;
@@ -120,13 +121,13 @@ export const useOrder = () => {
   return {
     fetchAllBranchOrders,
     fetchBranchOrderById,
-    fetchOrderStatuses,
+    fetchOrderStatus,
     assignDeliveryBoy,
     fetchDeliveryBoyDropdown,
     loading,
     branchOrders,
     branchOrderDetails,
-    orderStatuses,
+    orderStatus,
     deliveryBoyList,
   };
 };
