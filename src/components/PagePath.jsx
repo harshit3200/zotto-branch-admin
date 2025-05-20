@@ -18,7 +18,7 @@ const PagePath = ({ text ,path, onClick }) => {
       return (
          <div className="flex justify-start p-6 gap-5 bg-white shadow-xs rounded-sm text-center items-center">
            {path ? <   FaRegArrowAltCircleLeft className="scale-150" onClick={handleClick}/> : null}
-            <h2 onClick={handleClick} className="text-xl font-semibold">{text}</h2>
+            <h2 onClick={handleClick} className="text-2xl font-medium">{text}</h2>
         </div>
       )
 }
