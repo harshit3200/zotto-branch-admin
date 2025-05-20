@@ -11,7 +11,7 @@ const PagePath2 = ({
   addButtonText
 }) => {
   return (
-    <div className="flex justify-between items-center bg-white shadow-xs rounded-sm gap-4 px-6 py-3">
+    <div className="flex justify-between items-center bg-white shadow-xs rounded-sm gap-4 px-6 py-6">
       <h2 className="text-2xl font-medium">{title}</h2>
 
       {showSearch && (

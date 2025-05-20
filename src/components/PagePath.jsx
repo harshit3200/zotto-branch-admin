@@ -16,7 +16,7 @@ const PagePath = ({ text , path, onClick }) => {
   };
 
   return (
-    <div className="flex justify-start gap-5 bg-white shadow-xs rounded-sm text-center items-center px-6 py-3">
+    <div className="flex justify-start gap-5 bg-white shadow-xs rounded-sm text-center items-center px-6 py-6">
       {path && (
         <FaRegArrowAltCircleLeft
           className="h-8 w-8 cursor-pointer"
