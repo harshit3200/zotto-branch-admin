@@ -60,8 +60,8 @@ const DeliveryBoy = () => {
       </div>
       {/* Table */}
       <div className="min-h-auto border flex flex-1 flex-col gap-6 overflow-x-auto lg:max-w-full">
-        <div className="w-full overflow-auto scrollbar-hide">
-          <table className="w-full overflow-hidden scrollbar-hide">
+        <div className="w-full max-h-[600px] overflow-y-auto scrollbar-hide">
+          <table className="w-full table-fixed">
             <thead className="bg-rose-400 text-white">
               <tr className="text-xl">
                 <th className="w-[10%] px-4 py-5 text-center">SR.No</th>
