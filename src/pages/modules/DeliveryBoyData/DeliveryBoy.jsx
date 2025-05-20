@@ -82,7 +82,7 @@ const DeliveryBoy = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="text-center text-xl text-gray-700">
+                  <td colSpan={5} className="text-center text-xl text-gray-700 py-2">
                     Loading...
                   </td>
                 </tr>
@@ -135,27 +135,32 @@ const DeliveryBoy = () => {
       </div>
 
       {/* Pagination */}
-      <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
-        <p className="whitespace-nowrap">
-          {deliveryBoys?.currentPage && deliveryBoys?.totalDeliveryBoys ? (
-            <>
-              Showing {(page - 1) * limit + 1} to{" "}
-              {Math.min(page * limit, deliveryBoys.totalDeliveryBoys)} of{" "}
-              {deliveryBoys.totalDeliveryBoys} Entries
-            </>
-          ) : (
-            "N/A"
-          )}
-        </p>
-        <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
-          <Pagination
-            currentPage={page}
-            totalPage={Math.ceil((deliveryBoys?.totalDeliveryBoys || 0) / limit)}
-            onPageChange={onPageChange}
-            onItemsPerPageChange={onItemsPerPageChange}
-          />
-        </div>
-      </div>
+      {
+        deliveryBoys?.deliveryBoys?.length > 0 ? (
+          <div className="flex justify-between items-center text-xl text-gray-700 bg-white">
+            <p className="whitespace-nowrap">
+              {deliveryBoys?.currentPage && deliveryBoys?.totalDeliveryBoys ? (
+                <>
+                  Showing {(page - 1) * limit + 1} to{" "}
+                  {Math.min(page * limit, deliveryBoys.totalDeliveryBoys)} of{" "}
+                  {deliveryBoys.totalDeliveryBoys} Entries
+                </>
+              ) : (
+                "N/A"
+              )}
+            </p>
+            <div className="flex flex-wrap justify-end gap-2 w-full lg:w-auto">
+              <Pagination
+                currentPage={page}
+                totalPage={Math.ceil((deliveryBoys?.totalDeliveryBoys || 0) / limit)}
+                onPageChange={onPageChange}
+                onItemsPerPageChange={onItemsPerPageChange}
+              />
+            </div>
+          </div>
+        ) : (<div></div>)
+      }
+
     </div>
   );
 };
