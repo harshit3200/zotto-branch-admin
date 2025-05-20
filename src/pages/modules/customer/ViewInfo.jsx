@@ -85,8 +85,8 @@ const ViewInfo = ({ onClose }) => {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan="6" className="px-6 py-4 text-center text-gray-500">
-                          No order details found.
+                        <td colSpan="6" className="text-center py-4 text-xl text-gray-700">
+                          No data available.
                         </td>
                       </tr>
                     )}

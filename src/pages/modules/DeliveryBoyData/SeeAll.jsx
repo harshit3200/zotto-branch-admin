@@ -65,8 +65,8 @@ const SeeAll = () => {
     }
   };
   return (
-    <div className="w-full h-full text-[#262626] bg-[#FFFAFB]">
-      <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
+    <div className="flex flex-col bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-4 flex-none bg-[#FFFAFB]">
         <PagePath to={`/deliveryBoy/viewDetailInfo/${id}`} title="View Delivery Boy Info" text="View Delivery Boy Info" path={`/deliveryBoy/viewDetailInfo/${id}`} />
       </div>
       <div className="w-full bg-white flex-1 overflow-auto px-4 scrollbar-hide pt-4">
@@ -133,7 +133,7 @@ const SeeAll = () => {
                     <td className="py-3 px-4 text-center font-medium">{product?.totalPrice || "N/A"}</td>
                     <td className="py-3 px-4 text-center font-medium">{product.deliveryAddress}</td>
                     <td className="py-3 px-4 flex justify-center items-center font-medium">
-                      <Eye
+                      <Eye size={30}
                         className="text-[#FF6584] cursor-pointer"
                         onClick={() => {
                           navigate(`/deliveryBoy/viewDeliveryBoyOrderInfo/${product.id}`);
@@ -160,7 +160,7 @@ const SeeAll = () => {
 
         {/* Pagination Controls */}
         {
-          allProductsWithMeta.length > 0 ?    (<div className="flex justify-between items-center text-md text-gray-700 mt-10">
+          allProductsWithMeta.length > 0 ?    (<div className="flex justify-between items-center text-xl font-normal text-base text-[#262626] bg-white mt-5">
           <span className="text-xl text-gray-700 whitespace-nowrap">
             Showing{" "}
             {allProductsWithMeta.length === 0
