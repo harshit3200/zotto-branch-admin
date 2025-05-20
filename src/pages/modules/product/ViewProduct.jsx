@@ -13,7 +13,7 @@ const ViewProductDetails = () => {
   useEffect(() => {
     fetchProductById(id);
   }, [id]);
-  console.log("productDetails", productDetails);
+  console.log("productDetails ", productDetails);
 
 
   return (
