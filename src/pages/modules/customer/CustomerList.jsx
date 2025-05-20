@@ -61,8 +61,8 @@ const CustomerList = () => {
   }
 
   return (
-    <div className="w-full h-full bg-[#FFFAFB]">
-      <div className="w-full sticky top-0 z-10 pb-4  flex-none bg-[#FFFAFB] flex-none">
+    <div className="flex flex-col w-full h-full bg-[#FFFAFB]">
+      <div className="w-full sticky top-0 z-10 pb-4 bg-[#FFFAFB] flex-none">
         <PagePath2
           title="Customer List"
           showSearch={true}
