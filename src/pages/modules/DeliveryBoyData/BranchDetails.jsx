@@ -30,7 +30,7 @@ const BranchDetails = () => {
               Loading...
             </div>
           ) : branchDetails ? (
-            <div className="Body flex-1 text-left bg-white w-full shadow-xs px-6 mt-5 flex flex-col gap-4 overflow-auto scrollbar-hide">
+            <div className="Body flex-1 text-left bg-white w-full shadow-xs mt-5 flex flex-col gap-4 overflow-auto scrollbar-hide">
 
               {[
                 { label: "Branch Name", value: branchDetails?.branch?.BranchName },
