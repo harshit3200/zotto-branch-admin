@@ -16,7 +16,7 @@ const BranchDetails = () => {
   }, []);
 
   return (
-    <div className="w-full h-full flex flex-col h-full bg-[#FFFAFB]">
+    <div className="w-full h-full flex flex-col  bg-[#FFFAFB]">
       <div className="w-full sticky top-0 z-10 pb-8 flex-none bg-[#FFFAFB]">
         {/* <div className="heading flex gap-4 items-center bg-white py-4 px-4 mb-3">
           <h1 className="text-2xl my-4 font-medium ml-3 text-[#262626]">Branch Details</h1>
@@ -29,7 +29,7 @@ const BranchDetails = () => {
             Loading...
           </div>
         ) : branchDetails ? (
-          <div className="Body flex-1 text-left bg-white w-full shadow-xs px-6 py-4 flex flex-col gap-4 mt-3 overflow-auto scrollbar-hide">
+        <div className="Body flex-1 text-left bg-white w-full shadow-xs px-6 mt-5 flex flex-col gap-4 overflow-auto scrollbar-hide">
 
             {[
               { label: "Branch Name", value: branchDetails?.branch?.BranchName },

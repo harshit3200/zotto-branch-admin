@@ -59,70 +59,73 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
       </div>
 
       {/* Sidebar Menu */}
-      <section className="space-y-4 bg-[#FF6584] pl-4 pt-5 text-[20px] flex-grow">
-        {[
-          {
-            icon: <MdOutlineDashboard size={20} />,
-            label: "DashBoard",
-            path: "/dashboard",
-          },
-          {
-            icon: <IoPeopleOutline size={20} />,
-            label: "Customers",
-            path: "/customers",
-          },
-          {
-            icon: <BsBoxSeam size={25} />,
-            label: "Products",
-            path: "/products",
-          },
-          {
-            icon: <FiShoppingBag size={20} />,
-            label: "Order Receive",
-            path: "/orderreceive",
-          },
-          {
-            icon: <GiScooter size={20} />,
-            label: "Delivery Boy",
-            path: "/deliveryboy",
-          },
-          {
-            icon: <MdOutlineWarehouse size={20} />,
-            label: "Branch Details",
-            path: "/branchdetails",
-          },
-          {
-            icon: <IoIosCard size={20} />,
-            label: "Payments",
-            path: "/payments",
-          },
-          {
-            icon: <IoSettingsOutline size={20} />,
-            label: "Settings",
-            path: "/settings",
-          },
-        ].map((item, index) => {
-          const isActive = location.pathname.startsWith(item.path);
-          return (
-            <div
-              key={index}
-              onClick={() => item.path && handleNavigation(item.path)}
-              className={`flex items-center gap-3 text-lg rounded-l-2xl p-1.5 cursor-pointer transition-all duration-300 ${isActive
-                ? "bg-white text-[#FF6584] z-50 shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
-                : "text-white"
-                } ${isCollapsed ? "justify-center px-0" : "justify-start"}`}
-            >
-              <div className="w-6 h-6 flex ml-1 justify-center items-center ">
-                {item.icon}
+      <section className="space-y-4 bg-[#FF6584] pl-4 pt-5 text-[20px] flex-grow flex flex-col justify-between">
+        <div className="flex flex-col gap-5">
+          {[
+            {
+              icon: <MdOutlineDashboard size={20} />,
+              label: "DashBoard",
+              path: "/dashboard",
+            },
+            {
+              icon: <IoPeopleOutline size={20} />,
+              label: "Customers",
+              path: "/customers",
+            },
+            {
+              icon: <BsBoxSeam size={25} />,
+              label: "Products",
+              path: "/products",
+            },
+            {
+              icon: <FiShoppingBag size={20} />,
+              label: "Order Receive",
+              path: "/orderreceive",
+            },
+            {
+              icon: <GiScooter size={20} />,
+              label: "Delivery Boy",
+              path: "/deliveryboy",
+            },
+            {
+              icon: <MdOutlineWarehouse size={20} />,
+              label: "Branch Details",
+              path: "/branchdetails",
+            },
+            {
+              icon: <IoIosCard size={20} />,
+              label: "Payments",
+              path: "/payments",
+            },
+            {
+              icon: <IoSettingsOutline size={20} />,
+              label: "Settings",
+              path: "/settings",
+            },
+          ].map((item, index) => {
+            const isActive = location.pathname.startsWith(item.path);
+            return (
+              <div
+                key={index}
+                onClick={() => item.path && handleNavigation(item.path)}
+                className={`flex items-center gap-3 text-lg rounded-l-2xl p-1.5 cursor-pointer transition-all duration-300 ${isActive
+                  ? "bg-white text-[#FF6584] z-50 shadow-[10px_0_8px_-8px_rgba(0,0,0,0.1)]"
+                  : "text-white"
+                  } ${isCollapsed ? "justify-center px-0" : "justify-start"}`}
+              >
+                <div className="w-6 h-6 flex ml-1 justify-center items-center ">
+                  {item.icon}
+                </div>
+                {!isCollapsed && <h1>{item.label}</h1>}
               </div>
-              {!isCollapsed && <h1>{item.label}</h1>}
-            </div>
-          );
-        })}
-        {/* Logout Button (Moved Up) */}
+            );
+          })}
+        </div>
+
+        {/* Logout Button */}
         <div onClick={() => handleLogout()}
           className={`flex items-center gap-3 text-lg rounded-l-2xl p-1 cursor-pointer transition-all duration-300 ${isCollapsed ? "justify-center px-0" : "justify-start"
-            } text-white hover:bg-white hover:text-[#FF6584]  absolute bottom-2`}
+            } text-white hover:bg-white hover:text-[#FF6584] mb-4`}
         >
           <div className="w-6 h-6 flex justify-center items-center">
             <IoLogOut size={20} />
@@ -131,7 +134,6 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
         </div>
       </section>
     </aside>
-
   );
 };
 
