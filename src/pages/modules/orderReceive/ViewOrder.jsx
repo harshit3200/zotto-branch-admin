@@ -95,11 +95,11 @@ const ViewProductDetails = () => {
                 </div>
                 <div className="flex my-10">
                   <h2 className="font-medium text-xl capitalize w-[300px]">Product Code:</h2>
-                  <p className="text-base flex-1">{branchOrderDetails?.data?.OrderID}</p>
+                  <p className="text-base flex-1">{branchOrderDetails?.data?.ProductCode || "NA"}</p>
                 </div>
                 <div className="flex my-10">
                   <h2 className="font-medium text-xl capitalize w-[300px]">Product Brand:</h2>
-                  <p className="text-base flex-1">{branchOrderDetails?.data?.OrderID}</p>
+                  <p className="text-base flex-1">{branchOrderDetails?.data?.ProductBrand || "NA"}</p>
                 </div>
                 <div className="flex my-10">
                   <h2 className="font-medium text-xl capitalize w-[300px]">Product Name:</h2>
@@ -118,7 +118,7 @@ const ViewProductDetails = () => {
 
                 <div className="flex my-10">
                   <h2 className="font-medium text-xl capitalize w-[300px]">Size:</h2>
-                  <p className="text-base flex-1">{branchOrderDetails?.data?.Size}</p>
+                  <p className="text-base flex-1">{branchOrderDetails?.data?.Size || "NA"}</p>
                 </div>
 
                 <div className="flex my-4  mt-10">
